@@ -1,0 +1,816 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#193B32"><title>The Christmas He Forgot · Linscott Restoration</title><style>@font-face{font-family:Heading;font-weight:500;src:url(../avenoire-assets/8ccd42433e7151aa.ttf) format("truetype")}
+@font-face{font-family:Lora;font-weight:400;src:url(../avenoire-assets/1d37d1e34c77be80.ttf) format("truetype")}
+@font-face{font-family:Script;font-weight:400;src:url(../avenoire-assets/9d76b8c67f5289c3.ttf) format("truetype")}
+
+:root{--ink:#151113;--wine:#521C2D;--rose:#B76A80;--gold:#C4A16B;--cream:#F3E6D5;--olive:#56643B;--line:#c4a16b59;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.65 Lora,serif}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,footer{border-bottom:1px solid var(--line)}
+
+h1,h2,h3{font-family:Heading,serif;font-weight:500;line-height:1.08;margin:0}
+
+h2{font-size:clamp(38px,3.7vw,60px)}
+.spread{display:grid;grid-template-columns:41% 51%;gap:8%;align-items:center}
+.snap{position:relative;transform:rotate(-3deg);padding:4% 4% 0;background:#ebd7b2 url('../avenoire-assets/5516131f580d36a1.webp') center/100% 100%;box-shadow:0 14px 25px #080406b0,0 0 0 1px #523124;isolation:isolate;margin:0}
+.snap:before{content:'';position:absolute;top:-3%;left:27%;width:46%;height:8%;background:repeating-linear-gradient(91deg,#928e60ac 0 1px,#807f55cc 1px 4px);transform:rotate(-6deg);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 70%,100% 100%,0 100%,2% 80%,0 60%,2% 30%)}
+#portrait{background:var(--ross) center top/cover;aspect-ratio:1/1.14;box-shadow:inset 0 0 22px #23101480}
+.snap figcaption{color:var(--wine);font:clamp(26px,2.5vw,40px)/1.2 Script;text-align:center;padding:4% 22% 4% 0;font-size:clamp(20px,2.15vw,35px)}
+#blink{position:absolute;right:-12%;bottom:-6%;width:36%;transform:rotate(12deg);filter:drop-shadow(2px 6px 4px #14090970)}
+#blink img{width:100%;display:block}
+#blink:hover{transform:rotate(4deg)}
+.file{text-align:center}
+.file small{font:12px Lora;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.file h2 img{width:100%;display:block;margin:4px auto 0}
+.file h3{font:500 clamp(32px,3vw,49px)/1.05 Heading;margin:8px 0 16px}
+.file p{font-size:clamp(16px,1.23vw,19px);max-width:46ch;margin:0 auto 20px;text-wrap:pretty}
+.wbtabs{display:flex;border-block:1px solid #c4a16b69;justify-content:space-around;gap:10px;margin:14px 0 22px}
+.wbtabs button{font:500 clamp(19px,1.7vw,26px) Heading;padding:9px 3px;border-bottom:3px solid transparent}
+.wbtabs [aria-pressed=true]{border-color:var(--rose);color:#f5cda5}
+#notes{min-height:175px}
+#notes em{color:#dfbca8;font-size:15px}
+.pick{display:flex;gap:16px;justify-content:center}
+.pick button{background:var(--wine);border:1px solid var(--gold);padding:10px 18px}
+#scribble{font:clamp(26px,2.5vw,38px)/1.2 Script;color:#e4a2ad;transform:rotate(-3deg);margin:28px 0 0}
+@media(max-width:760px){
+#bench .inner{width:89%}.wbhead{gap:8px;padding:24px 0 34px}.wbhead h1{font-size:clamp(32px,9vw,55px)}.wbhead a{font-size:13px}
+.spread{display:flex;flex-direction:column;gap:45px}.snap{width:min(84%,390px)}.file{max-width:500px;width:100%}.file small{font-size:10px}.file h2 img{margin:12px 0}.wbtabs{gap:4px}.pick button{padding:9px 12px}.file p{font-size:16px}}
+
+#roscoe{margin:0;padding:0 0 70px;min-height:80vh}
+#roscoe .inner{width:min(86%,1150px);margin:auto}
+#roscoe .wbhead h1{font-size:clamp(40px,4vw,64px)}
+#roscoe .wbhead{padding-bottom:50px}
+#roscoe .play{margin:15px auto 0;padding:12px 24px;font-size:17px}
+#roscoe #notes{min-height:0}
+#viewer{width:fit-content;max-width:95vw;max-height:96dvh;padding:10px;background:#130e10;overscroll-behavior:contain}
+#viewer::backdrop{background:#0e080af2}
+#large{display:block;max-width:88vw;max-height:72vh;max-height:72dvh;margin:auto;object-fit:contain;touch-action:pan-y pinch-zoom}
+#viewer button{width:44px;height:44px;font:26px Heading;color:var(--cream);border:1px solid var(--gold);background:#170d10ee}
+#viewer button:hover{background:var(--wine)}
+#xart{position:absolute;top:8px;right:8px}
+#captionbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:12px;text-align:center}
+#captionbar button{flex:none}
+#caption{font:500 clamp(20px,2vw,29px) Heading;margin:0}
+#counter{font:12px Lora;color:var(--gold)}
+
+#roscoe{width:100%;max-width:none;background:var(--ink)}
+#roscoe:before{content:"";position:absolute;inset:0 0 auto;height:clamp(820px,68vw,1150px);z-index:-2;background:linear-gradient(180deg,#151113ce,transparent 35%,#151113 99%),linear-gradient(90deg,#15111345,#15111373 37%,#151113ec 67%,#151113aa),var(--shop) center/cover no-repeat}
+#roscoe .wbhead a{color:#e7cba1}
+#roscoe .file{min-width:0}
+#portrait{position:relative}
+#rlEye{position:absolute;left:79.65%;top:35.45%;width:11%;aspect-ratio:1;transform:translateY(-50%)}
+#rlEye:after{content:"";position:absolute;left:42%;top:37%;width:17%;height:24%;background:linear-gradient(#9b6944 54%,#30160c 55% 70%,#815031 72%);border-radius:50%;transform:rotate(32deg) scaleY(0);animation:horseLid 8s 3s infinite}
+#rlEye:hover:after,#rlEye:focus-visible:after{animation:none;transform:rotate(32deg)}
+@keyframes horseLid{0%,4%,100%{transform:rotate(32deg) scaleY(0)}1%,3%{transform:rotate(32deg)}}
+#rlAlbum{margin:clamp(80px,9vw,135px) auto 0}
+#rlAlbum h2{display:flex;gap:20px;align-items:center;text-align:center;justify-content:center;font-size:clamp(35px,4vw,60px);margin-bottom:30px}
+#rlAlbum h2:before,#rlAlbum h2:after{content:"";height:1px;background:var(--line);flex:1}
+#rlScene{position:relative;display:block;width:100%;border:1px solid var(--gold);padding:5px;box-shadow:0 12px 35px #0008}
+#rlScene img,#rlStrip img,#rlRecord img{width:100%;display:block}
+#rlScene span{position:absolute;bottom:6px;left:6px;right:6px;padding:12% 5% 4%;background:linear-gradient(transparent,#120b09eb);text-align:left;font:clamp(32px,4vw,64px)/1.1 Script;color:var(--cream)}
+#rlScene b{float:right;font:22px Lora}
+#rlStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2%;margin:24px 0 50px;align-items:start}
+#rlStrip img{aspect-ratio:1;object-fit:cover;object-position:50% 27%;border:3px solid #dac6a6;box-shadow:0 5px 12px #0007;margin-bottom:10px}
+#rlStrip button{font:clamp(15px,1.4vw,21px)/1.15 Heading}
+#rlStrip button:hover img,#rlScene:hover{border-color:#fff0cf;box-shadow:0 0 15px #e7af6038}
+#rlRecord{display:grid;grid-template-columns:min(25%,185px) 1fr;gap:6%;align-items:center;max-width:820px;margin:auto;padding:32px 0;border-block:1px solid var(--line)}
+#rlRecord img{transform:rotate(-5deg);box-shadow:0 10px 24px #000a}
+#rlRecord h3{font-size:clamp(25px,3vw,38px);margin:8px 0 15px}
+#rlRecord small,#rlRecord a{color:#e2be89}
+#rlRecord a{display:block;margin-top:8px}
+#rlRecord audio{display:block;width:100%;height:44px}
+@media(max-width:760px){
+ #roscoe:before{height:710px;background:linear-gradient(#151113ca,transparent 38%,#151113 98%),var(--shop) 38% center/cover}
+ #rlStrip{grid-template-columns:repeat(4,1fr);gap:18px 8px}
+ #rlScene span{font-size:25px}
+ #rlRecord{grid-template-columns:1fr;text-align:center;gap:20px}
+ #rlRecord img{width:42%;margin:auto}
+ #roscoe .wbtabs button{font-size:clamp(15px,4.8vw,19px)}
+}
+@media(prefers-reduced-motion:reduce){#rlEye:after{animation:none}}
+
+#roscoe:before{background:linear-gradient(180deg,#100b09aa, #151113 98%),var(--shop) center/cover;height:980px}
+#roscoe .rFront{position:relative;isolation:isolate;max-width:1500px;margin:auto;overflow:hidden;background:linear-gradient(90deg,#140f0eec,#140f0ea1 36%,transparent 70%)}
+#rlHorse{position:absolute;width:min(61%,865px);right:0;top:0;aspect-ratio:1086/1448;background:var(--ross) center/100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 32%);z-index:-1}
+#rlEye{top:30.3%}
+.rFront:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 74%,var(--ink)),linear-gradient(90deg,var(--ink),transparent 8%,transparent 93%,var(--ink));z-index:-1}
+.rLead{width:55%;padding:3% 0 5% 7%;text-shadow:0 2px 10px #080303}
+.rLead a:first-child,#rZoom{color:#efd09c;font-size:15px}
+.rLead small,.rBlock>small,#rNum{display:block;text-transform:uppercase;letter-spacing:.19em;font:12px/1.6 Lora;color:#ecc085}
+.rLead small{margin:clamp(32px,4vw,80px) 0 18px}
+#roscoe .rLead h1{width:auto;font:500 clamp(50px,7vw,108px)/.95 Heading;letter-spacing:-.045em}
+.rLead h1 i{color:#f4cf97;font-weight:400}
+.rLead p{max-width:36ch;font-size:clamp(16px,1.46vw,21px);margin:26px 0 10px}
+.rLead blockquote{margin:0;color:#ffddbf;font:clamp(32px,3.4vw,52px)/1.25 Script}
+.rLead>div{font-size:14px;color:#e0c3ad;margin-top:16px}
+.rLinks,#rPlaces{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(15px,3vw,58px);font:clamp(19px,1.75vw,27px) Heading;border-block:1px solid var(--line);margin:auto;width:min(94%,1160px)}
+.rLinks button,#rPlaces button{padding:14px 0}
+#rIntro,.rBlock,#roscoe #rlAlbum{margin-top:clamp(76px,8vw,125px);scroll-margin-top:38px}
+#roscoe #portrait{aspect-ratio:3/4}
+.rBlock,.rEnd{text-align:center}
+.rBlock h2{margin:10px auto 20px}
+.rBlock>p{max-width:60ch;margin:0 auto 36px;color:#e4cdb6}
+.rBook{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;padding:5%;background:linear-gradient(#150e09a8,#150e09d6),var(--shop) center/cover;border-block:1px solid var(--line)}
+#rTags{display:grid;grid-template-columns:1fr 1fr;gap:8px 13px;counter-reset:tags}
+#rTags button{background:#36241df7;box-shadow:0 3px 6px #10080990,inset 0 0 0 1px #bc936c80;text-align:left;min-height:54px;padding:8px 10px;font:clamp(17px,1.5vw,22px)/1.12 Heading}
+#rTags button:before{counter-increment:tags;content:counter(tags,decimal-leading-zero);font:12px Lora;margin-right:9px;color:#edbf82}
+#rTags button[aria-pressed=true],#rTags button:hover{background:#702a32;color:#fff0cd;box-shadow:inset 0 0 0 1px #eec797}
+#rPaper{padding:9% 8% 5%;background:#f2dfbc var(--sheet) center/cover;color:#381e17;transform:rotate(1.7deg);box-shadow:0 9px 25px #000a;text-align:left;position:relative}
+#rPaper:before{content:'';width:15px;height:15px;border-radius:100%;background:#22130f;border:4px ridge #ac7f45;position:absolute;top:12px;left:47%}
+#rNum{color:#752e27;letter-spacing:.12em;margin-top:8px}
+#rPaper h3,#rWhere{font-size:clamp(30px,3vw,46px);margin:12px 0}
+#rPaper p{min-height:8em;font-size:17px}
+#rPaper i{display:block;text-align:right;font:36px Script}
+#rPaper div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #5c302977;font-size:14px}
+#rPaper button{width:48px;height:48px;font-size:25px}
+#rPaper button:hover{color:var(--wine)}
+#rPlaces button[aria-pressed=true]{color:#f3c890;box-shadow:inset 0 -2px var(--rose)}
+#rTown figure{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:5%;text-align:left;margin:36px 0 0}
+#rView{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 29%;border:1px solid var(--gold);padding:5px}
+#rZoom{padding:10px 0}
+.rEnd{margin-top:50px;font:32px Script}
+#roscoe .rEnd a{font:17px Lora}
+@media(max-width:900px){
+.rBook,#rTown figure{grid-template-columns:auto;gap:22px}
+#rPaper{padding:32px 8% 12px;grid-row:1;transform:none}
+#rPaper p{min-height:6em;margin:0}
+#rTags{gap:6px}
+#rTags button{padding:7px;font-size:16px}
+#rTags button:before{margin-right:5px}
+}
+@media(max-width:760px){
+#roscoe .rFront{background:none}
+#rlHorse{width:100%;mask-image:none}
+.rFront:after{background:linear-gradient(transparent 63vw,var(--ink) 109vw)}
+.rLead{width:100%;padding:0 6% 30px;text-align:center;pointer-events:none}
+.rLead a{pointer-events:auto}
+.rLead a:first-child{position:absolute;left:0;top:0;padding:10px 16px;background:#151113ce}
+.rLead small{margin:85vw 0 10px;font-size:10px}
+#roscoe .rLead h1{font-size:clamp(46px,13vw,78px)}
+.rLead p{margin:20px auto 10px}
+#roscoe .rLead .play{padding:12px;font-size:16px}
+#roscoe .rLinks,#rPlaces{gap:0 16px;font-size:18px}
+.rLinks button,#rPlaces button{padding:12px 0}
+#roscoe .inner{width:90%}
+#rTown figure{margin-top:20px}
+.rBook{padding:15px 6px}
+#rPaper p{min-height:8em}
+#rView{aspect-ratio:auto;max-height:440px}
+}
+
+/* Bellwether Bay • the three house colours inherit from :root */
+#roscoe{
+ --balsam:#193B32;--chestnut:#593B2D;--cranberry:#873B42;--december:#8299A5;
+ --frost:color-mix(in srgb,var(--december) 40%,var(--cream));
+ --pine-shadow:color-mix(in srgb,var(--balsam) 54%,var(--ink));
+ --wood-shadow:color-mix(in srgb,var(--chestnut) 55%,var(--ink));
+ color:var(--cream);
+ background:linear-gradient(to bottom,var(--ink),var(--pine-shadow) 25%,var(--ink) 41%,var(--ink) 49%,#192429 63%,var(--ink) 79%);
+}
+#roscoe:before{background:linear-gradient(180deg,#15111355,#15111300 42%,#151113 100%),var(--shop) center/cover; height:min(75vw,990px);mask-image:linear-gradient(#000 52%,transparent)}
+#roscoe .rFront{background:linear-gradient(90deg,#0d201ef7,#193b32bb 30%,transparent 68%)}
+#roscoe .rFront:after{background:linear-gradient(transparent 68%,var(--pine-shadow)),linear-gradient(90deg,#151113aa,transparent 8%,transparent 93%,#151113aa)}
+#roscoe .rLead h1 i,#roscoe .rLead small,#roscoe .rLead a:first-child,#roscoe .rBlock>small,#roscoe #rlRecord small,#roscoe #rlRecord a,#roscoe #rZoom{color:var(--gold)}
+#roscoe .rLead blockquote,#roscoe .rBlock>p,#roscoe #rPaper button:hover{color:var(--cream)}
+#roscoe .rLead>div,#roscoe #notes em,#roscoe #scribble{color:var(--frost)}
+#roscoe .play,#roscoe .pick button{color:var(--cream);background:var(--cranberry);border-color:var(--gold);box-shadow:inset 0 0 0 3px #15111326,0 3px 9px #15111366;text-shadow:none}
+#roscoe .play:hover,#roscoe .pick button:hover{background:var(--balsam)}
+#roscoe .rLinks{position:relative;background:linear-gradient(90deg,transparent,var(--balsam) 14% 86%,transparent);border-image:linear-gradient(90deg,transparent,var(--gold) 15% 85%,transparent) 1}
+#roscoe .wbtabs [aria-pressed=true],#roscoe #rPlaces [aria-pressed=true]{color:var(--cream);border-color:var(--december);background:linear-gradient(transparent,#8299a528)}
+#roscoe #rPlaces [aria-pressed=true]{box-shadow:inset 0 -2px var(--december)}
+#roscoe .snap:before{background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 4px),#193b32d6}
+#roscoe .snap figcaption{color:var(--balsam)}
+#roscoe .rBlock h2:before{content:'✦';display:block;font:20px/1.6 Heading;color:var(--gold);background:linear-gradient(90deg,transparent,var(--gold) 40%,transparent 40% 60%,var(--gold) 60%,transparent) center/180px 1px no-repeat}
+#roscoe .rBook{background:linear-gradient(#593b2d85,#151113bb),var(--shop) center/cover;border-color:var(--gold);box-shadow:inset 0 0 40px var(--wood-shadow)}
+#roscoe #rTags button{background:linear-gradient(120deg,var(--chestnut),var(--wood-shadow));color:var(--cream)}
+#roscoe #rTags button:before{color:var(--gold)}
+#roscoe #rTags button:hover{background:var(--balsam)}
+#roscoe #rTags button[aria-pressed=true]{background:var(--cranberry);box-shadow:inset 0 0 0 1px var(--gold),inset 4px 0 var(--gold)}
+#roscoe #rTags button[aria-pressed=true]:before{color:var(--cream)}
+#roscoe #rPaper{color:var(--wood-shadow)}
+#roscoe #rPaper h3,#roscoe #rPaper i{color:var(--balsam)}
+#roscoe #rPaper button:hover{background:var(--balsam)}
+#roscoe #rView{border-color:var(--december);background:var(--ink)}
+#roscoe #rlScene span{background:linear-gradient(transparent,#151113ee)}
+#roscoe #rlStrip img{border-color:var(--cream)}
+#roscoe #rlStrip button:hover img{border-color:var(--gold)}
+#roscoe #rlRecord{padding:34px 5%;border-block:3px double var(--gold);background:linear-gradient(110deg,var(--pine-shadow),var(--balsam));box-shadow:0 14px 28px #0004}
+#roscoe #rlTrack{accent-color:var(--cranberry);color-scheme:light}
+#roscoe #rlTrack::-webkit-media-controls-panel{background-color:var(--cream)}
+#roscoe #rlRecord a:hover,#roscoe #rZoom:hover,#roscoe .rLead a:first-child:hover{color:var(--cream);text-decoration:underline}
+@media(max-width:760px){
+ #roscoe .rFront{background:var(--pine-shadow)}
+ #roscoe .rFront:after{background:linear-gradient(transparent 56vw,#151113df 85vw,var(--pine-shadow) 109vw)}
+ #roscoe .rLead a:first-child{background:#151113ec}
+ #roscoe .rLinks{background:var(--balsam);border-image:none;border-color:var(--gold)}
+}
+
+html{scroll-padding-top:88px}
+[hidden]{display:none!important}
+#roscoe{position:relative;isolation:isolate;overflow:clip}
+#roscoe .rFront{max-width:none;min-height:min(84svh,76vw);display:flex;align-items:center;background:linear-gradient(90deg,#0d201ef5,#193b32a8 31%,transparent 63%)}
+#rlHorse{width:62%;right:0}
+#roscoe .rLead{padding:6% 0 7% max(6%,calc(50% - 650px))}
+#roscoe .rLead small{margin:0 0 26px;color:var(--cream)}
+#roscoe .rLead h1{font-size:clamp(56px,7.25vw,126px)}
+.rLead h1 i{color:var(--gold)}
+.rLead .enter{display:inline-block;padding:10px 14px;margin:8px 0;color:var(--cream);font-size:15px}
+.play{display:inline-block;border:1px solid var(--gold)}
+header{position:sticky;top:0;z-index:10;background:#101b18fa;color:var(--cream);border-bottom:1px solid var(--gold);box-shadow:0 6px 25px #1511134a}
+header>div,footer{display:flex;align-items:center;justify-content:space-between;width:min(92%,1370px);margin:auto;gap:16px}
+header>div{min-height:78px}
+.brand{font:500 26px/1 Heading;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.brand b{display:grid;place-items:center;width:38px;height:38px;border:3px double var(--gold);border-radius:50%;color:var(--gold);font:27px Script}
+.brand small{display:block;color:var(--gold);font:10px Lora;text-transform:uppercase;letter-spacing:.29em;margin-top:4px}
+nav{display:flex;gap:clamp(14px,2vw,35px);font:20px Heading}
+nav a{padding:10px 0}
+nav a[aria-current],nav a:hover{color:var(--gold);box-shadow:inset 0 -1px}
+#menu{display:none}
+.shelf{color:var(--gold);font:14px Lora}
+footer{padding:35px 0;border-top:1px solid var(--line);font:18px Heading;flex-wrap:wrap}
+dialog{background:var(--ink);color:var(--cream);border:1px solid var(--gold);max-width:90vw;width:min(90vw,440px);padding:30px;text-align:center}
+dialog::backdrop{background:#151113dd}
+#incident h2{font-size:35px}
+#incident small,#incident button{color:var(--gold)}
+#incident button{padding:12px}
+#keepTag{border-bottom:1px solid var(--gold);padding:12px 2px;color:var(--cream);margin:12px 0}
+#keepTag:hover{color:var(--gold)}
+#rPaper p{margin:15px 0}
+#rlRecord{position:relative}
+#roscoe .rBlock h2,#roscoe #rlHeading{font-size:clamp(38px,4.4vw,74px)}
+@media(max-width:1050px){
+ #menu{display:block;font:21px Heading;padding:10px;color:var(--gold)}
+ header>div{min-height:64px}
+ nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#101b18;padding:8px 6% 22px;border-bottom:1px solid var(--gold);gap:0;max-height:75svh;overflow:auto}
+ nav.open{display:grid}
+ nav a{border-top:1px solid var(--line)}
+ header .shelf{display:none}
+ .brand{font-size:22px;gap:9px}
+ .brand small{font-size:9px}
+}
+@media(max-width:760px){
+ #roscoe .rFront{display:block;background:var(--pine-shadow)}
+ #rlHorse{width:100%}
+ #roscoe .rLead{padding:82vw 5% 32px;width:100%}
+ #roscoe .rLead small{font-size:10px;margin-bottom:16px}
+ #roscoe .rLead h1{font-size:clamp(46px,13.3vw,88px)}
+ .rLead .enter{display:block;margin:4px auto}
+ #roscoe #rIntro{margin-top:46px}
+ #roscoe #rlRecord{padding:28px 4%;grid-template-columns:minmax(0,1fr)}
+ #roscoe .rEnd .play{padding:12px}
+ .rLead a{pointer-events:auto}
+}
+@media(min-width:1051px){nav .mobileBack{display:none}}
+@page{margin:20mm}
+@media print{
+ body,html{background:white!important;color:black}
+ body *{visibility:hidden}
+ #roscoe,#roscoe .inner,#rLedger,.rBook{position:static;display:block;overflow:visible;margin:0;padding:0;background:none;box-shadow:none;border:none}
+ #rPaper,#rPaper *{visibility:visible;color:#151113!important}
+ #rPaper{position:absolute;top:0;left:0;width:100%;padding:1cm;background:white;transform:none;border:3px double #593b2d;box-shadow:none}
+ #rPaper:before,#rPaper div,header,footer,#roscoe:before,#roscoe>:not(.inner),#roscoe .inner>:not(#rLedger),#rLedger>:not(.rBook),#rTags{display:none!important}
+ #rPaper:after{content:'Linscott Restoration   ✦   Bellwether Bay, VT';display:block;font:22px Heading;text-align:center;border-top:1px solid;padding-top:10px}
+}
+
+:root{--ross:url("../avenoire-assets/353d0298ba3e3676.webp");--cafe:url("../avenoire-assets/1777917109be65b3.webp");--sheet:url('../avenoire-assets/5516131f580d36a1.webp');}#incident{max-height:90vh;max-height:90dvh;overflow:auto;padding:46px 24px 24px}
+#incident #reportX{position:absolute;right:4px;top:4px;width:44px;height:44px;padding:0;font:30px/1 Lora}
+#incident #closeReport{border:1px solid var(--gold);background:var(--balsam,#193B32);color:var(--cream);min-height:46px;padding:10px 22px}
+#incident #closeReport:hover{background:#873B42}
+
+#afterHours{margin:clamp(60px,8vw,110px) auto 0;max-width:880px;display:flex;gap:7%;align-items:center;justify-content:center;text-align:left;padding:40px 5%;background:radial-gradient(ellipse at 20% 50%,#593b2d73,transparent 65%),#1e1616;border-block:3px double var(--gold)}
+#afterHours small{font:12px/1.5 Lora;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+#afterHours h2{margin:10px 0;font:500 clamp(42px,5vw,68px)/1 Heading}
+#afterHours p{max-width:33ch;margin:12px 0;font-size:16px}
+#afterHours .play{margin:6px 0 0}
+#envelope{position:relative;isolation:isolate;width:42%;aspect-ratio:1.58;transform:rotate(-6deg);background:#501f27;box-shadow:0 12px 22px #0008,inset 0 0 0 1px #bd9368;display:grid;place-items:center}
+#envelope:before,#envelope:after{content:'';position:absolute;inset:0;z-index:-1;clip-path:polygon(0 0,50% 59%,100% 0);background:linear-gradient(155deg,var(--cranberry),#4c1923)}
+#envelope:before{clip-path:polygon(0 100%,50% 43%,100% 100%);background:linear-gradient(#481221,#89393d)}
+#envelope b{background:radial-gradient(#67202b,#400e16 65%,#a64b50);border:4px double #a1564c;box-shadow:0 4px 6px #150507ad;border-radius:50%;width:24%;aspect-ratio:1;display:grid;place-items:center;font:clamp(26px,3vw,44px) Script;color:var(--gold);transform:translateY(15%)}
+@media(min-width:1051px) and (max-width:1250px){nav{gap:12px;font-size:17px}.brand{font-size:22px}}
+@media(max-width:700px){#afterHours{flex-direction:column;gap:30px;text-align:center}#envelope{width:min(74%,260px)}}
+.piece{width:100%;position:relative;display:block;transform:rotate(var(--tilt));transition:transform .22s}
+.piece:hover,.piece:focus-visible{transform:translateY(-5px) rotate(0)}
+.mount{position:relative;display:block;border:3px ridge #9a763f;padding:4%;background:repeating-linear-gradient(45deg,#0002 0 1px,transparent 2px 4px),linear-gradient(145deg,#805328,#f2c779 19%,#734326 35%,#341c0e 60%,#be9354 90%,#55351a);box-shadow:0 13px 18px #0b0304d4,inset 0 0 0 3px #49290f,inset 0 0 0 5px #bd955b,0 0 0 2px #381910}
+.mount:before{content:'';position:absolute;inset:2%;border:2px dotted #e9c582bb;pointer-events:none}
+.mount img{width:100%;display:block;outline:3px double #ddb383;box-shadow:0 0 0 5px #23120a}
+.oval .mount,.oval img,.oval .mount:before{border-radius:50%}
+.oval{width:84%;justify-self:center}
+.print .mount{padding:2%;border:5px ridge #674032;background:#231814}
+.print .mount:before{display:none}
+.label{display:inline-block;margin:12px auto 0;background:#20100f;border:1px solid #ad8857;box-shadow:0 3px 6px #130508;padding:4px 15px;font:500 clamp(18px,1.55vw,25px)/1.1 Heading;color:#f6ddae}
+.paper .mount{padding:4% 4% 0;background:#e7d2af;border:0;box-shadow:0 9px 16px #140909cc}
+.paper img{outline:none;box-shadow:none}
+.paper .mount:before{width:42%;height:24px;background:#a49d73c9;border:none;inset:-11px auto auto 29%;transform:rotate(-7deg)}
+.paper .label{margin:0;display:block;border:none;background:#e7d2af;color:#522032;padding:10px 4px;font:clamp(25px,2.2vw,36px)/1.2 Script}
+.mount{isolation:isolate}
+.arch .mount,.arch .mount:before,.arch img{border-radius:50% 50% 3px 3px / 38% 38% 3px 3px}
+.arch .mount{padding:5%;background:linear-gradient(120deg,#583721,#c4a16b 21%,#654120 42%,#b79762 74%,#533417);border:4px ridge #c6a56d}
+.arch .mount:after,.jade .mount:after{content:"✦";position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:27px;height:27px;font:21px/27px Georgia;color:#edca84;background:#521c2d;border:3px double #c4a16b;box-shadow:0 3px 7px #080507}
+.timber .mount{padding:5.5%;border:6px ridge #884727;background:repeating-linear-gradient(176deg,#3c1c1588 0 1px,#20080933 2px 4px),linear-gradient(115deg,#502010,#a36336,#35170b 60%,#7b4426);box-shadow:inset 0 0 0 2px #261007,0 12px 20px #000c}
+.timber .mount:before{border:1px solid #d49e63;inset:3%}
+.timber img{outline:3px ridge #bc8149}
+.timber .mount:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 4% 6%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 96% 6%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 4% 94%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 96% 94%,#edcf92 1%,#331a10 1.5%,transparent 2%)}
+.iron .mount,.pewter .mount{clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%);padding:8%;background:linear-gradient(135deg,#171616,#c6b9ad 21%,#342e2e 36%,#141112 51%,#766e68 75%,#151113);border:0}
+.iron .mount:before,.pewter .mount:before{clip-path:inherit;inset:1%;background:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 2px 5px),#1c191f;border:0;z-index:-1}
+.iron img{outline:3px double #9b788c}
+.iron .label{border-color:#99788a;color:#e3becf;background:#1d141d}
+.iron .mount,.pewter .mount{filter:drop-shadow(0 8px 10px #090508)}
+.jade .mount,.jade .mount:before,.jade img{border-radius:50%}
+.jade .mount{background:linear-gradient(110deg,#161b10,#65784c,#242e1d 62%,#525e34);border-color:#c4a16b;padding:6%}
+.jade .mount:after{background:#384229}
+.jade .label{background:#26301c}
+.rose .mount{background:linear-gradient(120deg,#511829,#a94f6a,#351119 60%,#7a3149);border:4px double #d5a575;padding:5%}
+.rose .mount,.rose img,.rose .mount:before{border-radius:16% 2%}
+.rose .mount:before{border:1px solid #e7bea2}
+.rose .label{background:#491924}
+.pewter .mount{background:linear-gradient(110deg,#aaa9a1,#524b48,#e0d1b8);padding:6%}
+.pewter .mount:before{background:#463b33}
+.pewter img{outline-color:#ded2bc}
+.cream .mount{background:#ddc9ab;border:5px ridge #d4ba96;padding:6%;border-radius:5px}
+.cream .mount:before{border:1px solid #766048}
+.cream img{outline-color:#764f2f}
+.vinyl .mount{background:#1c151c;border:4px double #bc8ba0;padding:4%;border-radius:5px}
+.vinyl .mount:before{border:1px solid #50384b}
+.vinyl img{outline:1px solid #d2a5b6}
+#privateWall{--room:url('../avenoire-assets/96683dbc948f1b30.webp')}
+.brand b,#envelope b{box-sizing:border-box;flex:none;display:grid;place-items:center;transform:none;overflow:hidden;position:relative}
+.brand b{width:40px;height:40px}
+.brand b svg,#envelope b svg{position:absolute;width:76%;height:60%;left:12%;top:20%;display:block}
+#envelope{transform:none}
+#envelope b{border-width:3px;transform:none;position:absolute;top:50%;left:50%;translate:-50% -50%}
+#envelope:before{clip-path:polygon(0 100%,50% 45%,100% 100%)}
+#envelope:after{clip-path:polygon(0 0,50% 55%,100% 0)}
+html:has(#privateWall[open]){overflow:hidden}
+#privateWall{width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none;overscroll-behavior:contain;overflow:auto;background:linear-gradient(#1511137d,#151113a6),var(--room) center top/cover fixed,var(--ink)}
+#privateWall::backdrop{background:var(--ink)}
+#privateWall .rail{position:sticky;top:0;z-index:3;background:#151113f7;border-bottom:1px solid var(--gold);padding:10px 5%;display:flex;align-items:center;justify-content:space-between;color:var(--gold);font:20px Heading}
+.rail button,#putAway{min-height:46px;padding:6px 16px;border:1px solid var(--gold);background:#501f27;color:var(--cream)}
+#privateWall h2{font:clamp(54px,7vw,94px)/1.15 Heading;margin:36px 0 8px}
+#privateWall p{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font:12px Lora;margin:0}
+#nightGrid{margin:48px auto;width:min(84%,1120px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 5%;align-items:center}
+#nightGrid .piece:nth-child(3n+2){margin-top:30px}
+#nightGrid .label{max-width:100%}
+#putAway{margin-bottom:56px}
+@media(max-width:900px){#nightGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#nightGrid .piece:nth-child(3n+2){margin:0}}
+@media(max-width:550px){#nightGrid{grid-template-columns:1fr;width:min(80%,355px)}#privateWall .rail{font-size:17px}#privateWall{background-attachment:scroll;background-size:auto,auto 100svh,auto;background-repeat:repeat-y}}
+@media(prefers-reduced-motion:reduce){#nightGrid .piece{transition:none}}
+#privateWall #rossNote{width:fit-content;max-width:85%;margin:26px auto 0;padding:16px 28px 12px;box-sizing:border-box;background:#efdcbb var(--sheet,none) center/cover;color:#432022;text-align:center;font:clamp(28px,3.5vw,42px)/1.25 Script,cursive;box-shadow:0 6px 18px #08030380;transform:rotate(-1deg)}
+#rossNote cite{display:block;text-align:right;font:inherit;font-size:.82em}
+@media(min-width:1051px){#places{gap:clamp(10px,1.45vw,27px);font-size:clamp(16px,1.32vw,21px);white-space:nowrap}}
+#flakes18{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#flakes18 i{position:absolute;top:-8px;background:white;width:3px;height:3px;border-radius:100%;animation:snow18 linear infinite}
+@keyframes snow18{to{transform:translate(-5vw,103vh)}}
+#benchLinks,.tabs18{display:flex;justify-content:center;gap:8px 24px;flex-wrap:wrap;font:21px Heading;color:var(--cream);margin:0 auto 26px}
+#benchLinks a:hover,.tabs18 button[aria-pressed=true],.tabs18 button:hover{color:#f2c88d;border-bottom:1px solid var(--gold)}
+.tabs18 button{min-height:44px;border-bottom:1px solid transparent}
+#scene18{position:relative;isolation:isolate;box-shadow:0 10px 30px #090509;outline:1px solid var(--gold);outline-offset:5px}
+#scene18 img{display:block;width:100%}
+#scene18 button{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;display:grid;place-items:center;z-index:2}
+#scene18 [data-tool]:after{content:"+";font:24px/28px Georgia;background:#27190cd9;border:1px solid #ffe3a7;width:29px;height:29px;border-radius:100%;color:#ffebbe;box-shadow:0 0 12px #f8bb5e}
+#scene18 button:hover:after{background:#813038}
+#scene18 #littleKey{left:64%;top:66%;width:7%;min-width:44px;color:#eeba6a;transform:translate(-50%,-50%) rotate(-12deg);filter:drop-shadow(1px 2px 1px #180b07)}
+#littleKey svg,#pony svg{width:100%;display:block}
+#littleKey:hover{color:white!important}
+#measure{position:relative;margin-top:10px;background:repeating-linear-gradient(90deg,#381e0c 0 1px,transparent 1px 1%) top/100% 7px no-repeat,repeating-linear-gradient(90deg,#381e0c 0 1px,transparent 1px 5%) top/100% 14px no-repeat,linear-gradient(96deg,#a5743d,#edcd91,#b98c53);box-shadow:inset 0 -3px 5px #542d18;height:44px}
+#measure [data-tool="4"]{width:100%;height:100%;font:12px Lora;letter-spacing:.16em;color:#361d12;padding-top:10px}
+#pony{position:absolute;left:35%;bottom:2px;width:clamp(46px,6vw,86px);color:#381e11;filter:drop-shadow(1px 1px 0 #f7d395);margin-left:-22px}
+#toolNote,.hand18{font:clamp(26px,3vw,36px)/1.3 Script;color:#eed9b4;display:block;margin:24px auto 0;max-width:32em}
+#inkSpread,#post18{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:5%;padding:4%;background:linear-gradient(120deg,#37241f,#211818);border-block:3px double var(--gold)}
+#inkDetail{background-size:434.4% auto;box-shadow:0 0 0 5px #2d1a12,0 0 0 6px var(--gold),0 15px 25px #100b0a}
+#inkWords small,#leaf18 small{letter-spacing:.14em;text-transform:uppercase;font:12px Lora;color:#e6bd81}
+#inkWords h3,#leaf18 h3{font:clamp(30px,3vw,46px)/1.1 Heading;margin:12px 0}
+#inkWords .tabs18{gap:4px 16px;margin-bottom:20px}
+#sheetDialog{background:#130e10;border:1px solid var(--gold);padding:4px;max-width:96vw;max-height:96dvh}
+#sheetDialog::backdrop{background:#090607eb}
+#sheetClose{position:sticky;top:0;width:100%;height:44px;color:var(--cream);background:#193b32}
+#inkSheet{display:block;max-width:100%;max-height:86dvh}
+#post18{background:linear-gradient(110deg,#12201df7,#12201dad),var(--shop) center/cover;grid-template-columns:30% 1fr}
+#post18 .tabs18{flex-direction:column;gap:15px;margin:0}
+#leaf18{background:#edd2a3 var(--sheet) center/cover;text-align:left;transform:rotate(-1deg);box-shadow:2px 4px #b69467,6px 8px 16px #0d0807;color:#361912;padding:7%}
+#leaf18 small{color:#6c3029}
+#leaf18 p,#incident p{white-space:pre-line}
+#leaf18 i{font:34px Script;display:block;text-align:right}
+#nightGrid .hand18,#quip{font:26px/1.25 Script;color:#f3dfc1;margin:13px auto 0}
+#quip{max-width:min(70vw,540px);text-align:center}
+#quip:empty{display:none}
+#viewer:has(#quip:not(:empty)) #large{max-height:61dvh}
+@media(max-width:760px){
+#benchLinks,.tabs18{font-size:18px;gap:4px 15px}
+#measure [data-tool="4"]{text-align:left;padding-left:9px;font-size:10px;letter-spacing:0}
+#scene18 [data-tool]:after{width:22px;height:22px;font:19px/21px Georgia}
+#inkDetail{width:min(100%,370px);margin:auto}
+#quip{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){#flakes18 i{animation:none;top:40%}#flakes18{display:none!important}}
+@media print{#flakes18{display:none!important}}
+#workshop{max-width:940px;margin-inline:auto}
+#toolNote{scroll-margin-bottom:30px}
+#measure [data-tool="4"]{text-align:left;padding-left:4%}
+#measure [data-tool="4"]:hover{color:#7a1823}
+@media(min-width:1051px) and (max-width:1350px){#places{gap:11px;font-size:16px}.shelf{font-size:15px}.brand{font-size:21px}}
+@media(max-width:420px){#measure [data-tool="4"]{padding-left:6px;font-size:9px}}
+#roscoe .snap,#roscoe #scribble,#roscoe #rPaper,#roscoe #rlRecord img,#roscoe #leaf18,#privateWall #rossNote,#nightGrid .piece,#roscoe #blink{transform:none}
+#roscoe #blink:hover{transform:scale(1.04)}
+#roscoe #rPaper:before{left:50%;translate:-50% 0;box-sizing:border-box}
+#roscoe #rPaper{padding-top:max(36px,9%)}
+#roscoe #littleKey{transform:translate(-50%,-50%)}
+#nightGrid{align-items:start}
+#nightGrid .piece:nth-child(3n+2){margin-top:0}
+#nightGrid .piece:hover,#nightGrid .piece:focus-visible{transform:translateY(-4px)}
+#incident{width:min(92vw,600px);max-width:92vw;max-height:92dvh;padding:0;border:0;text-align:left;box-shadow:0 3px #bda277,0 7px 0 -1px #5c2b2b,0 11px 0 -2px #e0c49a,0 28px 70px #000b;color:#392019;background:#f6e6c3 var(--sheet) center/cover;overscroll-behavior:contain;scrollbar-width:thin}
+#incident::backdrop{background:#0c090be0;backdrop-filter:blur(4px)}
+html:has(#incident[open]){overflow:hidden}
+#casePage{padding:30px 7% 12px 9%;background:linear-gradient(90deg,transparent 5%,#94322d50 5% calc(5% + 1px),transparent calc(5% + 1px))}
+#incident .caseHead{padding-right:28px;border-bottom:3px double #83593885}
+#incident small{display:inline-block;color:#822835;text-transform:uppercase;font:600 12px/1.5 'Courier New',monospace;letter-spacing:.11em;border:1.5px solid;padding:3px 7px}
+#incident h2{font:500 clamp(32px,5vw,49px)/1.08 Heading;letter-spacing:-.025em;color:#17392f;margin:10px 0 12px}
+#incident #reportX{top:8px;right:8px;color:#662530;z-index:2;font-size:32px}
+#incident #reportX:hover{color:var(--cream);background:#662530}
+.clues{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:start;margin:26px 0 8px}
+#incident figure{position:relative;margin:6px 0 0;padding:7px 7px 2px;background:#fffae9;box-shadow:1px 3px 6px #41140c55}
+#incident figure div{aspect-ratio:1;background-size:285% auto;background-position:21% 60%}
+#incident figcaption{font:26px/1.35 Script;text-align:center}
+#incident figure:before,#incident .marginNote span:before{content:"";position:absolute;width:56%;height:18px;left:22%;top:-9px;background:repeating-linear-gradient(83deg,#ffffff1a 0 1px,transparent 1px 3px),#344f3bd4;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,97% 30%,100% 62%,96% 80%,100% 100%,0 100%,3% 67%,0 40%,3% 25%)}
+#incident p{margin:0;font:17px/28px Lora,serif;background:repeating-linear-gradient(transparent 0 27px,#6c756448 27px 28px)}
+#signedBy{display:block;text-align:right;font:30px/1.45 Script;color:#60312c;margin-top:5px}
+.marginNote{display:flex;align-items:center;gap:6%;margin:10px 0 4px}
+.marginNote img{width:27%;margin:0 3.5%;filter:drop-shadow(1px 2px 2px #47261b52)}
+.marginNote span{position:relative;display:block;width:60%;font:clamp(24px,3vw,30px)/1.15 Script;background:#eed2b1;color:#692532;padding:18px 14px 10px;text-align:center;box-shadow:0 2px 5px #52311b38}
+#incident .marginNote span:before{background:#8c3940b5;transform:rotate(3deg);width:35%;left:32.5%}
+.caseFoot{display:flex;align-items:center;justify-content:space-between;padding:10px 7%;background:#193b32;border-top:3px double #e5c588;position:sticky;bottom:0}
+#incident .caseFoot button{color:#ffe6b2;font-size:23px;line-height:1;min-width:44px}
+#incident #closeReport{font:20px/1.1 Heading;min-height:44px;padding:9px 18px}
+#incident .caseFoot button:disabled{opacity:.32;cursor:default}
+.caseFoot.first button:disabled{visibility:hidden}
+@media(max-width:560px){
+#casePage{padding:20px 6% 8px 9%}
+#incident small{letter-spacing:.06em;font-size:11px}
+#incident h2{font-size:32px}
+#incident p{font:16px/25px Lora;background-size:100% 25px;background-image:linear-gradient(transparent 24px,#6c756448 24px)}
+.clues{display:block;margin-top:16px}
+#incident figure{float:left;width:39%;margin:7px 16px 9px 0;padding:5px 5px 1px}
+#incident figcaption{font-size:21px}
+#signedBy{font-size:26px}
+.marginNote{clear:both}
+.marginNote span{padding:14px 8px 8px;font-size:23px}
+.caseFoot{padding:8px 4%}
+#incident #closeReport{font-size:18px;padding:8px 12px}
+}
+#rlStill{aspect-ratio:auto 1672/941}
+#rlCover{aspect-ratio:1}
+@media(max-width:370px){
+header>div{gap:4px}
+.brand{font-size:18px;gap:6px}
+.brand small{font-size:8px;letter-spacing:.19em}
+#menu{padding:8px 2px;font-size:18px;white-space:nowrap}
+footer{justify-content:center}
+}
+
+#roscoe:before,#roscoe .rFront:after{content:none}
+#roscoe .rFront{display:grid;grid-template-columns:46% 54%;min-height:0;background:#112620;border-bottom:1px solid var(--gold);align-items:stretch}
+#roscoe #rlHorse{position:relative;grid-area:1/2;width:100%;aspect-ratio:auto;min-height:50vw;mask-image:none;z-index:0;background:var(--ross) center top/cover no-repeat;box-shadow:-1px 0 var(--gold)}
+#roscoe #rlEye{top:21.816vw}
+#roscoe .rLead{grid-area:1/1;width:100%;align-self:center;padding:5vw 2vw 5vw 4.6vw}
+#roscoe .rLead h1{font-size:clamp(44px,6.25vw,130px)}
+#roscoe .rLead small{margin:0 0 25px}
+#roscoe .rLead .play{padding:12px 18px}
+.thin18{border:1px solid var(--gold);padding:10px 16px;font:18px Heading;background:#120d0bc9}
+.thin18:hover{background:var(--cranberry)}
+@media(min-width:761px) and (max-width:930px){#roscoe .rLead .play{font-size:15px;padding:12px}#roscoe .rLead small{font-size:10px;letter-spacing:.1em}}
+@media(max-width:760px){
+ #roscoe .rFront{display:block}
+ #roscoe #rlHorse{height:87vw;box-shadow:0 1px var(--gold)}
+ #roscoe #rlEye{top:40.4vw}
+ #roscoe .rLead{padding:32px 5%}
+ #roscoe .rLead h1{font-size:clamp(42px,13.3vw,88px)}
+ #roscoe .rLead small{margin:0 0 16px}
+}
+
+#roscoe #rlHorse{box-shadow:none;mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.04) 4%,rgba(0,0,0,.16) 8%,rgba(0,0,0,.45) 14%,rgba(0,0,0,.78) 20%,rgba(0,0,0,.95) 25%,#000 31%)}
+@media(min-width:761px){
+ #roscoe #rlHorse{grid-area:1/1/2/3;justify-self:end;width:61%}
+ #roscoe #rlEye{top:24.644vw}
+ #roscoe .rLead{position:relative;z-index:1}
+}
+@media(max-width:760px){
+ #roscoe #rlHorse{height:99vw;mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.96) 65%,rgba(0,0,0,.76) 73%,rgba(0,0,0,.36) 84%,rgba(0,0,0,.07) 94%,transparent)}
+ #roscoe .rLead{position:relative;margin-top:-12vw;padding-top:1.6vw}
+}
+</style></head><body id="top"><header><div><a class="brand" href="#top"><b aria-hidden="true"><svg viewBox="19 -791 1934 1102" fill="currentColor"><path d="M894 42Q866 42 838.5 29.0Q811 16 787 -9Q752 -45 726.5 -95.5Q701 -146 683.0 -199.5Q665 -253 655.0 -297.5Q645 -342 641 -366Q604 -295 564.5 -225.5Q525 -156 464 -89Q406 -26 337.0 6.5Q268 39 194 39Q171 39 147 36Q81 28 50.0 -2.0Q19 -32 19 -66Q19 -103 52.0 -133.0Q85 -163 146 -163Q166 -163 189.0 -159.0Q212 -155 237 -146Q248 -142 248 -137Q248 -133 240 -133Q235 -133 232 -134Q199 -146 173 -146Q131 -146 109.0 -121.5Q87 -97 87 -68Q87 -40 111.0 -16.0Q135 8 185 8Q248 8 301.0 -21.5Q354 -51 400.0 -102.5Q446 -154 488.0 -219.5Q530 -285 570 -356Q637 -475 691.5 -572.5Q746 -670 807 -738Q780 -741 752.0 -742.0Q724 -743 695 -743Q632 -743 564.5 -736.5Q497 -730 434 -716Q349 -698 288.0 -662.5Q227 -627 191.5 -583.5Q156 -540 147 -496Q144 -480 144 -465Q144 -414 178.0 -386.0Q212 -358 256 -358Q284 -358 312.5 -369.5Q341 -381 364 -406Q383 -426 392.0 -443.5Q401 -461 402 -470Q403 -484 408 -484Q411 -484 413.5 -479.0Q416 -474 415 -469Q411 -446 401.0 -424.0Q391 -402 377 -387Q349 -358 313.0 -344.0Q277 -330 244 -330Q205 -330 170.5 -347.0Q136 -364 115.0 -396.5Q94 -429 94 -477Q94 -533 133.0 -591.5Q172 -650 250.5 -695.0Q329 -740 446 -757Q505 -765 560.5 -769.5Q616 -774 668 -774Q710 -774 750.0 -771.0Q790 -768 829 -763Q855 -790 864 -790Q871 -790 871 -779Q871 -775 870.0 -769.0Q869 -763 867 -757Q894 -753 919.5 -748.5Q945 -744 965 -738Q1044 -716 1080.5 -680.5Q1117 -645 1117 -604Q1117 -560 1077.5 -516.0Q1038 -472 966.5 -438.0Q895 -404 799 -388Q768 -383 744.5 -381.0Q721 -379 704 -378Q706 -368 713.0 -336.0Q720 -304 733.0 -260.5Q746 -217 766.5 -169.0Q787 -121 816 -78Q839 -44 863.0 -22.0Q887 0 914 0Q931 0 949.5 -9.0Q968 -18 988 -38Q1012 -62 1032.0 -92.0Q1052 -122 1066.0 -149.5Q1080 -177 1087 -193Q1093 -193 1096.0 -192.0Q1099 -191 1099 -184Q1095 -174 1085.0 -152.5Q1075 -131 1061.5 -104.5Q1048 -78 1032.0 -52.0Q1016 -26 1000 -8Q977 17 948.5 29.5Q920 42 894 42ZM662 -405Q691 -410 724.0 -412.0Q757 -414 789 -418Q841 -425 887.0 -445.5Q933 -466 968.5 -495.0Q1004 -524 1024.0 -556.5Q1044 -589 1044 -619Q1044 -687 953 -713Q935 -718 906.5 -723.0Q878 -728 855 -732Q807 -650 756.5 -571.0Q706 -492 662 -405ZM1827 311Q1817 311 1814.0 307.5Q1811 304 1811 300Q1829 297 1846.0 273.5Q1863 250 1863 219Q1863 170 1831.0 124.5Q1799 79 1741.0 41.0Q1683 3 1605.5 -24.5Q1528 -52 1436 -65Q1402 -17 1359.5 23.5Q1317 64 1265.5 88.5Q1214 113 1154 113Q1091 113 1058.0 84.0Q1025 55 1025 17Q1025 -18 1053.5 -53.5Q1082 -89 1140.5 -112.5Q1199 -136 1289 -136Q1358 -136 1429 -124Q1454 -168 1474.0 -212.0Q1494 -256 1509 -295Q1410 -299 1353.0 -325.5Q1296 -352 1272.0 -392.0Q1248 -432 1248 -474Q1248 -527 1280.0 -574.5Q1312 -622 1367.0 -652.0Q1422 -682 1490 -682Q1498 -682 1500.0 -676.0Q1502 -670 1502 -666Q1464 -666 1428.5 -649.0Q1393 -632 1365.0 -603.5Q1337 -575 1320.5 -540.0Q1304 -505 1304 -468Q1304 -432 1323.0 -397.5Q1342 -363 1388.0 -340.0Q1434 -317 1517 -315Q1526 -338 1532.5 -357.5Q1539 -377 1544 -391Q1568 -463 1595.5 -534.0Q1623 -605 1658.5 -663.0Q1694 -721 1743.0 -756.0Q1792 -791 1860 -791Q1904 -791 1928.5 -766.0Q1953 -741 1953 -697Q1953 -654 1933.0 -602.5Q1913 -551 1877.0 -500.0Q1841 -449 1792.0 -405.0Q1743 -361 1685.0 -332.0Q1627 -303 1563 -296Q1548 -264 1525.0 -215.5Q1502 -167 1470 -116Q1557 -96 1634.5 -62.0Q1712 -28 1771.5 15.5Q1831 59 1865.0 108.5Q1899 158 1899 207Q1899 251 1877.0 281.0Q1855 311 1827 311ZM1860 -740Q1817 -740 1779.0 -702.5Q1741 -665 1706.5 -603.5Q1672 -542 1639.0 -467.0Q1606 -392 1573 -318Q1632 -326 1683.0 -354.0Q1734 -382 1776.0 -422.5Q1818 -463 1848.0 -509.0Q1878 -555 1894.0 -599.5Q1910 -644 1910 -679Q1910 -707 1898.0 -723.5Q1886 -740 1860 -740ZM1050 31Q1050 56 1077.0 74.5Q1104 93 1154 93Q1228 93 1288.0 45.5Q1348 -2 1395 -70Q1342 -75 1289 -75Q1207 -75 1154.0 -58.5Q1101 -42 1075.5 -17.5Q1050 7 1050 31Z"/></svg></b><span>Linscott Restoration<small>Bellwether Bay · VT</small></span></a>
+<button id="menu" aria-expanded="false" aria-controls="places">Explore ☰</button>
+<nav id="places" aria-label="Linscott Restoration">
+<a href="#rIntro">Meet Ross</a><a href="#workshop">Workbench</a><a href="#rLedger">The Unclaimed Room</a><a href="#rTown">Around town</a><a href="#rlAlbum">Photographs</a><a href="#rlRecord">Music</a><a href="#afterHours">After Hours</a><a class="mobileBack" href="../index.html#bookshelves">← The Bookshelves</a></nav>
+<a class="shelf" href="../index.html#bookshelves">← The Bookshelves</a></div></header><main class="wrap desk" id="roscoe">
+<div class="rFront">
+<div id="rlHorse" role="group" aria-label="Roscoe inspecting the rocking horse"><button id="rlEye" aria-label="Did the rocking horse just blink?"></button></div>
+<div class="rLead">
+<small>Roscoe Linscott &nbsp; ✦ &nbsp; Bellwether Bay, VT</small>
+<h1 tabindex="-1">The Christmas<br><i>He Forgot</i></h1>
+<p>The bell over the workshop door rings. Roscoe looks up from a wooden rocking horse.</p>
+<blockquote>“Thank God. A witness.”</blockquote>
+<a class="play" href="https://www.dreamjourneyai.com/app/creation/84d0dd0a-31da-459f-b3d0-551c6fab85f7" target="_blank" rel="noopener noreferrer">Meet Roscoe on DreamJourney ↗</a><a class="enter" href="#rIntro">Step inside ↓</a>
+<div>AnyPOV &nbsp; · &nbsp; Slow burn &nbsp; · &nbsp; Grief &amp; healing</div></div></div>
+<div class="inner"><article class="spread" id="rIntro">
+<figure class="snap"><div id="portrait" role="img" aria-label="Roscoe at work"></div><figcaption>Bellwether Bay, VT</figcaption><button id="blink" aria-label="Ask Roscoe about the horse"><img src="../avenoire-assets/92ae0819ae15fc5a.png" alt="It blinked!"></button></figure>
+<div class="file"><small>Linscott Restoration &nbsp; · &nbsp; Open house, 22 December</small>
+<h2><img src="../avenoire-assets/e15372935b88efd2.webp" alt="Roscoe Linscott"></h2>
+<div class="wbtabs" role="group" aria-label="Roscoe’s file"><button aria-pressed="true">The story</button><button aria-pressed="false">Meet Ross</button><button aria-pressed="false">First lines</button></div>
+<div id="notes" aria-live="polite">
+<section><h3>A seat at the workbench</h3>
+<p>Three Christmases ago, Roscoe lost his little sister, Lucia. He still makes room in the workshop for twelve pieces each December. It’s the walk down to the river with a lantern in his hand that he’s been skipping.</p>
+<p>Today, the apprentice is out, a rocker’s loose and the man behind the counter would love a second opinion on those painted eyes.</p></section>
+<section hidden><h3>Roscoe James Linscott</h3><p>Ross to his friends. RJ works too. At 34, he owns Linscott Restoration, takes his coffee strong and plays a guitar with a mended crack when nobody’s listening.</p><p>He and Lucia used to argue over the sugar in her cinnamon-orange biscuits. She changed the recipe every December. Every batch was apparently her best.</p><em>6′2″ &nbsp; · &nbsp; 18 February &nbsp; · &nbsp; Master carpenter</em></section>
+<section hidden><h3>What brings you in?</h3><p id="line">“Before we talk prices, has that horse always looked at people like that?”</p><div class="pick"><button id="nextline">Another line</button><button id="copyline">Copy line</button></div></section>
+</div><a class="play" href="https://www.dreamjourneyai.com/app/creation/84d0dd0a-31da-459f-b3d0-551c6fab85f7" target="_blank" rel="noopener noreferrer">Chat on DreamJourney ↗</a><div id="scribble">I swear the horse moved. — Mochi</div></div></article>
+<section class="rBlock" id="workshop">
+<small>Linscott Restoration &nbsp; / &nbsp; Personal effects</small>
+<h2>At the workbench</h2>
+<div role="navigation" aria-label="Explore the workshop" id="benchLinks"><a href="#workshop">Workbench</a><a href="#inkBook">Beneath the Ink</a><a href="#letters">Unsent letters</a></div>
+<div id="scene18">
+<img alt="The workshop looking out over Bellwether Bay, a wooden rocking horse beside the window" id="shop18">
+<button style="left:14%;top:64%" aria-label="Coffee mug" data-tool="0"></button>
+<button style="left:29%;top:86%" aria-label="Sketchbook" data-tool="1"></button>
+<button style="left:46%;top:64%" aria-label="Wood shavings" data-tool="2"></button>
+<button style="left:33%;top:41%" aria-label="Rocking horse" data-tool="3"></button>
+<button id="littleKey" aria-label="Pick up the little brass key" title="A brass key"><svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="4"><circle cx="16" cy="20" r="11"/><circle cx="16" cy="20" r="5" stroke-width="2"/><path d="M27 20H74M35 15V25M40 15V25M59 20v10h6v-4h5v4h4V19"/></svg></button>
+</div>
+<div id="measure"><button data-tool="4" aria-label="Inspect Ross’s measuring tape">↤ &nbsp; INCHES &nbsp; ↦</button>
+<button id="pony" data-tool="3" aria-label="Inspect the little horse on the tape"><svg viewBox="0 0 90 60" fill="currentColor"><path d="M12 45Q44 61 78 45L82 48Q45 69 8 48ZM21 47L32 32Q26 27 29 21Q22 21 18 36L9 39Q17 12 35 18Q50 25 55 10L53 4L61 8L66 3L67 11L78 22L73 26L63 22L58 32L70 46L64 48L51 35H39L27 49Z"/><circle cx="66" cy="16" r="2" fill="#26150d"/><path d="M35 19Q43 37 52 17" fill="#883437"/></svg></button></div>
+<div id="toolNote" aria-live="polite">Pick up something on the bench. Mind the coffee.</div>
+</section>
+<section class="rBlock" id="inkBook">
+<small>Roscoe James Linscott &nbsp; / &nbsp; Four marks</small><h2>Beneath the Ink</h2>
+<div id="inkSpread"><div id="inkDetail" role="img"></div><div id="inkWords">
+<div class="tabs18"><button>Camellia</button><button>Snowdrop</button><button>Star</button><button>Swallow</button></div>
+<div aria-live="polite"><small id="inkPlace"></small><h3 id="inkTitle"></h3><p id="inkCopy"></p></div>
+<button class="thin18" id="inkFull">See the full tattoo sheet ↗</button>
+</div></div></section>
+<section class="rBlock" id="letters">
+<small>From the bottom drawer</small><h2>Unsent letters</h2>
+<div id="post18"><div class="tabs18"><button>To the night shift</button><button>Before you go</button><button>For Lucia</button><button id="locked18">◇ &nbsp; Locked drawer</button></div>
+<article aria-live="polite" id="leaf18"><small></small><h3></h3><p></p><i></i></article></div>
+</section>
+<section id="rLedger" class="rBlock">
+<small>Linscott Restoration &nbsp; / &nbsp; December ledger</small>
+<h2>The Unclaimed Room</h2>
+<p>Each December, Ross sets aside twelve pieces for the open house. Some can go to new homes. Others have owners coming back for them. Pick a tag to read his bench notes.</p>
+<div class="rBook"><div id="rTags"></div>
+<div id="rPaper" aria-live="polite" aria-atomic="true"><small id="rNum"></small><h3 id="rItem"></h3><p id="rNote"></p><i>R. J. Linscott</i><div><button id="rPrev" aria-label="Previous repair">←</button><span id="rCount"></span><button id="rNext" aria-label="Next repair">→</button></div></div></div>
+<button id="keepTag">Print this repair tag ↗</button></section>
+<section id="rTown" class="rBlock">
+<small>From the shop to the river</small><h2>Ask around town</h2>
+<div id="rPlaces"></div>
+<figure><img id="rView" loading="eager" alt=""><figcaption aria-live="polite"><h3 id="rWhere"></h3><p id="rWho"></p><button id="rZoom">View photograph ↗</button></figcaption></figure>
+</section>
+<section id="rlAlbum" aria-labelledby="rlHeading">
+<h2 id="rlHeading">December photographs</h2>
+<button id="rlScene" aria-haspopup="dialog"><img id="rlStill" src="../avenoire-assets/9276a7db947caf83.webp" alt="Roscoe studying the full-size writing desk" loading="eager"><span>A drawer that won’t budge.<b aria-hidden="true">⤢</b></span></button>
+<div id="rlStrip"></div>
+<div id="rlRecord">
+<img id="rlCover" alt="Christmas single cover" loading="eager">
+<div><small>Bitten Halo &nbsp; ✦ &nbsp; Non-canon · 30 sec</small>
+<h3>Merry Fucking Christmas, Mr Linscott</h3>
+<audio controls preload="none" id="rlTrack" aria-label="Preview Merry Fucking Christmas, Mr Linscott"></audio>
+<a id="rlStudio" href="../index.html#studio/roscoe">Take it to The Studio →</a></div>
+</div></section><section id="afterHours" aria-labelledby="ahTitle"><button id="envelope" aria-label="Open After Hours, ages 18 and over" aria-haspopup="dialog"><b aria-hidden="true"><svg viewBox="19 -791 1934 1102" fill="currentColor"><path d="M894 42Q866 42 838.5 29.0Q811 16 787 -9Q752 -45 726.5 -95.5Q701 -146 683.0 -199.5Q665 -253 655.0 -297.5Q645 -342 641 -366Q604 -295 564.5 -225.5Q525 -156 464 -89Q406 -26 337.0 6.5Q268 39 194 39Q171 39 147 36Q81 28 50.0 -2.0Q19 -32 19 -66Q19 -103 52.0 -133.0Q85 -163 146 -163Q166 -163 189.0 -159.0Q212 -155 237 -146Q248 -142 248 -137Q248 -133 240 -133Q235 -133 232 -134Q199 -146 173 -146Q131 -146 109.0 -121.5Q87 -97 87 -68Q87 -40 111.0 -16.0Q135 8 185 8Q248 8 301.0 -21.5Q354 -51 400.0 -102.5Q446 -154 488.0 -219.5Q530 -285 570 -356Q637 -475 691.5 -572.5Q746 -670 807 -738Q780 -741 752.0 -742.0Q724 -743 695 -743Q632 -743 564.5 -736.5Q497 -730 434 -716Q349 -698 288.0 -662.5Q227 -627 191.5 -583.5Q156 -540 147 -496Q144 -480 144 -465Q144 -414 178.0 -386.0Q212 -358 256 -358Q284 -358 312.5 -369.5Q341 -381 364 -406Q383 -426 392.0 -443.5Q401 -461 402 -470Q403 -484 408 -484Q411 -484 413.5 -479.0Q416 -474 415 -469Q411 -446 401.0 -424.0Q391 -402 377 -387Q349 -358 313.0 -344.0Q277 -330 244 -330Q205 -330 170.5 -347.0Q136 -364 115.0 -396.5Q94 -429 94 -477Q94 -533 133.0 -591.5Q172 -650 250.5 -695.0Q329 -740 446 -757Q505 -765 560.5 -769.5Q616 -774 668 -774Q710 -774 750.0 -771.0Q790 -768 829 -763Q855 -790 864 -790Q871 -790 871 -779Q871 -775 870.0 -769.0Q869 -763 867 -757Q894 -753 919.5 -748.5Q945 -744 965 -738Q1044 -716 1080.5 -680.5Q1117 -645 1117 -604Q1117 -560 1077.5 -516.0Q1038 -472 966.5 -438.0Q895 -404 799 -388Q768 -383 744.5 -381.0Q721 -379 704 -378Q706 -368 713.0 -336.0Q720 -304 733.0 -260.5Q746 -217 766.5 -169.0Q787 -121 816 -78Q839 -44 863.0 -22.0Q887 0 914 0Q931 0 949.5 -9.0Q968 -18 988 -38Q1012 -62 1032.0 -92.0Q1052 -122 1066.0 -149.5Q1080 -177 1087 -193Q1093 -193 1096.0 -192.0Q1099 -191 1099 -184Q1095 -174 1085.0 -152.5Q1075 -131 1061.5 -104.5Q1048 -78 1032.0 -52.0Q1016 -26 1000 -8Q977 17 948.5 29.5Q920 42 894 42ZM662 -405Q691 -410 724.0 -412.0Q757 -414 789 -418Q841 -425 887.0 -445.5Q933 -466 968.5 -495.0Q1004 -524 1024.0 -556.5Q1044 -589 1044 -619Q1044 -687 953 -713Q935 -718 906.5 -723.0Q878 -728 855 -732Q807 -650 756.5 -571.0Q706 -492 662 -405ZM1827 311Q1817 311 1814.0 307.5Q1811 304 1811 300Q1829 297 1846.0 273.5Q1863 250 1863 219Q1863 170 1831.0 124.5Q1799 79 1741.0 41.0Q1683 3 1605.5 -24.5Q1528 -52 1436 -65Q1402 -17 1359.5 23.5Q1317 64 1265.5 88.5Q1214 113 1154 113Q1091 113 1058.0 84.0Q1025 55 1025 17Q1025 -18 1053.5 -53.5Q1082 -89 1140.5 -112.5Q1199 -136 1289 -136Q1358 -136 1429 -124Q1454 -168 1474.0 -212.0Q1494 -256 1509 -295Q1410 -299 1353.0 -325.5Q1296 -352 1272.0 -392.0Q1248 -432 1248 -474Q1248 -527 1280.0 -574.5Q1312 -622 1367.0 -652.0Q1422 -682 1490 -682Q1498 -682 1500.0 -676.0Q1502 -670 1502 -666Q1464 -666 1428.5 -649.0Q1393 -632 1365.0 -603.5Q1337 -575 1320.5 -540.0Q1304 -505 1304 -468Q1304 -432 1323.0 -397.5Q1342 -363 1388.0 -340.0Q1434 -317 1517 -315Q1526 -338 1532.5 -357.5Q1539 -377 1544 -391Q1568 -463 1595.5 -534.0Q1623 -605 1658.5 -663.0Q1694 -721 1743.0 -756.0Q1792 -791 1860 -791Q1904 -791 1928.5 -766.0Q1953 -741 1953 -697Q1953 -654 1933.0 -602.5Q1913 -551 1877.0 -500.0Q1841 -449 1792.0 -405.0Q1743 -361 1685.0 -332.0Q1627 -303 1563 -296Q1548 -264 1525.0 -215.5Q1502 -167 1470 -116Q1557 -96 1634.5 -62.0Q1712 -28 1771.5 15.5Q1831 59 1865.0 108.5Q1899 158 1899 207Q1899 251 1877.0 281.0Q1855 311 1827 311ZM1860 -740Q1817 -740 1779.0 -702.5Q1741 -665 1706.5 -603.5Q1672 -542 1639.0 -467.0Q1606 -392 1573 -318Q1632 -326 1683.0 -354.0Q1734 -382 1776.0 -422.5Q1818 -463 1848.0 -509.0Q1878 -555 1894.0 -599.5Q1910 -644 1910 -679Q1910 -707 1898.0 -723.5Q1886 -740 1860 -740ZM1050 31Q1050 56 1077.0 74.5Q1104 93 1154 93Q1228 93 1288.0 45.5Q1348 -2 1395 -70Q1342 -75 1289 -75Q1207 -75 1154.0 -58.5Q1101 -42 1075.5 -17.5Q1050 7 1050 31Z"/></svg></b></button>
+<div><small>18+ &nbsp; · &nbsp; Six photographs</small><h2 id="ahTitle">After Hours</h2><p>“In my defence, the roof was already leaning.”</p><button class="play" id="ahOpen" aria-haspopup="dialog">I’m 18+ · Open the gallery</button></div></section><div class="rEnd">You can still hear the bell from the back room.<br><a class="play" href="https://www.dreamjourneyai.com/app/creation/84d0dd0a-31da-459f-b3d0-551c6fab85f7" target="_blank" rel="noopener noreferrer">Chat on DreamJourney ↗</a></div>
+</div></main><footer><a href="../index.html#bookshelves">← The Bookshelves</a><span>✦ &nbsp; Avenoire &nbsp; ✦</span><a href="#top">Back to the workshop ↑</a></footer>
+<div id="flakes18" aria-hidden="true"></div><dialog id="sheetDialog" aria-label="Tattoo reference"><button autofocus id="sheetClose">Close tattoo sheet ×</button><img id="inkSheet" src="../avenoire-assets/95ab27e5bc6bda92.webp" alt="Ross in his workshop with the camellia, Lucia’s snowdrop, marquetry star and swallow tattoos"></dialog><dialog id="incident" aria-labelledby="incidentTitle"><button type="button" id="reportX" aria-label="Close incident report">×</button>
+<div id="casePage" aria-live="polite">
+<div class="caseHead"><small></small><h2 id="incidentTitle"></h2></div>
+<div class="clues"><figure><div role="img" aria-label="Photograph of the wooden rocking horse"></div><figcaption>Exhibit A</figcaption></figure>
+<div class="writing"><p></p><b id="signedBy"></b></div></div>
+<div class="marginNote"><img alt="" src="../avenoire-assets/70cda1209ec933a2.png"><span></span></div>
+</div>
+<div class="caseFoot"><button id="older" aria-label="Previous incident">←</button><button type="button" id="closeReport" autofocus>Close report</button><button id="newer" aria-label="Next incident">→</button></div></dialog><dialog id="privateWall" aria-labelledby="nightTitle">
+<div class="rail"><span>Linscott Restoration</span><button type="button" id="sealUp" autofocus>Close gallery ×</button></div>
+<h2 id="nightTitle">After Hours</h2><p>✦ &nbsp; Bellwether Bay · 18+ &nbsp; ✦</p>
+<blockquote id="rossNote">“You could’ve just asked, sweetheart.” <cite>— Ross</cite></blockquote><div id="nightGrid"></div><button id="putAway">Seal the envelope</button></dialog><dialog id="viewer" aria-labelledby="caption"><button id="xart" autofocus aria-label="Close artwork">×</button><img id="large" alt=""><div id="captionbar"><button id="prevart" aria-label="Previous artwork">←</button><div aria-live="polite"><h2 id="caption"></h2><div id="counter"></div><div id="quip"></div></div><button id="nextart" aria-label="Next artwork">→</button></div></dialog><script>const $=q=>document.querySelector(q),view=$('#viewer'),large=$('#large');
+let indexArt=0;
+const works=[["Linscott Restoration", "Dreamscapes", "gold", "../avenoire-assets/ac42c4ea81aedb81.webp", "A rocking horse on the workbench overlooking snowy Bellwether Bay"], null, null, ["At the bench", "Portraits", "gold", "../avenoire-assets/2b52f23a2cd8c18d.webp", "Roscoe planing a piece of wood"], null, ["By the river", "Dreamscapes", "print", "../avenoire-assets/83fa3cf8db0af29c.webp", "A snowdrop lantern and a photograph beside a snowy river"], null, ["Snowed in", "Dreamscapes", "gold", "../avenoire-assets/286f468fe43b62f8.webp", "Cards and biscuits by a lantern in a snowy shop"], ["Market day", "Portraits", "paper", "../avenoire-assets/20b923c13c005c5d.webp", "Roscoe carrying gifts through the Christmas market"], ["Sleigh down", "Dreamscapes", "print", "../avenoire-assets/b9518d89e7d1a0f7.webp", "A wooden reindeer in pieces in the Christmas market"], ["Star baker", "Portraits", "paper", "../avenoire-assets/7553de65d7d8cf4e.webp", "Roscoe cutting star biscuits"], null, null, null];
+function displayArt(n){
+ const items=nightMode?nightPhotos:rlAlbum;
+ indexArt=(n+items.length)%items.length;
+ const [title,group,style,src,alt]=items[indexArt];
+ large.src=src;large.alt=alt;
+ $('#quip').textContent=nightMode?'“'+scribbles[indexArt]+'”':'';$('#caption').textContent=title;$('#counter').textContent=group+' · '+(indexArt+1)+' / '+items.length;
+}
+$('#xart').onclick=()=>view.close();
+$('#prevart').onclick=()=>displayArt(indexArt-1);
+$('#nextart').onclick=()=>displayArt(indexArt+1);
+view.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();displayArt(indexArt+(e.key==='ArrowLeft'?-1:1))}});
+view.addEventListener('click',e=>{if(e.target===view){const r=view.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)view.close()}});
+let touchX;
+large.ontouchstart=e=>{touchX=e.touches.length===1?e.touches[0].clientX:null};
+large.ontouchend=e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>50)displayArt(indexArt+(dx<0?1:-1));touchX=null};
+
+const blinkClip=new Audio('../avenoire-assets/e768aa2e8f3416ea.mp3');
+function playBlink(){
+ blinkClip.currentTime=0;
+ blinkClip.play().catch(()=>{});
+}
+function rPortrait(i){
+ const p=$('#portrait'),w=works[i===0?3:10];
+ p.style.backgroundImage=i===1?'var(--cafe)':'url("'+w[3]+'")';
+ p.setAttribute('aria-label',i===1?'Roscoe laughing over coffee':w[4])
+}
+rPortrait(0);
+const repairs=[
+ ['Music box','Sticks halfway through. I’ve heard the first six notes about ninety times now. If you know the seventh, please come in.'],
+ ['Rocking horse','Loose rocker. Check the joint. Oliver wants to repaint the eyes. Need the donor’s permission first. In the meantime, turn it round.'],
+ ['Kitchen table','Brace the legs. Leave the old repairs alone. Somebody went to a lot of trouble with a very small selection of tools.'],
+ ['Record cabinet','One bad hinge. Record came with it, so we’ll test the door properly. Both sides.'],
+ ['Dollhouse','Floor’s warped upstairs. Oliver volunteered to cut the trim before he saw how many windows there were.'],
+ ['Jewellery box','Owner’s keeping it. Take it off the display list. Ask about the hinge when they come in.'],
+ ['Acoustic guitar','Check the bridge before anybody tunes it. That includes me.'],
+ ['Recipe box','Cleared to share. Does that say one teaspoon or one tablespoon? Depends how much you like cloves, I guess.'],
+ ['Wooden sled','Check runners and joints. Display only until then. Theo, this means you.'],
+ ['Grandfather clock','I’ll take the case. The movement goes to the clockmaker. At the moment we’re both waiting for the door to shut.'],
+ ['Writing desk','Full size. Drawer sticks. Found some unfinished letters. Keep them together for the owner. Nobody needs to read them.'],
+ ['Private commission','Portable writing desk. Assessment paid in advance. Reply through the intermediary. Keep this one off the floor until we hear back.']
+];
+let repairAt=1;
+function rChoices(id,items,fn){
+ return items.map(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{fn(i);if(id==="#rTags"&&$("#rPaper").getBoundingClientRect?.().top<0)$("#rPaper").scrollIntoView({block:"start"})};$(id).append(b);return b})
+}
+const rTags=rChoices('#rTags',repairs,rRead);
+function rRead(i){
+ repairAt=(i+12)%12;
+ rTags.forEach((b,j)=>b.setAttribute('aria-pressed',j===repairAt));
+ $('#rNum').textContent='Condition tag  /  № '+String(repairAt+1).padStart(2,'0');
+ $('#rItem').textContent=repairs[repairAt][0];$('#rNote').textContent=repairs[repairAt][1];
+ $('#rCount').textContent=(repairAt+1)+' of 12'
+}
+$('#rPrev').onclick=()=>rRead(repairAt-1);$('#rNext').onclick=()=>rRead(repairAt+1);rRead(1);
+const rStops=[
+ ['The workshop',0,'Linscott Restoration','Oliver Shaw, the part-time apprentice, has strong opinions about the horse. Catch him between supply runs and ask him what he’d do with a paintbrush.'],
+ ['The market',9,'Christmas market','If you need an electrician, ask for Theo Park. If you need someone to suggest a sled race when you’ve just sat down with a hot drink, he’s good for that too. He’s Ross’s closest friend.'],
+ ['The river',5,'The lantern walk','The walk starts at the old town hall, follows the river and loops back to the square. Ross used to help Lucia build her lantern. For the last two years, he’s stayed home.'],
+ ['The kitchen',10,'Cinnamon & orange','June Linscott lives two towns over. Like her son, she’s careful about bringing up Lucia. Some days it’s easier to start with a tray of biscuits and the question of how much sugar went in.']
+];
+const rButtons=rChoices('#rPlaces',rStops,rVisit);
+function rVisit(i){
+ const [,n,name,story]=rStops[i];
+ rButtons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#rView').src=works[n][3];$('#rView').alt=works[n][4];
+ $('#rWhere').textContent=name;$('#rWho').textContent=story;
+ $('#rZoom').onclick=()=>rlOpen(rlAlbum.indexOf(works[n]))
+}
+rVisit(0);
+
+const tabs=[...document.querySelectorAll('.wbtabs button')];
+tabs.forEach((b,i)=>b.onclick=()=>{
+ tabs.forEach((x,j)=>{x.setAttribute('aria-pressed',i===j);$('#notes').children[j].hidden=i!==j});
+ rPortrait(i);
+ $('#scribble').textContent=['I swear the horse moved. — Mochi','Yes, the moustache stays. — Boss','Please don’t lead with the horse. — Rook'][i];
+});
+const lines=[$('#line').textContent,'“Do I get to hear your side of the story before I ask the horse?”','“I was hoping you could take a look at something. Do you have a minute?”'];
+let idx=0;
+$('#nextline').onclick=()=>{$('#line').textContent=lines[++idx%lines.length];$('#copyline').textContent='Copy line'};
+$('#copyline').onclick=async()=>{try{await navigator.clipboard.writeText($('#line').textContent);$('#copyline').textContent='Copied ✓'}catch{const r=document.createRange();r.selectNodeContents($('#line'));getSelection().removeAllRanges();getSelection().addRange(r);$('#copyline').textContent='Text selected'}};
+
+
+const rlAlbum=[["The writing desk · № 11","Bellwether Bay","print",$('#rlStill').src,"Roscoe studying the old writing desk in his workshop"],...[0,3,8,9,7,10,5].map(i=>works[i])];
+$('#roscoe').style.setProperty('--shop','url("'+works[0][3]+'")');
+function rlOpen(n){nightMode=false;displayArt(n);view.showModal()}
+$('#rlScene').onclick=()=>rlOpen(0);
+rlAlbum.slice(1).forEach(([title,,,src],i)=>{
+ const b=document.createElement('button'),pic=document.createElement('img');
+ pic.src=src;pic.alt='';pic.loading='eager';b.setAttribute('aria-haspopup','dialog');
+ b.append(pic);b.append(title);b.onclick=()=>rlOpen(i+1);$('#rlStrip').append(b)
+});
+$('#rlCover').src="../avenoire-assets/f4ba4c5beac6f750.webp";
+$('#rlTrack').src="../avenoire-assets/668ff50415130878.mp3";
+
+const report=$('#incident');
+function closeReport(){if(report.open)report.close()}
+$('#closeReport').onclick=closeReport;
+$('#reportX').onclick=closeReport;
+report.addEventListener('cancel',e=>{e.preventDefault();closeReport()});
+report.addEventListener('click',e=>{
+ if(e.target!==report)return;
+ const box=report.getBoundingClientRect();
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closeReport()
+});
+
+
+$('#keepTag').onclick=()=>window.print();
+const menu=$('#menu'),places=$('#places');
+function expanded(open){places.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>expanded(menu.getAttribute('aria-expanded')!=='true');
+document.addEventListener('click',e=>{if(e.target!==menu)expanded(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&places.classList.contains('open')){expanded(false);menu.focus()}});
+function highlight(){for(const a of places.querySelectorAll('a')){if(location.hash&&a.hash===location.hash)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',highlight);highlight();
+window.addEventListener('pagehide',()=>$('#rlTrack').pause());
+let nightMode=false;
+const nightPhotos=[["Structural damage", "After Hours", "print", "../avenoire-assets/315de62d1763fc3a.webp", "Roscoe tangled in fairy lights beside a collapsing gingerbread house. A rocking horse in a Santa hat looks on."], ["One less witness", "After Hours", "print", "../avenoire-assets/d64ae746f323db44.webp", "Roscoe looks over his shoulder with a bite missing from a gingerbread man."], ["You started it", "After Hours", "print", "../avenoire-assets/42f922bf06aeb456.webp", "Roscoe winks as he draws back a snowball outside the cabin."], ["Room by the fire", "After Hours", "print", "../avenoire-assets/c82de4fec9c41979.webp", "Roscoe offers a hand by the fire pit, a steaming mug in the other."], ["Last log on the fire", "After Hours", "print", "../avenoire-assets/31e9a5f05642a8d8.webp", "Roscoe leans against the sofa in the glow of the fireplace."], ["The reindeer stays", "After Hours", "print", "../avenoire-assets/0ed82560dd0fda24.webp", "Roscoe asleep in plaid pyjamas with a plush reindeer tucked against his cheek."]];
+const nightWall=$('#privateWall'),nightGrid=$('#nightGrid');
+const paperSound=new Audio('../avenoire-assets/298ef658021544d3.mp3');
+paperSound.volume=.65;
+nightWall.onclose=()=>{if(!nightWall.open)paperSound.pause()};
+function openNight(){
+ if(!nightGrid.children.length)nightPhotos.forEach(([title,,,src,alt],i)=>{
+  const btn=document.createElement('button'),mount=document.createElement('span'),pic=document.createElement('img'),label=document.createElement('span');
+  btn.className='piece '+['timber','arch','pewter','rose','cream','paper'][i];
+  btn.style.setProperty('--tilt',[-1.8,1,-1,1.3,-1.5,1.8][i]+'deg');
+  btn.setAttribute('aria-haspopup','dialog');
+  mount.className='mount';pic.src=src;pic.alt=alt;mount.append(pic);
+  label.className='label';label.textContent=title;btn.append(mount);btn.append(label);const hand=document.createElement('span');hand.className='hand18';hand.textContent='“'+scribbles[i]+'”';btn.append(hand);
+  btn.onclick=()=>{nightMode=true;displayArt(i);view.showModal()};
+  nightGrid.append(btn)
+ });
+ nightWall.showModal();nightWall.scrollTop=0;paperSound.currentTime=0;paperSound.play().catch(()=>{})
+}
+$('#sealUp').onclick=$('#putAway').onclick=()=>nightWall.close();
+
+$('#ahOpen').onclick=$('#envelope').onclick=openNight;
+view.addEventListener('close',()=>{if(nightMode&&!view.open){nightMode=false;large.src='';large.alt=''}});
+
+;const scribbles=[
+"I’m a restoration carpenter. Technically, this is exactly when you call me.",
+"He knew what happened to the roof.",
+"You’ve got about three seconds to put that camera down.",
+"Give me your hand. The other one. That one’s got snow in it.",
+"You’re letting all the heat out, standing way over there.",
+"I was wide awake. Ask the reindeer."
+];
+(()=>{
+const flake=$('#flakes18');
+for(let i=0;i<48;i++){let s=document.createElement('i');s.style.cssText='left:'+((i*37)%100)+'%;animation-duration:'+(8+i%9)+'s;animation-delay:-'+(i*3.71)+'s;opacity:'+(0.25+(i%5)/9);flake.append(s)}
+$('#shop18').src=works[0][3];
+const msgs=['“If you can see the bottom of the cup, you’ve made tea.”','“Left page is the chair as it came in. Right page is what I can save. I draw that one first on the bad days.”','“That little curl’s cherry. Put it up to the light. See the red along the edge?”','“I put a pencil mark where his rocker was. Do me a favour and keep an eye on him.”','“Cut it a hair long. I’ve got six ways to make a board shorter.”'];
+let visits=0,shift=0,seen=false;
+const horse=$('#pony');
+new IntersectionObserver(([entry])=>{
+ if(entry.isIntersecting)seen=true;
+ else if(seen){seen=false;shift=(shift+1)%4;horse.style.left=[35,74,63,87][shift]+'%';horse.style.transform=shift%2?'scaleX(-1)':'none'}
+}).observe($('#measure'));
+const cases=[
+ ['The second sighting','I left the horse facing the wall. At 8:06 this morning it was facing the door. Roscoe has asked me to stop giving the furniture a key.','Rook','Keep an eye on this one.'],
+ ['Two inches east','Same horse. Same bench. Entirely different pencil mark. I’m taking my coffee breaks in here from now on.','R. J. Linscott','Measure twice. Blink once.'],
+ ['The accomplice','I put him back in the corner. He took that personally. Then I caught Oliver moving him two inches every time I went for coffee.','R. J. Linscott','I’ve moved him into Oliver’s chair. We open at nine.']
+];
+let currentReport=0;
+function showCase(i){
+ currentReport=i;
+ const [title,note,signature,aside]=cases[i];
+ $('#incident small').textContent='Incident report № 0'+(i+2);
+ $('#incidentTitle').textContent=title;
+ $('#incident p').textContent=note;
+ $('#signedBy').textContent='— '+signature;
+ $('#incident .marginNote span').textContent=aside;
+ $('#older').disabled=i===0;$('#newer').disabled=i>=visits-1;
+ $('#incident .caseFoot').classList.toggle('first',visits===1);
+ $('#incident').scrollTop=0;
+}
+$('#older').onclick=()=>showCase(currentReport-1);
+$('#newer').onclick=()=>showCase(currentReport+1);
+$('#incident figure div').style.backgroundImage='url('+works[0][3]+')';
+function witness(){
+ visits=Math.min(cases.length,visits+1);
+ showCase(visits-1);
+ report.showModal();report.scrollTop=0
+}
+$('#rlEye').onclick=witness;$('#blink').onclick=()=>{playBlink();witness()};
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{
+ $('#toolNote').textContent=msgs[b.dataset.tool];if(b.dataset.tool!=='3')$('#toolNote').scrollIntoView({block:'nearest'});if(b.dataset.tool==='3'){witness()}
+});
+const marks=[
+[0,222,'Upper arm','The crimson camellia','“You know the bit of a joint you never see once the table’s together? That’s the bit that holds. That’s what devotion looks like to me.”'],
+[223,430,'Over his heart · L.C.L.','Lucia’s snowdrop','“Some days I tell people it’s the first flower through the snow. Some days I tell them her name.”'],
+[431,622,'Forearm','The marquetry star','“Eight points. Get the angle wrong on the first cut and you won’t know it till you lay the last piece in. Taught me patience, that one.”'],
+[623,814,'Shoulder blade','The returning swallow','“I like that it goes. I like that it comes home, too.”']];
+const art=$('#inkSheet'),crop=$('#inkDetail');
+crop.style.backgroundImage='url('+art.src+')';
+function tabs(selector,render){
+ const btns=document.querySelectorAll(selector);
+ function select(i){btns.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));render(i)}
+ btns.forEach((b,i)=>b.onclick=()=>select(i));select(0);return select
+}
+tabs('#inkWords .tabs18 button',i=>{
+ const [top,end,place,title,copy]=marks[i],height=end-top-6;
+ crop.style.aspectRatio='250/'+height;crop.style.backgroundPosition=(702/836*100)+'% '+((top+3)/(1448-height)*100)+'%';
+ crop.setAttribute('aria-label',title+' tattoo on Ross’s '+place.toLowerCase());
+ $('#inkPlace').textContent=place;$('#inkTitle').textContent=title;$('#inkCopy').textContent=copy;
+});
+$('#inkFull').onclick=()=>$('#sheetDialog').showModal();
+$('#sheetClose').onclick=()=>$('#sheetDialog').close();
+const letters=[
+['On the back of a coffee receipt','Oliver,','If the horse needs to use the phone again, would you mind dialling for him? Last time he left a hoofprint on the invoice and I had to explain why a chair had signed for its own delivery.','Your very tired employer'],
+['Folded twice · no address','Hey,','I was halfway through putting a second hook by the door when I realised I could just ask if you’d like to come back tomorrow.\n\nAnyway, it’s brass. I think you’ll like it.','Ross'],
+['December · folded into quarters','Luce,','I went to grate an orange this morning and caught myself leaving the last bit for you. You always said I went too far into the white.\n\nYou were right. Biscuits came out bitter. Ate four.','Your big brother'],
+['A small brass lock','There’s a key somewhere.','“Last time I saw it, it was on the workbench. Look along the edge, past the shavings.”','— Ross']];
+const showLetter=tabs('#post18 button',i=>{
+ const n=$('#leaf18');[...n.children].forEach((child,j)=>child.textContent=letters[i][j])
+});
+function unlock(){
+ letters[3]=['Tucked beneath the lining','Found it, did you?','There’s a pair of skates by the back door. The left one squeaks and I’m terrible on the ice.\n\nIf you’re still interested, I close at six.','Ross'];
+ $('#locked18').textContent='A note for you';$('#littleKey').title='Read the hidden note';
+}
+try{if(localStorage.getItem('rl-brass'))unlock()}catch{}
+$('#littleKey').onclick=()=>{unlock();try{localStorage.setItem('rl-brass','1')}catch{}showLetter(3);$('#locked18').focus({preventScroll:true});$('#letters').scrollIntoView()};
+})();
+</script></body></html>

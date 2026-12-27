@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Loft · Avenoire</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="avenoire-assets/37359544fb6ba8d5.webp">
+<style>
+@font-face{font-family:Heading;font-weight:500;src:url(avenoire-assets/8ccd42433e7151aa.ttf) format("truetype")}
+@font-face{font-family:Lora;font-weight:400;src:url(avenoire-assets/1d37d1e34c77be80.ttf) format("truetype")}
+@font-face{font-family:Script;font-weight:400;src:url(avenoire-assets/9d76b8c67f5289c3.ttf) format("truetype")}
+
+:root{--ink:#151113;--wine:#521C2D;--rose:#B76A80;--gold:#C4A16B;--cream:#F3E6D5;--olive:#56643B;--line:#c4a16b59;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--cream);font:16px/1.65 Lora,serif}
+button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header,footer{border-bottom:1px solid var(--line)}
+.wrap{width:min(91%,1440px);margin:auto}
+.bar,nav,footer .wrap{display:flex;align-items:center;justify-content:space-between}
+.bar{position:relative;min-height:92px;z-index:2}
+.logo{width:158px;display:block;filter:contrast(1.15);mix-blend-mode:screen;}
+.brand{background:var(--ink)}
+nav{gap:clamp(15px,1.8vw,35px);font:500 clamp(17px,1.4vw,23px) Heading,serif}
+nav>*{padding:12px 0;white-space:nowrap}
+nav [aria-current]{color:var(--gold);position:relative}
+nav [aria-current]:after{content:"";position:absolute;bottom:4px;height:1px;background:currentColor;left:10%;right:10%}
+#menu{display:none}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;background:linear-gradient(120deg,var(--wine),#29131c 48%);min-height:clamp(430px,38vw,590px);margin-top:30px;box-shadow:0 0 0 1px var(--line)}
+.hero:after{content:"";position:absolute;inset:10px;border:1px solid #c4a16b88;pointer-events:none}
+.scene{position:absolute;right:0;top:0;width:67%;height:100%;object-fit:cover;object-position:54% 50%;mask-image:linear-gradient(90deg,transparent,#000 34%);z-index:-1}
+.intro{width:46%;padding:50px 0 52px 5%}
+.script{font:clamp(38px,3.5vw,60px)/1 Script,cursive;color:var(--gold);margin-left:4px}
+h1,h2,h3{font-family:Heading,serif;font-weight:500;line-height:1.08;margin:0}
+h1{font-size:clamp(82px,8.5vw,138px);letter-spacing:-.045em}
+p{margin:16px 0 24px}
+.intro p{max-width:35ch;font-size:clamp(16px,1.28vw,20px);text-wrap:pretty}
+.jump{display:inline-flex;align-items:center;gap:25px;border-bottom:1px solid var(--gold);padding:4px 0;color:var(--cream)}
+.jump span{color:var(--gold);font-size:21px}
+.title{display:flex;align-items:center;gap:24px;margin:40px 0 25px}
+.title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),var(--line))}
+h2{font-size:clamp(38px,3.7vw,60px)}
+.title span{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.card{display:block;width:100%;text-align:left;align-self:start}
+.cover{width:100%;aspect-ratio:2.45;background-size:auto 360%;background-position:center var(--pos);border:1px solid var(--line);display:block;margin-bottom:18px}
+.card:hover .cover{border-color:var(--gold)}
+small{color:var(--gold);font-size:11px;letter-spacing:.17em;text-transform:uppercase}
+.card strong{display:block;font:500 clamp(29px,2.6vw,43px)/1.15 Heading,serif;margin:5px 0 8px}
+.card strong:after{content:'+';font:22px Lora;color:var(--gold);margin-left:10px;white-space:nowrap}
+.summary{display:block;font-size:15px;color:#f3e6d5ce}
+footer{margin-top:56px;border-top:1px solid var(--line);border-bottom:0;font-size:14px}
+footer .wrap{min-height:108px;gap:18px;flex-wrap:wrap;padding:16px 0}
+footer img{width:70px;filter:contrast(1.15);mix-blend-mode:screen}
+footer .stamp{display:flex;align-items:center;gap:15px}
+footer a{color:var(--gold)}
+dialog{width:min(92vw,530px);background:var(--ink);border:1px solid var(--gold);padding:34px;color:var(--cream)}
+dialog::backdrop{background:#100b0ee0}
+dialog h2{margin:12px 0}
+dialog button{border-bottom:1px solid var(--gold);padding:6px 0}
+@media(max-width:1130px){
+#menu{display:block;font-size:17px;padding:12px}
+nav{display:none;position:absolute;top:100%;width:100%;padding:12px 24px;background:var(--ink);border:1px solid var(--line);gap:0;max-height:70vh;overflow:auto}
+nav.open{display:grid}
+nav>*{text-align:left;font-size:22px}
+nav [aria-current]:after{display:none}
+.intro{width:50%}.intro p{max-width:30ch}
+}
+@media(max-width:760px){
+.bar{min-height:72px}.logo{width:128px}.hero{margin-top:18px;display:flex;flex-direction:column-reverse}
+.scene{position:static;width:100%;height:auto;aspect-ratio:1.65;mask-image:linear-gradient(#000 70%,transparent)}
+.intro{width:100%;text-align:center;padding:0 24px 36px;margin-top:-18px}
+h1{font-size:clamp(60px,17vw,94px)}
+.intro p{margin:12px auto 16px}.title{gap:12px;margin:33px 0 20px}
+.grid{grid-template-columns:1fr;gap:30px}.card strong{font-size:34px}
+footer .wrap{justify-content:center}footer{margin-top:35px}.cover{margin-bottom:10px}
+}
+body{background:radial-gradient(ellipse at 45% 60%,#32191f,transparent 66%),var(--ink)}
+header{background:var(--ink)}
+
+nav [aria-current]:after{bottom:1px}
+.hero{background:var(--ink);margin:0;min-height:0;box-shadow:none;align-items:stretch}
+.hero:after{display:none}
+main.wrap{width:min(100%,1600px)}
+.scene{right:0;width:64%;mask-image:linear-gradient(90deg,transparent,#000 20%);object-position:center}
+.intro{width:44%;padding:4% 0 6% 5%}
+h1{font-size:0}
+h1 img{width:99%;display:block;transform:rotate(-4deg);mix-blend-mode:screen;filter:contrast(1.18);margin:-4% 0 -3% -4%}
+.script{font-size:clamp(31px,3.1vw,49px);transform:rotate(-4deg)}
+.intro p{width:89%;max-width:34ch}
+.jump{padding:10px 23px;background:var(--wine);border:1px solid var(--rose);font-size:15px}
+.jump:hover{background:#70293f;color:white}
+.chat{margin:-2.7% auto 0;position:relative;width:89%;padding:23px 4% 26px;background:linear-gradient(117deg,#f3e6d5,#e7cead);color:var(--ink);transform:rotate(-.75deg);box-shadow:0 8px 20px #0007;display:flex;align-items:center;gap:3%}
+.chat:before,.card:first-child:before{content:'';position:absolute;top:-10px;left:5%;width:94px;height:25px;transform:rotate(-6deg);background:#b76a80ac;clip-path:polygon(1% 0,100% 0,97% 20%,100% 33%,98% 48%,100% 96%,0 100%,3% 69%,0 40%)}
+#lines{display:flex;flex:1;gap:3%;justify-content:space-around;font-size:clamp(14px,1.2vw,18px)}
+#lines span{max-width:35%}
+#lines b{font:32px Script;color:var(--wine);display:block;margin-bottom:3px}
+#more{border:1px solid var(--wine);border-radius:50%;height:47px;width:47px;font-size:26px;color:var(--wine);flex:none}
+#more:hover{background:var(--wine);color:white}
+#featured{width:89%;margin:auto}
+.title{margin:52px 0 42px}
+@media(max-width:1130px){
+
+.intro{padding-top:6%}
+}
+@media(max-width:760px){
+.hero{align-items:center}
+.scene{width:100%;aspect-ratio:1.5;mask-image:linear-gradient(#000 78%,transparent)}
+.intro{width:100%;padding:0 6% 54px;display:flex;align-items:center;flex-direction:column;margin-top:-28px}
+h1{width:min(90%,380px)}
+h1 img{margin:-3% auto -5%}
+.intro p{max-width:35ch}
+.chat{padding:26px 20px;gap:10px}
+#lines{display:grid;gap:12px;justify-content:start}
+#lines span{max-width:none}
+#lines b{font-size:27px}
+#more{align-self:flex-end}
+.grid{gap:30px}
+.title{margin:40px 0 27px}
+.card:nth-child(2){margin-top:0}
+}
+.logo{width:78px}
+@media(max-width:760px){.logo{width:63px}.intro{margin-top:-6px}}
+@media(min-width:761px){.hero{min-height:min(42.66vw,683px);align-items:center}.scene{object-position:center top}}
+.bar{gap:clamp(20px,2.7vw,44px);min-height:86px}
+.bar .logo{width:88px}
+nav{flex:1;gap:12px;font-size:clamp(19px,1.53vw,24px)}
+nav [aria-current]:after{bottom:4px}
+.grid{gap:3.5%;align-items:stretch;padding:10px 0 12px}
+.card{--angle:-2.3deg;--tape:#81825fbc;--twist:-6deg;--spot:29%;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;align-self:stretch;transform:rotate(var(--angle));padding:4.6% 4.6% 6%;color:#281a14;filter:drop-shadow(2px 8px 6px #0009)}
+.card:after{content:"";position:absolute;inset:0;background:var(--cream) url('avenoire-assets/5516131f580d36a1.webp') center/100% 100%;z-index:-1;clip-path:polygon(0 0,32% .3%,34% 0,79% .4%,97% 0,100% 2%,99.6% 44%,100% 58%,99.6% 90%,100% 99.5%,80% 100%,78% 99.7%,21% 100%,19% 99.6%,1% 100%,0 98%,.4% 71%,0 70%,.2% 32%)}
+.card:nth-child(2){--angle:1.7deg;--spot:46%;--twist:9deg;--tape:#aa7d76bd;top:12px}
+.card:nth-child(3){--angle:-1.3deg;--spot:11%;--twist:-15deg;--tape:#d7b680c9}
+.card:before,.card:first-child:before{content:'';position:absolute;z-index:1;top:-11px;left:var(--spot);width:39%;height:clamp(27px,2.6vw,40px);transform:rotate(var(--twist));background:repeating-linear-gradient(92deg,#ffffff0c 0 1px,#00000009 2px 3px),linear-gradient(105deg,transparent 38%,#fff2 40%,#0001 42%,transparent 50%),var(--tape);clip-path:polygon(0 0,100% 0,98% 16%,100% 27%,98% 39%,100% 58%,98% 65%,100% 80%,99% 100%,0 100%,2% 88%,0 71%,1% 64%,0 53%,2% 32%,0 25%,1% 12%)}
+.card .cover{position:relative;aspect-ratio:1.42;filter:sepia(.23) saturate(.82) contrast(.95);box-shadow:inset 0 0 24px 4px #230d0eab;overflow:hidden;margin-bottom:18px}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,#ffebc839,transparent 35%),repeating-linear-gradient(85deg,transparent 0 53px,#ffe7bb25 54px,transparent 55px 115px);border:2px solid #edce9f22}
+.card small,.card .action{color:var(--wine)}
+.card small{font-size:11px;letter-spacing:.08em}
+.card strong{font:clamp(32px,3vw,48px)/1.17 Script,cursive;margin:12px 0 7px;transform:rotate(-1.5deg)}
+.card strong:after{content:none}
+.card .summary{font-size:15px;color:#352721}
+.card .action{margin-top:auto;padding-top:18px;font:16px Lora;text-decoration:underline;text-underline-offset:5px}
+.card:hover,.card:focus-visible{transform:rotate(0) translateY(-6px);color:var(--wine)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+@media(max-width:1130px){nav{gap:0}.bar .logo{width:76px}}
+@media(max-width:760px){.bar .logo{width:65px}.bar{min-height:72px}.grid{gap:46px;max-width:440px;margin:0 auto}.card:nth-child(2){top:0}.card strong{font-size:clamp(32px,9vw,46px)}}
+main.wrap{overflow:clip}
+.desk{background:linear-gradient(180deg,#151113 0%,transparent 29%,#150c1330 90%,#151113 100%),url('avenoire-assets/ef62e3fc000228bc.webp') center/100% 100%;padding:5% 0 5%;margin-top:-5%;position:relative}
+.chat{background:repeating-linear-gradient(0deg,#9e706624 0 1px,transparent 1px 24px),linear-gradient(117deg,#f3e6d5,#e7cead);z-index:1;width:85%}
+.chat:after{content:"";position:absolute;inset:0 auto 0 2.4%;border-left:3px double #9532334a}
+#lines span{flex:1}
+#more{background:#521c2d;color:var(--cream);font-size:32px;line-height:1}
+#more:hover{background:#321019}
+#featured{width:84%}
+.title{position:relative;gap:14px;margin:58px 0 46px}
+.title:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.title h2{text-shadow:1px 2px 5px #100709}
+.title .fish{order:2;position:relative;width:16%;margin-left:auto;align-self:stretch}
+.sticker{pointer-events:none;background:url('avenoire-assets/ec9c3b8eb4c51651.webp') no-repeat;background-size:200% 200%;position:absolute;aspect-ratio:1;filter:drop-shadow(1px 5px 3px #190f0f70);z-index:2}
+.fish .sticker{width:86%;right:0;top:50%;transform:translateY(-50%) rotate(6deg);background-position:0 100%}
+.fish:hover .sticker,.fish:focus-visible .sticker{transform:translateY(-50%) rotate(-12deg)}
+.card .sticker{width:37%;left:-11%;top:-6%;transform:rotate(-21deg)}
+.card:nth-child(2) .sticker{background-position:100% 0;width:34%;left:-9%;top:23%;transform:rotate(-20deg)}
+.card:nth-child(3) .sticker{background-position:100% 100%;width:33%;left:73%;transform:rotate(11deg);top:-7%}
+.card{--spot:44%}
+.card:nth-child(2){--angle:2.8deg;--spot:33%}
+.card:nth-child(3){--angle:-2.6deg}
+.card .memo{font:clamp(25px,2vw,32px)/1.2 Script,cursive;color:#552235;align-self:flex-start;transform:rotate(-3deg);margin:12px 0 8px;display:block}
+.card .memo:before{content:'';display:block;width:60%;border-top:1px solid #65213966;margin-bottom:8px}
+.card strong{font:500 clamp(30px,2.65vw,42px)/1.02 Heading,serif;transform:none}
+.card .action{display:flex;justify-content:space-between;align-items:baseline;gap:6px;text-decoration:none}
+.action u{text-underline-offset:4px}
+.action i{font:11px Lora;color:#684d37;letter-spacing:1px}
+footer{margin-top:0}
+#preview{display:block;width:100%;height:125px;aspect-ratio:auto}
+#preview[hidden],#related[hidden]{display:none}
+#related{display:block;text-align:left;color:var(--gold);margin:12px 0 22px}
+dialog{background:linear-gradient(135deg,#2a171d,#151113 70%);box-shadow:0 0 0 5px #151113,0 0 0 6px var(--gold)}
+dialog button{font-size:15px}
+@media(min-width:761px) and (max-width:1060px){#featured{width:90%}.card small{font-size:10px}.card .summary{font-size:14px}.card .sticker{top:-3%}.card:nth-child(2) .sticker{top:13%}.chat{padding-left:6%}}
+@media(max-width:760px){
+.desk{padding-bottom:62px;background-size:100% 100%,auto 60%;background-repeat:repeat,repeat-y}
+#featured{width:83%}.title{margin:42px 0 33px;gap:5px}.title h2{font-size:clamp(27px,7.9vw,40px)}
+.title>span{display:none}.title .fish{width:23%}.fish .sticker{width:100%}
+.chat{width:89%;padding-left:7%}.grid{gap:60px}
+.card:nth-child(2) .sticker{top:21%}
+}
+@media(prefers-reduced-motion:no-preference){.card,.fish .sticker{transition:transform .2s ease}}
+#preview{height:auto;aspect-ratio:2.3}
+.desk{margin-top:-2%;padding-top:2%}
+@media(max-width:760px){.desk{margin-top:0;padding-top:0}.title{gap:0}.title>span{display:none}.title .fish{flex:none}.card .memo{font-size:27px}}
+#preview{position:relative;pointer-events:none}
+dialog{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+#dismiss{position:absolute;right:6px;top:6px;z-index:2;width:44px;height:44px;background:var(--ink);border:1px solid var(--gold);color:var(--cream);font:28px/1 Lora,serif;border-radius:50%;padding:0}
+#kind{display:block;padding-right:24px}
+#return{min-height:44px;border:1px solid var(--gold);padding:9px 16px;background:var(--wine)}
+#return:hover,#dismiss:hover{color:var(--gold)}
+@media(max-width:480px),(max-height:450px){dialog{padding:25px 22px}#kind{padding-right:34px}}
+</style>
+<!--Copyright (c) 2015, Christian Thalmann and the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.-->
+<style>
+[hidden]{display:none!important}
+#bench{margin:0;padding:0 0 60px;min-height:78vh}
+#bench .inner{width:min(86%,1150px);margin:auto}
+.wbhead{display:flex;align-items:center;gap:24px;padding:34px 0 48px}
+.wbhead h1{font:500 clamp(46px,5vw,76px)/1 Heading;letter-spacing:-.04em;width:auto}
+.wbhead:after{content:'';height:1px;background:linear-gradient(to right,var(--gold),transparent);flex:1;order:1}
+.wbhead a{order:2;color:var(--gold);font-size:15px}
+
+#bench .inner{width:min(86%,1170px)}
+.wbhead{padding-bottom:20px}
+#tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-block:1px solid var(--line);padding:16px 0}
+#tools input,#tools select{font:16px Lora;color:var(--cream);background:#171014dc;border:1px solid #c4a16b85;padding:12px 15px;min-width:0;height:48px}
+#tools input{flex:1;max-width:390px;padding-left:43px;background-image:linear-gradient(transparent,transparent)}
+#tools input::placeholder{color:#dcc8b7}
+#tools svg{position:absolute;margin-left:13px;pointer-events:none;color:var(--gold)}
+#tools button{font:22px Heading;padding:8px}
+#tools [aria-pressed=true]{color:#f5c4d3;border-bottom:2px solid var(--rose)}
+#amount{margin-left:auto;color:var(--gold);font-size:14px}
+#files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;margin:56px auto 35px}
+.leaf{position:relative;background:var(--cream) url('avenoire-assets/5516131f580d36a1.webp') center/100% 100%;transform:rotate(-2deg);padding:5%;box-shadow:0 9px 20px #0009;color:#2d191c;display:flex;flex-direction:column}
+.leaf:nth-child(2){transform:rotate(2deg) translateY(10px);--tone:#421428;--stamp:#752137}
+.leaf:nth-child(3){transform:rotate(-1.4deg);--tone:#28331e;--stamp:#596030}
+.leaf:before{content:'';position:absolute;top:-13px;left:26%;width:38%;height:34px;transform:rotate(-6deg);background:repeating-linear-gradient(92deg,#ffffff0c 0 1px,#00000009 2px 3px),var(--stamp,#757449);opacity:.81;z-index:1;clip-path:polygon(0 0,100% 0,98% 22%,100% 40%,98% 75%,100% 100%,0 100%,1% 72%,0 42%,2% 18%)}
+.leaf:nth-child(2):before{left:39%;transform:rotate(7deg)}
+.leaf h2{font-size:clamp(30px,3vw,48px);margin:6px 0 10px}
+.leaf small{font:12px Lora;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.leaf p{font-size:15px;line-height:1.5;margin:0 0 18px}
+.leaf .foot{margin-top:auto;border-top:1px solid #53203160;padding-top:12px}
+.foot a,.play{display:inline-block;background:var(--wine);padding:10px 15px;color:var(--cream);font-size:15px;border:1px solid var(--gold)}
+.foot a:hover,.play:hover{background:#34111e;color:var(--gold)}
+.play{margin:0 10px 10px 0}
+.pin{position:absolute;top:1%;right:7%;background:#481729;color:var(--cream);font:28px Georgia;width:44px;height:55px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);padding-bottom:8px;z-index:2}
+.pin[aria-pressed=true]{color:#ffb8cf}
+.pin:focus-visible{background:#181013}
+.front{position:relative;aspect-ratio:1.22;margin-bottom:18px;background:var(--ross) center top/cover}
+#horse{position:absolute;width:36%;right:-8%;bottom:-9%;transform:rotate(9deg);filter:drop-shadow(2px 3px 2px #23101066)}
+#horse img{display:block;width:100%}
+#horse:hover{transform:rotate(-6deg)}
+.closed{display:grid;place-items:center;background:linear-gradient(145deg,#0000 49%,#0005 50%,transparent 53%),linear-gradient(215deg,transparent 49%,#0006 50%,transparent 52%),var(--tone) url('avenoire-assets/5516131f580d36a1.webp') center/cover;background-blend-mode:normal,normal,multiply;box-shadow:inset 0 0 25px #0007}
+.closed:before{content:'';position:absolute;inset:6%;border:3px double #c4a16b92}
+.closed:after{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 60%);background:linear-gradient(150deg,#ffffff19,#0004),var(--tone);border-top:1px solid #fff2}
+.seal{position:relative;z-index:1;display:grid;place-items:center;background:radial-gradient(#351319,var(--stamp) 67%,#200c11);border:5px double #c4a16b9c;box-shadow:0 0 0 6px var(--stamp),3px 7px 12px #000b;border-radius:49% 52% 48% 55%;font:clamp(45px,5vw,85px)/1 Script;color:#efd2a4;width:32%;aspect-ratio:1;padding:5% 6% 0 0}
+.foot span{font:28px/1.3 Script;color:var(--wine)}
+#empty{text-align:center;padding:32px 0 100px}
+#empty button{color:var(--gold);text-decoration:underline}
+@media(max-width:940px){#files{grid-template-columns:repeat(2,minmax(0,1fr));gap:50px 6%}#tools input{max-width:none}#amount{font-size:13px}}
+@media(max-width:760px){#bench .inner{width:89%}.wbhead{padding:25px 0 18px;gap:5px}.wbhead h1{font-size:clamp(32px,9vw,55px)}.wbhead a{font-size:13px}#tools{display:grid;grid-template-columns:1fr auto auto;gap:6px}#tools input{grid-column:1/-1;width:100%}#tools svg{grid-row:1;grid-column:1;position:relative;z-index:1}#tools input{grid-row:1}#tools select{padding:7px;font-size:14px;width:100%}#tools button{font-size:18px}#amount{font-size:12px}#files{grid-template-columns:1fr;width:min(94%,400px);margin-top:42px}.leaf h2{font-size:38px}.seal{font-size:55px}}
+</style><style>.spread{display:grid;grid-template-columns:41% 51%;gap:8%;align-items:center}
+.snap{position:relative;transform:rotate(-3deg);padding:4% 4% 0;background:#ebd7b2 url('avenoire-assets/5516131f580d36a1.webp') center/100% 100%;box-shadow:0 14px 25px #080406b0,0 0 0 1px #523124;isolation:isolate;margin:0}
+.snap:before{content:'';position:absolute;top:-3%;left:27%;width:46%;height:8%;background:repeating-linear-gradient(91deg,#928e60ac 0 1px,#807f55cc 1px 4px);transform:rotate(-6deg);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 70%,100% 100%,0 100%,2% 80%,0 60%,2% 30%)}
+#portrait{background:var(--ross) center top/cover;aspect-ratio:1/1.14;box-shadow:inset 0 0 22px #23101480}
+.snap figcaption{color:var(--wine);font:clamp(26px,2.5vw,40px)/1.2 Script;text-align:center;padding:4% 22% 4% 0;font-size:clamp(20px,2.15vw,35px)}
+#blink{position:absolute;right:-12%;bottom:-6%;width:36%;transform:rotate(12deg);filter:drop-shadow(2px 6px 4px #14090970)}
+#blink img{width:100%;display:block}
+#blink:hover{transform:rotate(4deg)}
+.file{text-align:center}
+.file small{font:12px Lora;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.file h2 img{width:100%;display:block;margin:4px auto 0}
+.file h3{font:500 clamp(32px,3vw,49px)/1.05 Heading;margin:8px 0 16px}
+.file p{font-size:clamp(16px,1.23vw,19px);max-width:46ch;margin:0 auto 20px;text-wrap:pretty}
+.wbtabs{display:flex;border-block:1px solid #c4a16b69;justify-content:space-around;gap:10px;margin:14px 0 22px}
+.wbtabs button{font:500 clamp(19px,1.7vw,26px) Heading;padding:9px 3px;border-bottom:3px solid transparent}
+.wbtabs [aria-pressed=true]{border-color:var(--rose);color:#f5cda5}
+#notes{min-height:175px}
+#notes em{color:#dfbca8;font-size:15px}
+.pick{display:flex;gap:16px;justify-content:center}
+.pick button{background:var(--wine);border:1px solid var(--gold);padding:10px 18px}
+#scribble{font:clamp(26px,2.5vw,38px)/1.2 Script;color:#e4a2ad;transform:rotate(-3deg);margin:28px 0 0}
+@media(max-width:760px){
+#bench .inner{width:89%}.wbhead{gap:8px;padding:24px 0 34px}.wbhead h1{font-size:clamp(32px,9vw,55px)}.wbhead a{font-size:13px}
+.spread{display:flex;flex-direction:column;gap:45px}.snap{width:min(84%,390px)}.file{max-width:500px;width:100%}.file small{font-size:10px}.file h2 img{margin:12px 0}.wbtabs{gap:4px}.pick button{padding:9px 12px}.file p{font-size:16px}}
+
+#roscoe{margin:0;padding:0 0 70px;min-height:80vh}
+#roscoe .inner{width:min(86%,1150px);margin:auto}
+#roscoe .wbhead h1{font-size:clamp(40px,4vw,64px)}
+#roscoe .wbhead{padding-bottom:50px}
+#roscoe .play{margin:15px auto 0;padding:12px 24px;font-size:17px}
+#roscoe #notes{min-height:0}
+.readfile:after{content:'';position:absolute;inset:0;z-index:1}
+.readfile:focus-visible:after{outline:3px solid var(--gold);outline-offset:5px}
+#horse{z-index:3}
+#bench{background:linear-gradient(#0c07066b,transparent 43%,#150c0b10 82%,#151113),url(avenoire-assets/462329c0767d71b5.webp) center/100% 100% no-repeat}
+#bench .wbhead h1{text-shadow:1px 3px 9px #000}
+#tools{background:#151113a6;padding-inline:12px}
+#bench .leaf{box-shadow:0 14px 28px #000b}
+@media(max-width:760px){#roscoe .wbhead{align-items:flex-start;flex-direction:column-reverse;gap:15px;padding-bottom:38px}#roscoe .wbhead:after{display:none}#roscoe .wbhead h1{font-size:clamp(28px,8vw,40px)}
+#bench{background-size:100% 100%,auto 870px;background-repeat:no-repeat,repeat-y;background-position:top left}
+#tools{padding-inline:0}}
+</style><style>
+#bench{min-height:0;padding-bottom:clamp(140px,13vw,230px)}
+#bench .inner{width:min(78%,1260px)}
+#bench .wbhead{padding:32px 0 15px}
+#tools{display:flex;position:relative;gap:15px;background:#110c0bbd;padding:13px 15px}
+#tools input{max-width:none}
+#tools svg{position:absolute;left:15px}
+#shelves{display:flex;justify-content:center;gap:clamp(10px,3vw,52px);flex-wrap:wrap;margin:12px 0 0;background:#120b0966}
+#shelves button{padding:6px 0;font:500 clamp(19px,1.6vw,26px) Heading;border-bottom:2px solid transparent;text-shadow:1px 2px 3px black}
+#shelves button[aria-pressed=true]{color:#edca90;border-color:var(--rose)}
+#files{grid-template-columns:repeat(4,minmax(0,1fr));margin:40px auto 0;gap:42px 2.3%}
+#files .leaf{transform:none;border-radius:7px 2px 2px 7px;padding:5% 5% 6% 9%;box-shadow:inset 5px 0 4px #30100978,inset 12px 0 1px #30100926,3px 2px #9d835f,5px 4px #2f1711,0 12px 17px #050303ee}
+.leaf:before{width:5%;height:100%;left:0!important;top:0;transform:none!important;clip-path:none;opacity:1;background:linear-gradient(90deg,#1c0b0b77,transparent 45%,#0006),repeating-linear-gradient(0deg,transparent 0 12%,#c4a16b 12% 13%,transparent 13% 14%,#c4a16b 14% 14.5%,transparent 14.5% 25%),var(--binding,#521c2d);border-radius:6px 0 0 6px}
+.leaf:nth-child(3){--tone:#421428;--stamp:#752137}
+.leaf:nth-child(4){--tone:#28331e;--stamp:#596030;--binding:#4a5736}
+.leaf.bandbook{--binding:#291735}
+.front{aspect-ratio:1/1.08;margin-bottom:14px}
+.bandbook .front{background:#160d16 var(--band) center /100% auto no-repeat}
+.bandbook .pin{right:4%;top:36%;background:#3b193a}
+.leaf h2{font-size:clamp(26px,2.22vw,40px)}
+.leaf small{font-size:clamp(10px,.83vw,13px);letter-spacing:.05em}
+.leaf p{font-size:clamp(14px,1.04vw,17px);margin-bottom:12px}
+#files .readfile{background:none;color:#521c2d;padding:6px 0;border:none;font:600 clamp(17px,1.4vw,23px) Heading;text-align:left}
+#files .readfile:hover{text-decoration:underline}
+.foot span{font-size:clamp(22px,1.8vw,30px)}
+.seal{font-size:clamp(38px,3.6vw,65px)}
+#empty{background:#100908dc;padding:25px 18px 50px;margin:35px auto;max-width:540px}
+#files:has(+ #empty:not([hidden])){display:none}
+@media(max-width:1100px){#files{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 5%}#bench{background-size:100% 100%,100% 100%}#bench .inner{width:77%}.seal{font-size:60px}.leaf h2{font-size:32px}.leaf small{font-size:12px}.bandbook .pin{top:40%}}
+@media(max-width:760px){#bench .inner{width:89%}#tools{display:grid;gap:8px;padding:12px 6px}#tools svg{position:relative;left:0}#shelves{gap:2px 19px;background:#100907c9}#shelves button{font-size:19px}#bench{background-size:100% 100%,100% 840px;background-position:center top;background-repeat:no-repeat,repeat-y;padding-bottom:80px}#files{margin-top:25px}}
+@media(max-width:580px){#files{width:86%;grid-template-columns:1fr;gap:32px}.leaf h2{font-size:34px}.leaf p{font-size:16px}.foot span{font-size:28px}#files .readfile{font-size:21px}.front{aspect-ratio:1}.bandbook .pin{top:39%}}
+</style><style>#wall{min-height:87vh;background:linear-gradient(180deg,#1511136b,#1511132b 21%,#15111366 76%,#151113b0),none center top/100% 100% no-repeat;background-color:#2c211a;padding-bottom:100px;position:relative;isolation:isolate}
+#wall .inner{width:min(83%,1200px);margin:auto}
+#wall .wbhead{padding:36px 0 16px;text-shadow:0 2px 8px #160808}
+#walltabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px clamp(15px,3vw,50px);border-block:1px solid #ceac7377;background:#180c10b8;padding:6px 8px}
+#walltabs button{font:500 clamp(19px,1.75vw,27px) Heading;min-height:44px;border-bottom:2px solid transparent}
+#walltabs button[aria-pressed=true]{color:#ffdda7;border-color:var(--rose)}
+#salon{display:flex;gap:4.6%;padding:48px 1% 0;align-items:start;justify-content:center}
+.hang{flex:1;display:grid;gap:clamp(35px,4vw,62px);min-width:0;max-width:47%}
+.hang:nth-child(2){flex:1.11;padding-top:20px}
+.piece{width:100%;position:relative;display:block;transform:rotate(var(--tilt));transition:transform .22s}
+.piece:hover,.piece:focus-visible{transform:translateY(-5px) rotate(0)}
+.mount{position:relative;display:block;border:3px ridge #9a763f;padding:4%;background:repeating-linear-gradient(45deg,#0002 0 1px,transparent 2px 4px),linear-gradient(145deg,#805328,#f2c779 19%,#734326 35%,#341c0e 60%,#be9354 90%,#55351a);box-shadow:0 13px 18px #0b0304d4,inset 0 0 0 3px #49290f,inset 0 0 0 5px #bd955b,0 0 0 2px #381910}
+.mount:before{content:'';position:absolute;inset:2%;border:2px dotted #e9c582bb;pointer-events:none}
+.mount img{width:100%;display:block;outline:3px double #ddb383;box-shadow:0 0 0 5px #23120a}
+.oval .mount,.oval img,.oval .mount:before{border-radius:50%}
+.oval{width:84%;justify-self:center}
+.print .mount{padding:2%;border:5px ridge #674032;background:#231814}
+.print .mount:before{display:none}
+.label{display:inline-block;margin:12px auto 0;background:#20100f;border:1px solid #ad8857;box-shadow:0 3px 6px #130508;padding:4px 15px;font:500 clamp(18px,1.55vw,25px)/1.1 Heading;color:#f6ddae}
+.paper .mount{padding:4% 4% 0;background:#e7d2af;border:0;box-shadow:0 9px 16px #140909cc}
+.paper img{outline:none;box-shadow:none}
+.paper .mount:before{width:42%;height:24px;background:#a49d73c9;border:none;inset:-11px auto auto 29%;transform:rotate(-7deg)}
+.paper .label{margin:0;display:block;border:none;background:#e7d2af;color:#522032;padding:10px 4px;font:clamp(25px,2.2vw,36px)/1.2 Script}
+.decal .mount,.decal img{background:none;border:none;outline:none;box-shadow:none}
+.decal img{filter:drop-shadow(2px 7px 6px #13070b99);max-height:330px;object-fit:contain}
+.decal .mount:before{display:none}
+#viewer{width:fit-content;max-width:95vw;max-height:96dvh;padding:10px;background:#130e10;overscroll-behavior:contain}
+#viewer::backdrop{background:#0e080af2}
+#large{display:block;max-width:88vw;max-height:72vh;max-height:72dvh;margin:auto;object-fit:contain;touch-action:pan-y pinch-zoom}
+#viewer button{width:44px;height:44px;font:26px Heading;color:var(--cream);border:1px solid var(--gold);background:#170d10ee}
+#viewer button:hover{background:var(--wine)}
+#xart{position:absolute;top:8px;right:8px}
+#captionbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:12px;text-align:center}
+#captionbar button{flex:none}
+#caption{font:500 clamp(20px,2vw,29px) Heading;margin:0}
+#counter{font:12px Lora;color:var(--gold)}
+@media(max-width:760px){#wall .inner{width:90%}#wall{background-size:100% 100%,auto 100%;padding-bottom:65px}#wall .wbhead{padding-top:23px}#walltabs{gap:0 17px}#salon{padding-top:36px;gap:6%}.hang:nth-child(2){flex:1}.mount{padding:6%}.label{font-size:17px;padding:5px 7px}.paper .label{font-size:23px}}
+@media(max-width:550px){.hang{max-width:93%;gap:39px}.mount{padding:4.5%}#wall .wbhead h1{font-size:clamp(28px,8.4vw,44px)}.label{font-size:21px}.paper .label{font-size:27px}#walltabs button{font-size:19px}}
+@media(max-width:950px){
+#wall{background-size:100% 100%,auto 920px;background-position:center top;background-color:#261d1a;position:relative;isolation:isolate}
+#wall:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 440px,#24171d 860px,transparent 92%,#151113),repeating-linear-gradient(100deg,#320d1508 0 2px,#120d0e0d 2px 4px);z-index:-1}
+}
+@media(max-width:550px){#wall{background-size:100% 100%,auto 720px}#wall:before{background:linear-gradient(transparent 350px,#24171d 640px,#1d1418 95%,#151113)}}
+</style><style>
+#wall:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#15111355,#15111377 20%,#15111377 80%,#15111355);}
+#wall .inner{position:relative;isolation:isolate}
+#wall .inner:before{content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:100%;z-index:-1;background:radial-gradient(ellipse 15% 12% at 10% 13%,#c4a16b33,transparent),radial-gradient(ellipse 18% 15% at 50% 14%,#c4a16b31,transparent),radial-gradient(ellipse 15% 12% at 90% 13%,#c4a16b33,transparent)}
+#walltabs{background:#151113c9}
+#wall .piece:before{content:"";position:absolute;inset:-6%;background:radial-gradient(ellipse at 50% 20%,#c4a16b38,transparent 69%);z-index:-1;pointer-events:none}
+@media(max-width:950px){#wall .inner:before{background:radial-gradient(ellipse 55% 330px at 50% 340px,#c4a16b26,transparent)}}
+</style><style>
+#wall .inner:before{mix-blend-mode:screen}
+#walltabs{position:relative;overflow:visible}
+#walltabs:before,#walltabs:after{content:"";position:absolute;pointer-events:none;top:-5px;left:-6px;width:clamp(35px,4.2vw,58px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2070%2070%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c4a16b%22%3E%3Cpath%20d%3D%22M4%2068V4H68M4%2048Q6%208%2044%204M5%205Q18%2029%2036%2033Q46%2035%2045%2027Q43%2022%2039%2027M5%205Q29%2018%2033%2036Q35%2046%2027%2045Q22%2043%2027%2039%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23c4a16b%22%20d%3D%22M9%209Q22%2012%2025%2025Q12%2022%209%209M15%2035Q21%2023%2010%2021Q17%2028%2015%2035M35%2015Q23%2021%2021%2010Q28%2017%2035%2015M3%2051l3%205-3%205-3-5zM51%203l5%203%205-3-5-3z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#walltabs:after{left:auto;right:-6px;transform:scaleX(-1)}
+#walltabs button[aria-pressed=true]{color:#f3e6d5;border-color:#b76a80}
+#walltabs button[aria-pressed=true]:after{content:"";display:block;width:6px;height:6px;margin:-3px auto;transform:translateY(9px) rotate(45deg);background:#521c2d;border:1px solid #c4a16b}
+@media(max-width:760px){#walltabs{padding-inline:21px}#walltabs:before,#walltabs:after{width:28px}}
+</style><style>#wall{display:grid;grid-template-columns:minmax(0,1fr);background:#151113;padding:0;overflow:clip}
+#wall:before,#wall:after,#wall .inner:before{content:none}
+#wall .inner,.backscene{grid-area:1/1}
+#wall .inner{padding-bottom:100px;align-self:start}
+.backscene{align-self:start;position:sticky;top:0;height:100vh;height:100lvh;pointer-events:none;background:linear-gradient(#151113a8,transparent 22%,#1511132e 68%,#15111375),var(--room) center top/cover no-repeat,#251d1b;box-shadow:inset 0 0 100px #120b0d9c}
+.backscene:before{content:"";display:block;height:100%;background:linear-gradient(90deg,#15111333,#15111388 20%,#15111377 80%,#15111333)}
+#wall .wbhead h1{text-shadow:0 1px 12px #0b0405,0 1px 4px #100508}
+#walltabs{background:#151113dc}
+#salon{padding-top:55px}
+#wall .piece:before{background:radial-gradient(ellipse at 50% 22%,#ffcc7e2b,transparent 70%)}
+.mount{isolation:isolate}
+.arch .mount,.arch .mount:before,.arch img{border-radius:50% 50% 3px 3px / 38% 38% 3px 3px}
+.arch .mount{padding:5%;background:linear-gradient(120deg,#583721,#c4a16b 21%,#654120 42%,#b79762 74%,#533417);border:4px ridge #c6a56d}
+.arch .mount:after,.jade .mount:after{content:"✦";position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(45deg);width:27px;height:27px;font:21px/27px Georgia;color:#edca84;background:#521c2d;border:3px double #c4a16b;box-shadow:0 3px 7px #080507}
+.timber .mount{padding:5.5%;border:6px ridge #884727;background:repeating-linear-gradient(176deg,#3c1c1588 0 1px,#20080933 2px 4px),linear-gradient(115deg,#502010,#a36336,#35170b 60%,#7b4426);box-shadow:inset 0 0 0 2px #261007,0 12px 20px #000c}
+.timber .mount:before{border:1px solid #d49e63;inset:3%}
+.timber img{outline:3px ridge #bc8149}
+.timber .mount:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 4% 6%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 96% 6%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 4% 94%,#edcf92 1%,#331a10 1.5%,transparent 2%),radial-gradient(circle at 96% 94%,#edcf92 1%,#331a10 1.5%,transparent 2%)}
+.iron .mount,.pewter .mount{clip-path:polygon(10% 0,90% 0,100% 10%,100% 90%,90% 100%,10% 100%,0 90%,0 10%);padding:8%;background:linear-gradient(135deg,#171616,#c6b9ad 21%,#342e2e 36%,#141112 51%,#766e68 75%,#151113);border:0}
+.iron .mount:before,.pewter .mount:before{clip-path:inherit;inset:1%;background:repeating-linear-gradient(45deg,#ffffff07 0 1px,transparent 2px 5px),#1c191f;border:0;z-index:-1}
+.iron img{outline:3px double #9b788c}
+.iron .label{border-color:#99788a;color:#e3becf;background:#1d141d}
+.iron .mount,.pewter .mount{filter:drop-shadow(0 8px 10px #090508)}
+.jade .mount,.jade .mount:before,.jade img{border-radius:50%}
+.jade .mount{background:linear-gradient(110deg,#161b10,#65784c,#242e1d 62%,#525e34);border-color:#c4a16b;padding:6%}
+.jade .mount:after{background:#384229}
+.jade .label{background:#26301c}
+.rose .mount{background:linear-gradient(120deg,#511829,#a94f6a,#351119 60%,#7a3149);border:4px double #d5a575;padding:5%}
+.rose .mount,.rose img,.rose .mount:before{border-radius:16% 2%}
+.rose .mount:before{border:1px solid #e7bea2}
+.rose .label{background:#491924}
+.pewter .mount{background:linear-gradient(110deg,#aaa9a1,#524b48,#e0d1b8);padding:6%}
+.pewter .mount:before{background:#463b33}
+.pewter img{outline-color:#ded2bc}
+.cream .mount{background:#ddc9ab;border:5px ridge #d4ba96;padding:6%;border-radius:5px}
+.cream .mount:before{border:1px solid #766048}
+.cream img{outline-color:#764f2f}
+.vinyl .mount{background:#1c151c;border:4px double #bc8ba0;padding:4%;border-radius:5px}
+.vinyl .mount:before{border:1px solid #50384b}
+.vinyl img{outline:1px solid #d2a5b6}
+#wall .hang{gap:clamp(42px,4.3vw,67px)}
+@media(max-width:950px){.backscene{background-position:center top}}
+#wall .piece:before{inset:-12%;background:radial-gradient(ellipse 50% 46% at 50% 46%,#ffcc7e40,transparent 100%)}
+#wall .wbhead a{padding:6px 10px;background:#151113b5;text-shadow:0 1px 3px black}
+#wall .wbhead:after{background:linear-gradient(to right,#c4a16b88,transparent)}
+@media(max-width:540px){#wall .wbhead a{padding:5px 1px;white-space:nowrap}}
+.backscene{--room:url('avenoire-assets/96683dbc948f1b30.webp')}</style><style>
+#bench,#roscoe{margin-inline:auto}
+#bench{background-position:center top}
+#files{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch}
+#files .leaf{flex:0 0 23.275%;min-width:0;padding:1.16375% 1.16375% 1.3965% 2.09475%}
+@media(max-width:1100px){#files .leaf{flex-basis:47.5%;padding:2.375% 2.375% 2.85% 4.275%}}
+@media(max-width:580px){#files .leaf{flex-basis:100%;padding:5% 5% 6% 9%}}
+</style><style>body:has(#loft[hidden]){background:var(--ink)}
+body:has(#loft[hidden]) header{border-color:#c4a16b2e}
+#bench,#roscoe,#wall{--side:clamp(0px,calc((100vw - 1590px)*.45),102px);isolation:isolate}
+#bench:after,#roscoe:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--ink),transparent var(--side),transparent calc(100% - var(--side)),var(--ink)),linear-gradient(180deg,var(--ink),#1511137a 58px,transparent 185px,transparent calc(100% - 95px),var(--ink))}
+#wall .backscene{background:linear-gradient(180deg,var(--ink),#15111355 90px,transparent 31%,transparent 81%,var(--ink)),var(--room) center top/cover no-repeat;background-color:var(--ink);box-shadow:none}
+#wall .backscene:before{background:linear-gradient(90deg,var(--ink),transparent var(--side),transparent calc(100% - var(--side)),var(--ink)),linear-gradient(90deg,#1511130a,#15111354 30%,#15111333 65%,#1511130a)}
+#wall .wbhead a,#shelves{background:transparent}
+#wall .wbhead a,.wbhead a{color:#e1bd88;text-shadow:0 1px 4px #100709}
+#tools,#walltabs{background:linear-gradient(90deg,transparent,#151113c9 14%,#151113cc 86%,transparent);border-image:linear-gradient(90deg,transparent,#c4a16b8a 15%,#c4a16b8a 85%,transparent) 1}
+#tools input,#tools select{background-color:#151113c9;border-color:#c4a16b6e}
+#walltabs button,#shelves button,#tools button,#amount{text-shadow:0 1px 6px #090508,0 0 4px #090508}
+#wall .wbhead:after,.wbhead:after{background:linear-gradient(90deg,#c4a16b88,transparent)}
+#wall .wbhead,.wbhead{padding-top:38px;padding-bottom:24px}
+@media(max-width:760px){
+#wall .wbhead,.wbhead{padding:24px 0 16px}
+#tools,#shelves,#walltabs{background:linear-gradient(90deg,#15111366,#151113ed 18%,#151113ed 82%,#15111366)}
+#wall .backscene{background-position:center,27% top}
+}
+#wall .wbhead h1,#wall .wbhead a{position:relative;isolation:isolate}
+#wall .wbhead h1:before,#wall .wbhead a:before{content:"";position:absolute;inset:-12px -22px;z-index:-1;background:linear-gradient(90deg,transparent,#151113ee 8%,#151113eb 90%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+@media(min-width:951px){#wall .backscene{background-position:center,center 120px;background-size:100% 100%,cover;mask-image:linear-gradient(transparent 120px,#000 184px,#000 87%,transparent)}#wall .wbhead{padding-top:29px;padding-bottom:16px}#wall #salon{padding-top:68px}}
+</style><style>#studio{position:relative;isolation:isolate;background:var(--ink);padding:0 0 80px}
+#studio:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#15111377,transparent 26%,#110b1090 74%,#151113),linear-gradient(90deg,#151113,transparent 9% 91%,#151113),url('avenoire-assets/f0bbe8209d2337b4.webp') center top/cover no-repeat}
+#studio .inner{width:min(84%,1140px);margin:auto}
+#studio .wbhead{padding-bottom:45px}
+#studio h1{text-shadow:0 3px 10px #120804}
+#studio .wbhead a{background:#151113a8;padding:6px 10px}
+.deck{display:grid;grid-template-columns:44% 56%;align-items:center;position:relative;padding:3.5% 5%;background:linear-gradient(110deg,#241b1eda,#110e10ed 65%,#1c1217e6);border:1px solid #c4a16b80;box-shadow:0 13px 28px #060305bb,inset 0 0 0 5px #110d10,inset 0 0 0 6px #c4a16b50;backdrop-filter:blur(5px)}
+.deck:before,.deck:after{content:"";position:absolute;left:13px;top:13px;width:9px;height:9px;border-radius:50%;background:linear-gradient(50deg,#7f644a,#edce97 40%,#160d09 44% 57%,#ad8653 60%,#573a20)}
+.deck:after{left:auto;top:auto;right:13px;bottom:13px}
+#platter{position:relative;display:block;width:86%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 2px,#e8d3ae1c 2.5px 3px),conic-gradient(from 46deg,#09080b,#543f45 12%,#0c080c 23%,#0e090e 49%,#645557 62%,#100d0e 73%,#09080b);box-shadow:0 9px 22px #000,0 0 0 3px #0b090a,0 0 0 4px #94774e,0 0 0 7px #3a2e27,0 0 0 8px #9a8159,0 0 0 13px #0d0b0e}
+#labelart{position:absolute;inset:25%;border-radius:50%;background:var(--record) center/cover;box-shadow:0 0 0 4px #191214,0 0 0 5px #c4a16b75;animation:spinrecord 4.5s linear infinite paused}
+#labelart:after{content:"";position:absolute;inset:46%;border-radius:50%;background:radial-gradient(circle at 40% 35%,ivory,#ac8355 44%,#181214 50%);border:1px solid #d1b083}
+#studio.running #labelart{animation-play-state:running}
+@keyframes spinrecord{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#labelart{animation:none}}
+#platter:after{content:"";position:absolute;right:-6%;top:0;width:6%;height:47%;border-radius:40px;background:linear-gradient(90deg,#24140a,#b29365 15%,#e7cd99 40%,#88643b 60%,#312218);transform-origin:top center;transform:rotate(13deg);box-shadow:0 5px 8px #000;transition:transform .5s}
+#studio.running #platter:after{transform:rotate(28deg)}
+#studio small{color:#e3bf84;letter-spacing:.16em;font:12px Lora;text-transform:uppercase}
+#studio small:before{content:"";display:inline-block;width:8px;height:8px;background:#be6877;margin-right:9px;border-radius:50%;box-shadow:0 0 8px #b76a80}
+#studio.running small:before{background:#ffd18a;box-shadow:0 0 10px orange}
+#songname{font-size:clamp(36px,4.1vw,68px);margin:12px 0 5px}
+#artist{color:#dca1ac;font:26px Heading}
+#wave{height:52px;position:relative;display:flex;gap:2px;align-items:center;margin:20px 0 0}
+#wave i{flex:1;background:#8b7161;pointer-events:none}
+#wave i.lit{background:#f5ce8e}
+#seek{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#wave:focus-within{outline:1px solid var(--gold)}
+.times,.transport,.sessionrow,.trackrow,.bottomdeck{display:flex;align-items:center;gap:16px}
+.times{justify-content:space-between;font:13px Lora;color:#dbbd9d;margin:5px 0 12px}
+.transport button{width:44px;height:44px;display:grid;place-items:center}
+.transport svg{fill:currentColor;width:21px;height:21px}
+#listen{border-radius:50%;height:58px;width:58px;background:var(--cream);color:var(--ink)}
+#listen:hover{background:var(--gold)}
+#mute{margin-left:auto}
+#volume{width:22%;accent-color:var(--gold)}
+.sessionrow{margin-top:20px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.sessionrow button,.sessionrow a{color:#e4bd82;font-size:15px;border-bottom:1px solid #c4a16b88}
+.bottomdeck{margin-top:42px;align-items:start;gap:7%}
+.library{flex:1;min-width:0;background:#100b0dde;padding:18px 4%;box-shadow:0 0 18px #100b0dba}
+.library h2{font-size:clamp(32px,3vw,48px);margin-bottom:14px}
+.trackrow{width:100%;text-align:left;border-top:1px solid var(--line);padding:13px 0;font:500 clamp(19px,2vw,28px) Heading}
+.trackrow[aria-pressed=true]{color:#efc783}
+.trackrow span{font:13px Lora;color:var(--gold)}
+.trackrow span:last-child{margin-left:auto}
+.trackrow i{display:block;width:68px;aspect-ratio:1;flex:none;background:var(--album) center/cover;border:1px solid #947849}
+.notearea{width:29%;text-align:center;padding-top:18px}
+.notearea{container-type:inline-size}
+#warning{position:relative;display:block;width:100%;box-sizing:border-box;padding:11% 7% 6%;background:#e8d3ac var(--sheet) center/cover;box-shadow:0 6px 14px #0d0708ab;transform:rotate(1deg);color:#311b15;text-align:center;font:600 7.45cqw/1.17 Heading}
+#warning:before{content:"";position:absolute;width:43%;height:7.6cqw;background:repeating-linear-gradient(87deg,#ffffff10 0 1px,transparent 1px 4px),#777954cd;top:-3.3cqw;left:28.5%;transform:rotate(-5deg)}
+#warning span,#warning em{display:block;font:9.6cqw/1.24 Script;white-space:nowrap}
+#warning span{text-align:right;margin:3.4cqw 2cqw 3cqw 0}
+#warning em{color:var(--wine);border-top:1px solid #521c2d55;text-align:center;padding-top:4.5cqw;font-size:8.45cqw}
+#signal{margin-top:26px;color:#e5bf88;background:#151113db;border:1px solid #926838;padding:10px 20px;letter-spacing:.16em;font:14px monospace}
+#signal:hover{box-shadow:0 0 12px #d18a4c99}
+@media(max-width:850px){#studio .inner{width:91%}.transport{gap:5px}.sessionrow{gap:10px}.notearea{width:35%}.bottomdeck{gap:4%}.trackrow{gap:10px}}
+@media(max-width:680px){#studio:before{background-size:100% 100%,100% 100%,auto 930px;background-position:center top}#studio .wbhead{padding-bottom:26px}.deck{display:block;padding:34px 7% 24px}#platter{width:68%;max-width:246px;margin:0 auto 32px}.bottomdeck{display:block;margin-top:24px}.notearea{width:82%;max-width:310px;margin:24px auto}.transport{justify-content:space-between}#volume{display:none}#mute{margin:0}#listen{width:50px;height:50px}#wave{margin-top:12px;height:42px;gap:1px}.trackrow i{width:50px}.trackrow span:first-child{display:none}.sessionrow a,.sessionrow button{font-size:14px}#artist{font-size:22px}#studio small{font-size:10px}#songname{font-size:34px}}
+#roscoe,#studio,#pinboard,#guestbook,#residents{--sheet:url('avenoire-assets/5516131f580d36a1.webp');--ghost:url('avenoire-assets/5a87594f2e417609.webp');--station:url('avenoire-assets/9f83435aaa222784.webp')}</style><style>
+#studio:before{height:min(100%,1200px);mask-image:linear-gradient(black 70%,transparent)}
+.discog{margin:36px auto 0;text-align:center}
+.discog h2,.library h2{font:normal clamp(31px,3.2vw,48px) Heading;text-shadow:0 2px 9px black;margin:0 0 16px}
+#albums{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:1% 3% 2%;background:linear-gradient(transparent,#100b0dd9);border-bottom:5px ridge #735239}
+#albums button{min-width:0;font:clamp(17px,1.9vw,27px) Heading;display:flex;flex-direction:column;align-items:center;gap:16px;cursor:zoom-in}
+#albums img{display:block;max-width:100%;width:100%;box-shadow:0 7px 18px black;outline:1px solid #aa8156;transform:rotate(-2deg)}
+#albums button:nth-child(2) img{transform:rotate(2deg)}
+#albums button:hover img{transform:translateY(-6px)}
+#sleeves,#extras{display:grid;grid-template-columns:1fr 1fr;column-gap:4%}
+#sleeves{margin-bottom:26px}
+#extras{margin-top:12px}
+#studio .trackrow{font-size:clamp(18px,1.6vw,24px);gap:12px}
+.trackrow span:last-child{display:none}
+#studio .trackrow i{width:clamp(48px,5vw,76px)}
+.sessionrow{flex-wrap:wrap}
+#jacket{width:fit-content;margin:auto;background:#151113;color:#f3e6d5;border:1px solid #c4a16b;padding:10px;text-align:center;max-width:94vw}
+#jacket::backdrop{background:#090509e8}
+#jacket img{width:min(80vh,84vw);display:block}
+#jacket button{position:absolute;right:8px;top:8px;background:#151113;color:ivory;font:30px Georgia;width:44px;height:44px}
+#jacket p{margin:10px 0;font:23px Heading}
+@media(max-width:980px){#sleeves,#extras{display:block}}
+@media(max-width:680px){#albums{padding:0 0 12px;gap:3%}#albums button{font-size:16px;gap:10px}#albums span{line-height:1.15}#studio .trackrow{font-size:21px}.trackrow span:last-child{display:block}.discog h2{margin-bottom:20px}}
+</style><style>#fullsong[hidden]{display:none}#fullsong{color:#F3E6D5;border-bottom-color:#B76A80}</style><style>#pinboard .wbhead{width:min(84%,1140px);margin:auto;padding-bottom:12px}
+.pwall{position:relative;isolation:isolate;container-type:inline-size}
+.pwall:before{content:"";position:absolute;inset:0;z-index:-1;background:url('avenoire-assets/f8cb9892dc9ea391.webp') center/cover;mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(transparent,#000 5% 95%,transparent);mask-composite:intersect}
+.pins{display:grid;grid-template-columns:1fr 1.09fr 1fr;align-items:center;gap:2.5cqw 3.2cqw;padding:8cqw 12cqw 9cqw;min-height:66cqw}
+.slip{min-width:0;width:100%;display:block;position:relative;isolation:isolate;padding:2.1cqw 1.55cqw 1.15cqw;text-align:center;color:#271514;box-shadow:0 8px 16px #060304c9,0 2px 3px #100905;transform:rotate(var(--lean));background:#e8d3ac var(--sheet) center/cover;font:1.14cqw/1.42 Lora;transition:transform .18s}
+.slip:before{content:"";position:absolute;top:.38cqw;left:47%;width:1.22cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 23%,#ffdfae,#a34150 19%,#600f21 52%,#260810 76%,#bd7568);box-shadow:1px 3px 3px #1e090ada;z-index:2}
+.slip small{display:block;font:bold .89cqw/1.4 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.65cqw;color:var(--wine)}
+.slip h2{font:600 2.25cqw/1.04 Heading;margin:.5cqw 0}
+.slip p{margin:.45cqw 0}
+.slip b,.slip a,.slip button{display:block;margin:.45cqw auto 0;color:var(--wine);font:600 1.46cqw/1.28 Heading;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.slip em,.pay strong{display:block;font:2.02cqw/1.16 Script;color:var(--wine)}
+.slip button:hover,.slip a:hover{color:#90213e}
+.slip :focus-visible,.pins :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+button.slip:hover,a.slip:hover{transform:rotate(0) translateY(-4px)}
+.fresh{--lean:-4deg;padding-inline:1cqw}
+.pbsnap{display:block;height:12.3cqw;background:var(--cafe) center 12%/cover;border:3px double #543b28}
+.jobs{--lean:2deg;text-align:left;background:repeating-linear-gradient(transparent 0 2.15cqw,#50392722 2.15cqw 2.22cqw),var(--sheet) center/cover;padding:2.3cqw 2cqw 1.6cqw}
+.jobs:before,.pay:before{width:46%;height:2cqw;left:27%;top:-.95cqw;border-radius:0;transform:rotate(-6deg);background:#858461cf;box-shadow:0 1px 1px #38280e47}
+.jobs div{font:600 1.85cqw/1.25 Heading}
+.jobs em{transform:rotate(-5deg);margin:1.25cqw 0}
+.recordpin{--lean:3deg;background:#171316;color:var(--cream);outline:1px solid var(--gold);outline-offset:-.5cqw;padding-bottom:1.6cqw}
+.recordpin small,.recordpin b{color:#e7c289}
+.sleevepin{position:relative;display:block;width:74%;margin:1cqw auto}
+.sleevepin:before{content:'';position:absolute;inset:3% 0 3% auto;aspect-ratio:1;background:repeating-radial-gradient(#191417 0 2px,#443c3e 3px);border-radius:50%;border:1px solid #504144}
+.sleevepin img{width:76%;display:block;position:relative;transform:rotate(-5deg);box-shadow:2px 3px 5px black}
+.joint{--lean:2.4deg;background:#521c2d;color:var(--cream);border:1px solid #be8c63}
+.joint small,.joint a,.joint button{color:#ffdfaf}
+.joint img{width:44%;transform:rotate(-6deg);border:3px solid var(--cream);box-shadow:0 3px 6px #12090b}
+.joint a,.joint button{display:inline-block;margin-inline:.35cqw;font-size:1.28cqw}
+.joint:before,.reports:before{filter:sepia(1) brightness(1.6)}
+.reports{--lean:-3deg;padding:2.25cqw 1.7cqw 1.6cqw;box-shadow:5px 4px #947051,-3px 7px #ebd5af,0 13px 16px #0a0507}
+.reports button{width:100%;border-top:1px solid #734f3880;text-align:left;text-decoration:none;padding:.42cqw .1cqw;margin:0;font-size:1.61cqw}
+.reports button:after{content:'↗︎';float:right}
+.pay{--lean:4deg;text-align:left;padding:1.8cqw 1.7cqw 2.8cqw}
+.pay em{text-align:right}
+.pay strong{transform:rotate(-6deg);margin-top:.65cqw;border-top:1px solid #52271950;padding-top:.5cqw;color:#374024}
+.pay .sticker{width:55%;right:-9%;bottom:-27%;background-position:0 100%;transform:rotate(-12deg)}
+@media(max-width:1000px){
+.pwall:before{background-size:auto 100%;opacity:.75}
+.pins{grid-template-columns:1fr 1fr;gap:5vw;padding:8vw 7vw 13vw}
+}
+@media(max-width:650px){
+.pins{grid-template-columns:100%;gap:10vw;padding:12vw 10vw 20vw}
+.pwall:before{background-size:auto 33.3333%;mask-image:linear-gradient(90deg,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 2% 98%,transparent)}
+}
+@media(max-width:1000px){.slip{min-width:0;width:100%;display:block;position:relative;isolation:isolate;padding:3.528cqw 2.604cqw 1.932cqw;text-align:center;color:#271514;box-shadow:0 8px 16px #060304c9,0 2px 3px #100905;transform:rotate(var(--lean));background:#e8d3ac var(--sheet) center/cover;font:1.915cqw/1.42 Lora;transition:transform .18s}
+.slip:before{content:"";position:absolute;top:0.638cqw;left:47%;width:2.05cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 23%,#ffdfae,#a34150 19%,#600f21 52%,#260810 76%,#bd7568);box-shadow:1px 3px 3px #1e090ada;z-index:2}
+.slip small{display:block;font:bold 1.495cqw/1.4 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:1.092cqw;color:var(--wine)}
+.slip h2{font:600 3.78cqw/1.04 Heading;margin:0.84cqw 0}
+.slip p{margin:0.756cqw 0}
+.slip b,.slip a,.slip button{display:block;margin:0.756cqw auto 0;color:var(--wine);font:600 2.453cqw/1.28 Heading;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.slip em,.pay strong{display:block;font:3.394cqw/1.16 Script;color:var(--wine)}
+.slip button:hover,.slip a:hover{color:#90213e}
+.slip :focus-visible,.pins :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+button.slip:hover,a.slip:hover{transform:rotate(0) translateY(-4px)}
+.fresh{--lean:-4deg;padding-inline:1.68cqw}
+.pbsnap{display:block;height:20.664cqw;background:var(--cafe) center 12%/cover;border:3px double #543b28}
+.jobs{--lean:2deg;text-align:left;background:repeating-linear-gradient(transparent 0 3.612cqw,#50392722 3.612cqw 3.73cqw),var(--sheet) center/cover;padding:3.864cqw 3.36cqw 2.688cqw}
+.jobs:before,.pay:before{width:46%;height:3.36cqw;left:27%;top:-1.596cqw;border-radius:0;transform:rotate(-6deg);background:#858461cf;box-shadow:0 1px 1px #38280e47}
+.jobs div{font:600 3.108cqw/1.25 Heading}
+.jobs em{transform:rotate(-5deg);margin:2.1cqw 0}
+.recordpin{--lean:3deg;background:#171316;color:var(--cream);outline:1px solid var(--gold);outline-offset:-0.84cqw;padding-bottom:2.688cqw}
+.recordpin small,.recordpin b{color:#e7c289}
+.sleevepin{position:relative;display:block;width:74%;margin:1.68cqw auto}
+.sleevepin:before{content:'';position:absolute;inset:3% 0 3% auto;aspect-ratio:1;background:repeating-radial-gradient(#191417 0 2px,#443c3e 3px);border-radius:50%;border:1px solid #504144}
+.sleevepin img{width:76%;display:block;position:relative;transform:rotate(-5deg);box-shadow:2px 3px 5px black}
+.joint{--lean:2.4deg;background:#521c2d;color:var(--cream);border:1px solid #be8c63}
+.joint small,.joint a,.joint button{color:#ffdfaf}
+.joint img{width:44%;transform:rotate(-6deg);border:3px solid var(--cream);box-shadow:0 3px 6px #12090b}
+.joint a,.joint button{display:inline-block;margin-inline:0.588cqw;font-size:2.15cqw}
+.joint:before,.reports:before{filter:sepia(1) brightness(1.6)}
+.reports{--lean:-3deg;padding:3.78cqw 2.856cqw 2.688cqw;box-shadow:5px 4px #947051,-3px 7px #ebd5af,0 13px 16px #0a0507}
+.reports button{width:100%;border-top:1px solid #734f3880;text-align:left;text-decoration:none;padding:0.706cqw 0.168cqw;margin:0;font-size:2.705cqw}
+.reports button:after{content:'↗︎';float:right}
+.pay{--lean:4deg;text-align:left;padding:3.024cqw 2.856cqw 4.704cqw}
+.pay em{text-align:right}
+.pay strong{transform:rotate(-6deg);margin-top:1.092cqw;border-top:1px solid #52271950;padding-top:0.84cqw;color:#374024}
+.pay .sticker{width:55%;right:-9%;bottom:-27%;background-position:0 100%;transform:rotate(-12deg)}
+}@media(max-width:650px){.slip{min-width:0;width:100%;display:block;position:relative;isolation:isolate;padding:6.972cqw 5.146cqw 3.818cqw;text-align:center;color:#271514;box-shadow:0 8px 16px #060304c9,0 2px 3px #100905;transform:rotate(var(--lean));background:#e8d3ac var(--sheet) center/cover;font:3.785cqw/1.42 Lora;transition:transform .18s}
+.slip:before{content:"";position:absolute;top:1.262cqw;left:47%;width:4.05cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 31% 23%,#ffdfae,#a34150 19%,#600f21 52%,#260810 76%,#bd7568);box-shadow:1px 3px 3px #1e090ada;z-index:2}
+.slip small{display:block;font:bold 2.955cqw/1.4 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:2.158cqw;color:var(--wine)}
+.slip h2{font:600 7.47cqw/1.04 Heading;margin:1.66cqw 0}
+.slip p{margin:1.494cqw 0}
+.slip b,.slip a,.slip button{display:block;margin:1.494cqw auto 0;color:var(--wine);font:600 4.847cqw/1.28 Heading;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.slip em,.pay strong{display:block;font:6.706cqw/1.16 Script;color:var(--wine)}
+.slip button:hover,.slip a:hover{color:#90213e}
+.slip :focus-visible,.pins :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+button.slip:hover,a.slip:hover{transform:rotate(0) translateY(-4px)}
+.fresh{--lean:-4deg;padding-inline:3.32cqw}
+.pbsnap{display:block;height:40.836cqw;background:var(--cafe) center 12%/cover;border:3px double #543b28}
+.jobs{--lean:2deg;text-align:left;background:repeating-linear-gradient(transparent 0 7.138cqw,#50392722 7.138cqw 7.37cqw),var(--sheet) center/cover;padding:7.636cqw 6.64cqw 5.312cqw}
+.jobs:before,.pay:before{width:46%;height:6.64cqw;left:27%;top:-3.154cqw;border-radius:0;transform:rotate(-6deg);background:#858461cf;box-shadow:0 1px 1px #38280e47}
+.jobs div{font:600 6.142cqw/1.25 Heading}
+.jobs em{transform:rotate(-5deg);margin:4.15cqw 0}
+.recordpin{--lean:3deg;background:#171316;color:var(--cream);outline:1px solid var(--gold);outline-offset:-1.66cqw;padding-bottom:5.312cqw}
+.recordpin small,.recordpin b{color:#e7c289}
+.sleevepin{position:relative;display:block;width:74%;margin:3.32cqw auto}
+.sleevepin:before{content:'';position:absolute;inset:3% 0 3% auto;aspect-ratio:1;background:repeating-radial-gradient(#191417 0 2px,#443c3e 3px);border-radius:50%;border:1px solid #504144}
+.sleevepin img{width:76%;display:block;position:relative;transform:rotate(-5deg);box-shadow:2px 3px 5px black}
+.joint{--lean:2.4deg;background:#521c2d;color:var(--cream);border:1px solid #be8c63}
+.joint small,.joint a,.joint button{color:#ffdfaf}
+.joint img{width:44%;transform:rotate(-6deg);border:3px solid var(--cream);box-shadow:0 3px 6px #12090b}
+.joint a,.joint button{display:inline-block;margin-inline:1.162cqw;font-size:4.25cqw}
+.joint:before,.reports:before{filter:sepia(1) brightness(1.6)}
+.reports{--lean:-3deg;padding:7.47cqw 5.644cqw 5.312cqw;box-shadow:5px 4px #947051,-3px 7px #ebd5af,0 13px 16px #0a0507}
+.reports button{width:100%;border-top:1px solid #734f3880;text-align:left;text-decoration:none;padding:1.394cqw 0.332cqw;margin:0;font-size:5.345cqw}
+.reports button:after{content:'↗︎';float:right}
+.pay{--lean:4deg;text-align:left;padding:5.976cqw 5.644cqw 9.296cqw}
+.pay em{text-align:right}
+.pay strong{transform:rotate(-6deg);margin-top:2.158cqw;border-top:1px solid #52271950;padding-top:1.66cqw;color:#374024}
+.pay .sticker{width:55%;right:-9%;bottom:-27%;background-position:0 100%;transform:rotate(-12deg)}
+}@media(max-width:650px){.slip button,.slip a{min-height:44px;line-height:44px}.slip{font-size:max(15px,3.8cqw)}.slip small{font-size:max(12px,3cqw)}.joint a,.joint button{font-size:max(17px,4.3cqw)}.pay .sticker{bottom:-20%}}.joint a:hover,.joint button:hover{color:white}</style><style>#guestbook{--gb-bg:url('avenoire-assets/0a4e155c81e1a72a.webp')}#guestbook{container-type:inline-size;max-width:1500px;--gb-red:#621e31}
+#guestbook .wbhead{width:min(84%,1140px);margin:auto;padding-bottom:0}
+.gb-desk{position:relative;isolation:isolate;display:grid;grid-template-columns:29.8% 29.8%;gap:6%;justify-content:center;align-items:center;min-height:66.6667cqw;padding-bottom:8cqw;color:#2c1917;font:1.14cqw/1.5 Lora,serif}
+.gb-desk:before{content:"";position:absolute;inset:0;background:var(--gb-bg) center/contain no-repeat;mask-image:linear-gradient(90deg,transparent,black 7% 93%,transparent),linear-gradient(transparent,black 8% 85%,transparent);mask-composite:intersect;z-index:-1}
+.gb-desk section{text-align:center;min-width:0}
+.gb-desk small{font:600 .88cqw/1.3 Lora;letter-spacing:.15em;color:#67382a}
+.gb-desk h2{font:600 3.4cqw/1.04 Heading;letter-spacing:-.04em;color:var(--gb-red);margin:.6cqw 0}
+.gb-desk h3{font:600 2cqw/1.03 Heading;color:var(--gb-red)}
+.gb-desk p{margin:.65cqw 0}
+.gb-plate{padding:1.6cqw 1.25cqw;border:3px double #90612a99;outline:1px solid #956a375c;outline-offset:.39cqw;margin:0 1cqw 1.7cqw}
+.gb-mark{display:flex;align-items:center;justify-content:center;margin:1.2cqw auto;width:6cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,#913347,#521c2d 64%,#310d1b);color:#eed196;font:3.3cqw Heading;border:.28cqw double #c4a16b;box-shadow:0 0 0 .35cqw #591b2b,1px 5px 7px #35181082;transform:rotate(-7deg)}
+.gb-mark span:first-child{transform:scaleX(-1);margin-right:-.47cqw}
+.gb-hand{margin-top:1cqw;font:2.1cqw/1.04 Script;transform:rotate(-4deg);color:#374529}
+.gb-rule{display:flex;align-items:center;justify-content:center;color:#93532a;gap:.7em;margin:.65cqw auto}
+.gb-rule:before,.gb-rule:after{content:"";height:1px;width:33%;background:linear-gradient(90deg,transparent,#986632)}
+.gb-rule:after{transform:scaleX(-1)}
+.gb-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.3em 1.5em;grid-column:1/-1}
+.gb-links a,.gb-links button{font:600 1.46cqw/1.2 Heading;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;color:#591328;padding:.45em 0}
+.gb-links :is(a,button):hover{color:#30401b}
+.gb-links :focus-visible{outline:2px solid var(--gb-red)}
+.gb-right article{display:grid;grid-template-columns:27% 1fr;column-gap:6%;align-items:center;text-align:left;margin-top:1.3cqw}
+#gb-cover{width:100%;border:.3cqw solid #f7e6ce;box-shadow:1px 3px 6px #341b16aa;transform:rotate(-6deg)}
+.gb-radio{text-align:center;transform:rotate(6deg);border:3px double;padding:.35em;color:#5a4434;font:bold 1.05cqw monospace;letter-spacing:.09em}
+.gb-radio svg{display:block;width:78%;margin:0 auto .35em}
+@media(max-width:1020px){
+.gb-desk{display:flex;flex-direction:column;gap:22px;padding:32px 0 44px;font-size:clamp(15px,2.3vw,19px)}
+.gb-desk:before{background-size:auto 100%;opacity:.65}
+.gb-desk section{width:min(89%,560px);background:#f2dfbc var(--sheet) center/cover;padding:30px 6%;border:4px double #9f7346;box-shadow:0 0 0 7px #451924,0 9px 15px #130c0d}
+.gb-desk small{font-size:11px}.gb-plate{padding:18px 10px;margin:0 0 16px}.gb-desk h2{font-size:clamp(30px,7vw,46px);margin:12px 0}.gb-desk h3{font-size:1.5em}.gb-desk p{margin:10px 0}.gb-mark{width:78px;font-size:43px;margin:19px auto}.gb-hand{font-size:1.8em;margin-top:16px}.gb-links a,.gb-links button{font-size:1.2em;min-height:44px;display:inline-flex;align-items:center}.gb-links{column-gap:1em}.gb-radio{font-size:12px}.gb-right article{margin-top:18px}.gb-rule{margin:12px auto}
+}
+@media(max-width:460px){.gb-right article{display:block;text-align:center}#gb-cover,.gb-radio{width:88px;margin:0 auto 15px}.gb-desk section{padding:22px 4%}.gb-links{column-gap:12px}.gb-links a,.gb-links button{font-size:17px}}
+</style><style>#residents{--family:url('avenoire-assets/536fdbd8e2835c05.webp')}#residents .wbhead{width:min(84%,1140px);margin:auto;padding-bottom:12px}
+#residents .desk{padding:0 0 70px;margin:0;background-size:100% 100%,cover;isolation:isolate}
+.rollintro{width:min(84%,1140px);margin:0 auto;padding:0 0 48px;color:#e6c79e;font:italic clamp(15px,1.4vw,19px)/1.6 Lora}
+.roll{display:grid;width:min(84%,1130px);margin:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:68px 5%}
+.print14{display:grid;position:relative;min-width:0;transform:rotate(var(--tilt));color:#331c19;background:#edd7ae var(--sheet) center/cover;box-shadow:0 12px 20px #070304cc,2px 3px 2px #190908, inset 0 0 8px #78483d55;transition:transform .22s}
+.print14:nth-child(2),.print14:nth-child(6){top:14px}
+.print14:before{content:"";position:absolute;left:29%;top:-13px;width:42%;height:32px;background:repeating-linear-gradient(93deg,transparent 0 3px,#e9cb9e1a 4px),var(--tape);transform:rotate(-7deg);pointer-events:none;z-index:2;clip-path:polygon(0 0,100% 2%,98% 17%,100% 32%,98% 51%,100% 100%,0 97%,2% 78%,0 58%,2% 35%)}
+.print14:nth-child(even):before{transform:rotate(9deg)}
+.print14:focus-within,.print14:hover,.print14.turned{transform:rotate(0);z-index:1}
+.face14,.back14{grid-area:1/1;min-width:0}
+.face14{display:block;width:100%;padding:4% 4% 5%;position:relative;align-self:start}
+.pic14{display:block;width:100%;aspect-ratio:1;overflow:hidden;background:#251917;box-shadow:0 0 0 1px #5335298a}
+.pic14:before{content:"";display:block;width:100%;height:100%;background:var(--family) var(--xy)/300% 200% no-repeat;transform:scale(1.055)}
+.sig14{display:block;margin:.25em 0 .05em;color:#57192b;font:clamp(38px,3.6vw,53px)/1.2 Script;transform:rotate(-4deg)}
+.role14,.back14 small{display:block;font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.09em;color:#593a2b}
+.curl14{position:absolute;right:4%;bottom:3%;font:24px Georgia;color:#671733}
+.back14{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;padding:30px 8% 14px;background:repeating-linear-gradient(transparent 0 26px,#64403b1c 26px 27px);border-left:4px double #a54c493d}
+.print14 .back14[hidden]{display:flex!important;visibility:hidden}
+.print14.turned .face14{visibility:hidden}
+.back14 h2{font:600 clamp(26px,2.3vw,34px)/1.02 Heading;color:#521c2d;margin:8px 0}
+.back14 p{font:clamp(15px,1.16vw,17px)/1.46 Lora;margin:6px 0 12px}
+.back14 em{display:block;font:clamp(23px,1.95vw,29px)/1.15 Script;color:#394228;transform:rotate(-3deg);margin:0 0 14px}
+.acts14{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid #66412468}
+.acts14>*{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;color:#561929;font:600 18px/1.12 Heading}
+.acts14 .undo14{color:#412c1c;font-size:16px}
+.print14 :focus-visible{outline:3px solid #b76a80;outline-offset:3px}
+@media(max-width:1090px){.roll{grid-template-columns:repeat(2,minmax(0,1fr));width:86%;gap:50px 6%}}
+@media(max-width:720px){.roll{grid-template-columns:1fr;width:min(81%,390px);gap:48px}.print14:nth-child(n){top:0}#residents .desk{background-size:100% 100%,auto 33.33%;background-repeat:no-repeat,repeat-y}.rollintro{padding:4px 0 34px}.sig14{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.print14{transition:none}}
+</style><style>
+#patBadge{position:absolute;right:7%;top:9%;padding:5px 12px;background:#521c2df5;border:1px solid #dab27a;box-shadow:0 2px 5px #14090780;color:#f3e6d5;font:600 18px Heading;transform:rotate(5deg);border-radius:18px}
+#patTotal{font:600 21px Heading;color:#521c2d;border-block:1px solid #86573766;padding:4px 0;text-align:center}
+</style><style>.pic14.boss143:before{background:url('avenoire-assets/64511b7242f86eb8.webp') center/cover no-repeat;transform:none}</style><style>#roscoe{width:100%;max-width:none;background:var(--ink)}
+#roscoe:before{content:"";position:absolute;inset:0 0 auto;height:clamp(820px,68vw,1150px);z-index:-2;background:linear-gradient(180deg,#151113ce,transparent 35%,#151113 99%),linear-gradient(90deg,#15111345,#15111373 37%,#151113ec 67%,#151113aa),var(--shop) center/cover no-repeat}
+#roscoe .wbhead a{color:#e7cba1}
+#roscoe .file{min-width:0}
+#portrait{position:relative}
+#rlEye{position:absolute;left:79.65%;top:35.45%;width:11%;aspect-ratio:1;transform:translateY(-50%)}
+#rlEye:after{content:"";position:absolute;left:42%;top:37%;width:17%;height:24%;background:linear-gradient(#9b6944 54%,#30160c 55% 70%,#815031 72%);border-radius:50%;transform:rotate(32deg) scaleY(0);animation:horseLid 8s 3s infinite}
+#rlEye:hover:after,#rlEye:focus-visible:after{animation:none;transform:rotate(32deg)}
+@keyframes horseLid{0%,4%,100%{transform:rotate(32deg) scaleY(0)}1%,3%{transform:rotate(32deg)}}
+#rlAlbum{margin:clamp(80px,9vw,135px) auto 0}
+#rlAlbum h2{display:flex;gap:20px;align-items:center;text-align:center;justify-content:center;font-size:clamp(35px,4vw,60px);margin-bottom:30px}
+#rlAlbum h2:before,#rlAlbum h2:after{content:"";height:1px;background:var(--line);flex:1}
+#rlScene{position:relative;display:block;width:100%;border:1px solid var(--gold);padding:5px;box-shadow:0 12px 35px #0008}
+#rlScene img,#rlStrip img,#rlRecord img{width:100%;display:block}
+#rlScene span{position:absolute;bottom:6px;left:6px;right:6px;padding:12% 5% 4%;background:linear-gradient(transparent,#120b09eb);text-align:left;font:clamp(32px,4vw,64px)/1.1 Script;color:var(--cream)}
+#rlScene b{float:right;font:22px Lora}
+#rlStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2%;margin:24px 0 50px;align-items:start}
+#rlStrip img{aspect-ratio:1;object-fit:cover;object-position:50% 27%;border:3px solid #dac6a6;box-shadow:0 5px 12px #0007;margin-bottom:10px}
+#rlStrip button{font:clamp(15px,1.4vw,21px)/1.15 Heading}
+#rlStrip button:hover img,#rlScene:hover{border-color:#fff0cf;box-shadow:0 0 15px #e7af6038}
+#rlRecord{display:grid;grid-template-columns:min(25%,185px) 1fr;gap:6%;align-items:center;max-width:820px;margin:auto;padding:32px 0;border-block:1px solid var(--line)}
+#rlRecord img{transform:rotate(-5deg);box-shadow:0 10px 24px #000a}
+#rlRecord h3{font-size:clamp(25px,3vw,38px);margin:8px 0 15px}
+#rlRecord small,#rlRecord a{color:#e2be89}
+#rlRecord a{display:block;margin-top:8px}
+#rlRecord audio{display:block;width:100%;height:44px}
+@media(max-width:760px){
+ #roscoe:before{height:710px;background:linear-gradient(#151113ca,transparent 38%,#151113 98%),var(--shop) 38% center/cover}
+ #rlStrip{grid-template-columns:repeat(4,1fr);gap:18px 8px}
+ #rlScene span{font-size:25px}
+ #rlRecord{grid-template-columns:1fr;text-align:center;gap:20px}
+ #rlRecord img{width:42%;margin:auto}
+ #roscoe .wbtabs button{font-size:clamp(15px,4.8vw,19px)}
+}
+@media(prefers-reduced-motion:reduce){#rlEye:after{animation:none}}
+</style><style>#roscoe:before{background:linear-gradient(180deg,#100b09aa, #151113 98%),var(--shop) center/cover;height:980px}
+#roscoe .rFront{position:relative;isolation:isolate;max-width:1500px;margin:auto;overflow:hidden;background:linear-gradient(90deg,#140f0eec,#140f0ea1 36%,transparent 70%)}
+#rlHorse{position:absolute;width:min(61%,865px);right:0;top:0;aspect-ratio:1086/1448;background:var(--ross) center/100% auto no-repeat;mask-image:linear-gradient(90deg,transparent,#000 32%);z-index:-1}
+#rlEye{top:30.3%}
+.rFront:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 74%,var(--ink)),linear-gradient(90deg,var(--ink),transparent 8%,transparent 93%,var(--ink));z-index:-1}
+.rLead{width:55%;padding:3% 0 5% 7%;text-shadow:0 2px 10px #080303}
+.rLead a:first-child,#rZoom{color:#efd09c;font-size:15px}
+.rLead small,.rBlock>small,#rNum{display:block;text-transform:uppercase;letter-spacing:.19em;font:12px/1.6 Lora;color:#ecc085}
+.rLead small{margin:clamp(32px,4vw,80px) 0 18px}
+#roscoe .rLead h1{width:auto;font:500 clamp(50px,7vw,108px)/.95 Heading;letter-spacing:-.045em}
+.rLead h1 i{color:#f4cf97;font-weight:400}
+.rLead p{max-width:36ch;font-size:clamp(16px,1.46vw,21px);margin:26px 0 10px}
+.rLead blockquote{margin:0;color:#ffddbf;font:clamp(32px,3.4vw,52px)/1.25 Script}
+.rLead>div{font-size:14px;color:#e0c3ad;margin-top:16px}
+.rLinks,#rPlaces{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(15px,3vw,58px);font:clamp(19px,1.75vw,27px) Heading;border-block:1px solid var(--line);margin:auto;width:min(94%,1160px)}
+.rLinks button,#rPlaces button{padding:14px 0}
+#rIntro,.rBlock,#roscoe #rlAlbum{margin-top:clamp(76px,8vw,125px);scroll-margin-top:38px}
+#roscoe #portrait{aspect-ratio:3/4}
+.rBlock,.rEnd{text-align:center}
+.rBlock h2{margin:10px auto 20px}
+.rBlock>p{max-width:60ch;margin:0 auto 36px;color:#e4cdb6}
+.rBook{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center;padding:5%;background:linear-gradient(#150e09a8,#150e09d6),var(--shop) center/cover;border-block:1px solid var(--line)}
+#rTags{display:grid;grid-template-columns:1fr 1fr;gap:8px 13px;counter-reset:tags}
+#rTags button{background:#36241df7;box-shadow:0 3px 6px #10080990,inset 0 0 0 1px #bc936c80;text-align:left;min-height:54px;padding:8px 10px;font:clamp(17px,1.5vw,22px)/1.12 Heading}
+#rTags button:before{counter-increment:tags;content:counter(tags,decimal-leading-zero);font:12px Lora;margin-right:9px;color:#edbf82}
+#rTags button[aria-pressed=true],#rTags button:hover{background:#702a32;color:#fff0cd;box-shadow:inset 0 0 0 1px #eec797}
+#rPaper{padding:9% 8% 5%;background:#f2dfbc var(--sheet) center/cover;color:#381e17;transform:rotate(1.7deg);box-shadow:0 9px 25px #000a;text-align:left;position:relative}
+#rPaper:before{content:'';width:15px;height:15px;border-radius:100%;background:#22130f;border:4px ridge #ac7f45;position:absolute;top:12px;left:47%}
+#rNum{color:#752e27;letter-spacing:.12em;margin-top:8px}
+#rPaper h3,#rWhere{font-size:clamp(30px,3vw,46px);margin:12px 0}
+#rPaper p{min-height:8em;font-size:17px}
+#rPaper i{display:block;text-align:right;font:36px Script}
+#rPaper div{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #5c302977;font-size:14px}
+#rPaper button{width:48px;height:48px;font-size:25px}
+#rPaper button:hover{color:var(--wine)}
+#rPlaces button[aria-pressed=true]{color:#f3c890;box-shadow:inset 0 -2px var(--rose)}
+#rTown figure{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:5%;text-align:left;margin:36px 0 0}
+#rView{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 29%;border:1px solid var(--gold);padding:5px}
+#rZoom{padding:10px 0}
+.rEnd{margin-top:50px;font:32px Script}
+#roscoe .rEnd a{font:17px Lora}
+@media(max-width:900px){
+.rBook,#rTown figure{grid-template-columns:auto;gap:22px}
+#rPaper{padding:32px 8% 12px;grid-row:1;transform:none}
+#rPaper p{min-height:6em;margin:0}
+#rTags{gap:6px}
+#rTags button{padding:7px;font-size:16px}
+#rTags button:before{margin-right:5px}
+}
+@media(max-width:760px){
+#roscoe .rFront{background:none}
+#rlHorse{width:100%;mask-image:none}
+.rFront:after{background:linear-gradient(transparent 63vw,var(--ink) 109vw)}
+.rLead{width:100%;padding:0 6% 30px;text-align:center;pointer-events:none}
+.rLead a{pointer-events:auto}
+.rLead a:first-child{position:absolute;left:0;top:0;padding:10px 16px;background:#151113ce}
+.rLead small{margin:85vw 0 10px;font-size:10px}
+#roscoe .rLead h1{font-size:clamp(46px,13vw,78px)}
+.rLead p{margin:20px auto 10px}
+#roscoe .rLead .play{padding:12px;font-size:16px}
+#roscoe .rLinks,#rPlaces{gap:0 16px;font-size:18px}
+.rLinks button,#rPlaces button{padding:12px 0}
+#roscoe .inner{width:90%}
+#rTown figure{margin-top:20px}
+.rBook{padding:15px 6px}
+#rPaper p{min-height:8em}
+#rView{aspect-ratio:auto;max-height:440px}
+}
+</style><style>
+/* Bellwether Bay • the three house colours inherit from :root */
+#roscoe{
+ --balsam:#193B32;--chestnut:#593B2D;--cranberry:#873B42;--december:#8299A5;
+ --frost:color-mix(in srgb,var(--december) 40%,var(--cream));
+ --pine-shadow:color-mix(in srgb,var(--balsam) 54%,var(--ink));
+ --wood-shadow:color-mix(in srgb,var(--chestnut) 55%,var(--ink));
+ color:var(--cream);
+ background:linear-gradient(to bottom,var(--ink),var(--pine-shadow) 25%,var(--ink) 41%,var(--ink) 49%,#192429 63%,var(--ink) 79%);
+}
+#roscoe:before{background:linear-gradient(180deg,#15111355,#15111300 42%,#151113 100%),var(--shop) center/cover; height:min(75vw,990px);mask-image:linear-gradient(#000 52%,transparent)}
+#roscoe .rFront{background:linear-gradient(90deg,#0d201ef7,#193b32bb 30%,transparent 68%)}
+#roscoe .rFront:after{background:linear-gradient(transparent 68%,var(--pine-shadow)),linear-gradient(90deg,#151113aa,transparent 8%,transparent 93%,#151113aa)}
+#roscoe .rLead h1 i,#roscoe .rLead small,#roscoe .rLead a:first-child,#roscoe .rBlock>small,#roscoe #rlRecord small,#roscoe #rlRecord a,#roscoe #rZoom{color:var(--gold)}
+#roscoe .rLead blockquote,#roscoe .rBlock>p,#roscoe #rPaper button:hover{color:var(--cream)}
+#roscoe .rLead>div,#roscoe #notes em,#roscoe #scribble{color:var(--frost)}
+#roscoe .play,#roscoe .pick button{color:var(--cream);background:var(--cranberry);border-color:var(--gold);box-shadow:inset 0 0 0 3px #15111326,0 3px 9px #15111366;text-shadow:none}
+#roscoe .play:hover,#roscoe .pick button:hover{background:var(--balsam)}
+#roscoe .rLinks{position:relative;background:linear-gradient(90deg,transparent,var(--balsam) 14% 86%,transparent);border-image:linear-gradient(90deg,transparent,var(--gold) 15% 85%,transparent) 1}
+#roscoe .wbtabs [aria-pressed=true],#roscoe #rPlaces [aria-pressed=true]{color:var(--cream);border-color:var(--december);background:linear-gradient(transparent,#8299a528)}
+#roscoe #rPlaces [aria-pressed=true]{box-shadow:inset 0 -2px var(--december)}
+#roscoe .snap:before{background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 4px),#193b32d6}
+#roscoe .snap figcaption{color:var(--balsam)}
+#roscoe .rBlock h2:before{content:'✦';display:block;font:20px/1.6 Heading;color:var(--gold);background:linear-gradient(90deg,transparent,var(--gold) 40%,transparent 40% 60%,var(--gold) 60%,transparent) center/180px 1px no-repeat}
+#roscoe .rBook{background:linear-gradient(#593b2d85,#151113bb),var(--shop) center/cover;border-color:var(--gold);box-shadow:inset 0 0 40px var(--wood-shadow)}
+#roscoe #rTags button{background:linear-gradient(120deg,var(--chestnut),var(--wood-shadow));color:var(--cream)}
+#roscoe #rTags button:before{color:var(--gold)}
+#roscoe #rTags button:hover{background:var(--balsam)}
+#roscoe #rTags button[aria-pressed=true]{background:var(--cranberry);box-shadow:inset 0 0 0 1px var(--gold),inset 4px 0 var(--gold)}
+#roscoe #rTags button[aria-pressed=true]:before{color:var(--cream)}
+#roscoe #rPaper{color:var(--wood-shadow)}
+#roscoe #rPaper h3,#roscoe #rPaper i{color:var(--balsam)}
+#roscoe #rPaper button:hover{background:var(--balsam)}
+#roscoe #rView{border-color:var(--december);background:var(--ink)}
+#roscoe #rlScene span{background:linear-gradient(transparent,#151113ee)}
+#roscoe #rlStrip img{border-color:var(--cream)}
+#roscoe #rlStrip button:hover img{border-color:var(--gold)}
+#roscoe #rlRecord{padding:34px 5%;border-block:3px double var(--gold);background:linear-gradient(110deg,var(--pine-shadow),var(--balsam));box-shadow:0 14px 28px #0004}
+#roscoe #rlTrack{accent-color:var(--cranberry);color-scheme:light}
+#roscoe #rlTrack::-webkit-media-controls-panel{background-color:var(--cream)}
+#roscoe #rlRecord a:hover,#roscoe #rZoom:hover,#roscoe .rLead a:first-child:hover{color:var(--cream);text-decoration:underline}
+@media(max-width:760px){
+ #roscoe .rFront{background:var(--pine-shadow)}
+ #roscoe .rFront:after{background:linear-gradient(transparent 56vw,#151113df 85vw,var(--pine-shadow) 109vw)}
+ #roscoe .rLead a:first-child{background:#151113ec}
+ #roscoe .rLinks{background:var(--balsam);border-image:none;border-color:var(--gold)}
+}
+</style></head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img class="logo" src="avenoire-assets/cede298dce5096ea.webp" alt="Avenoire"></a>
+<button id="menu" aria-expanded="false" aria-controls="pages">Menu ☰</button>
+<nav id="pages" aria-label="Main"><a href="#top" aria-current="page" aria-label="The Loft, Home">The Loft</a>
+<a href="#bookshelves" aria-label="The Bookshelves, Bots and universes">The Bookshelves</a><a href="#gallery" aria-label="The Gallery Wall, Artwork">The Gallery Wall</a><a href="#studio" aria-label="The Studio, Music">The Studio</a><a href="#pinboard" aria-label="The Pinboard, Updates">The Pinboard</a><a href="#guestbook" aria-label="The Guestbook, Community">The Guestbook</a><a href="#residents" aria-label="The Residents, About us">The Residents</a></nav></div></header>
+<main class="wrap" id="loft">
+<section class="hero">
+<div class="intro"><div class="script">Welcome to the loft</div><h1><img src="avenoire-assets/0768a69c37d427e7.webp" alt="Avenoire"></h1>
+<p>We write bots, build worlds and make music. Somewhere under that moth is the keyboard we do it on.</p>
+<a class="jump" href="#featured">Featured creations <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1v13M2 8l6 6 6-6" fill="none" stroke="currentColor"/></svg></span></a></div>
+<img class="scene" alt="Avenoire and Rook at the worktable, with Mochi on the keyboard." src="avenoire-assets/f642d503ebdd0607.webp">
+</section>
+<div class="desk"><aside class="chat" aria-label="Overheard in the loft"><div id="lines" aria-live="polite"></div><button id="more" aria-label="Read the next conversation" title="Next conversation">›</button></aside>
+<section id="featured"><div class="title"><h2>Featured creations</h2><span aria-hidden="true">✦</span><button class="fish" aria-label="Meet Mr Darcy" title="Mr Darcy"><span class="sticker"></span></button></div>
+<div class="grid">
+<button class="card" style="--art:var(--ross)" data-detail="In Bellwether Bay, Vermont, Roscoe James Linscott restores old woodwork. Bring him a rocking horse in need of a little care and see what he notices first."><span class="sticker" aria-hidden="true"></span><span class="cover" role="img" aria-label="Roscoe in a leather apron studying an antique rocking horse in his workshop"></span><small>The Bookshelves · Bot</small><strong>Roscoe Linscott</strong><span class="summary">A restoration carpenter, a snowy Vermont town and a rocking horse worth saving.</span><span class="memo">Yes, the moustache stays. — Boss</span><span class="action"><u>Meet Roscoe</u><i>No. 01</i></span></button>
+<button class="card" style="--art:var(--band)" data-detail="Hendrix Mauvais, Tian Shen, Malik Dougla, Thiago Dirani and Kieran share a history on stage. These days, Hendrix prefers the other side of the studio glass."><span class="sticker" aria-hidden="true"></span><span class="cover" role="img" aria-label="Bitten Halo’s thorn-crowned stone angel under a dripping neon halo"></span><small>The Bookshelves · Universe</small><strong>Bitten Halo</strong><span class="summary">Five musicians. One frontman who misses the stage more than he’ll admit.</span><span class="memo">He still knows every chord. — Rook</span><span class="action"><u>Explore the band</u><i>No. 02</i></span></button>
+<button class="card" style="--art:var(--record)" data-detail="Bitten Halo · 30-second preview."><span class="sticker" aria-hidden="true"></span><span class="cover" role="img" aria-label="A winged statue tangled in roses on the No Saints Left sleeve"></span><small>The Studio · Track</small><strong>No Saints Left</strong><span class="summary">Thirty seconds of Bitten Halo. Headphones recommended.</span><span class="memo">Volume was fine. — Mochi</span><span class="action"><u>Preview track</u><i>No. 03</i></span></button>
+</div></section>
+</div></main>
+<main class="wrap desk" id="bench" hidden><div class="inner">
+<div class="wbhead"><h1 tabindex="-1">The Bookshelves</h1><a href="#top">← The Loft</a></div>
+<div id="tools" role="search" aria-label="Catalogue">
+<svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M12.5 12.5L19 19"/></svg>
+<input type="search" id="query" placeholder="Search the shelves" aria-label="Search the shelves">
+<select id="genre" aria-label="Filter by genre"><option value="">All genres</option><option>Christmas romance</option><option>Music</option><option value="none">Uncategorised</option></select>
+<button type="button" id="saved" aria-pressed="false">♡ Saved</button><span id="amount" role="status"></span></div>
+<div id="shelves" role="group" aria-label="Browse by collection"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Standalone bots</button><button type="button" aria-pressed="false">Universes</button><button type="button" aria-pressed="false">Collaborations</button><button type="button" aria-pressed="false">Coming soon</button></div>
+<div id="files"><article class="leaf" data-group="Standalone bots" data-name="Roscoe Linscott" data-genre="Christmas romance" data-keys="Vermont Bellwether Bay restoration carpenter slow burn">
+<button type="button" class="pin" aria-label="Save Roscoe Linscott" aria-pressed="false" title="Save Roscoe Linscott">♡</button>
+<div class="front"><button id="horse" aria-label="Ask about the rocking horse"><img alt="It blinked!" src="avenoire-assets/92ae0819ae15fc5a.png"></button></div>
+<small>Bot · Christmas romance</small>
+<h2>Roscoe Linscott</h2>
+<p><i>The Christmas He Forgot</i><br>A carpenter, a snowy town and one suspicious rocking horse.</p>
+<div class="foot"><a class="readfile" href="roscoe/index.html">Meet Roscoe →</a></div></article><article class="leaf bandbook" data-group="Universes" data-name="Bitten Halo" data-genre="Music" data-keys="band rock Hendrix Mauvais Tian Shen Malik Dougla Thiago Dirani Kieran No Saints Left">
+<button class="pin" aria-label="Save Bitten Halo" aria-pressed="false">♡</button>
+<div class="front" role="img" aria-label="Bitten Halo album artwork"></div>
+<small>Universe · Music</small><h2>Bitten Halo</h2><p>Five musicians. One frontman who misses the stage more than he’ll admit.</p>
+<div class="foot"><button class="readfile" id="bandbook">Explore the band →</button></div></article>
+<article class="leaf" data-group="Standalone bots" data-name="Damir Orlov" data-genre="" data-keys="">
+<button type="button" class="pin" aria-label="Save Damir Orlov" aria-pressed="false" title="Save Damir Orlov">♡</button>
+<div class="front closed" aria-hidden="true"><span class="seal">D</span></div>
+<small>Standalone bot</small>
+<h2>Damir Orlov</h2>
+
+<div class="foot"><span>Profile to follow</span></div></article><article class="leaf" data-group="Standalone bots" data-name="Keegan" data-genre="" data-keys="">
+<button type="button" class="pin" aria-label="Save Keegan" aria-pressed="false" title="Save Keegan">♡</button>
+<div class="front closed" aria-hidden="true"><span class="seal">K</span></div>
+<small>Standalone bot</small>
+<h2>Keegan</h2>
+
+<div class="foot"><span>Profile to follow</span></div></article></div>
+<div hidden id="empty"><p id="why"></p><button id="clear">Show everything</button></div></div></main><button hidden id="blink"></button><main id="wall" class="wrap" hidden><div class="backscene" aria-hidden="true"></div><div class="inner"><div class="wbhead"><h1 tabindex="-1">The Gallery Wall</h1><a href="#top">← The Loft</a></div>
+<div id="walltabs" role="group" aria-label="Artwork collections"><button aria-pressed="true">All</button><button aria-pressed="false">Portraits</button><button aria-pressed="false">Dreamscapes</button><button aria-pressed="false">Cover art</button><button aria-pressed="false">Stickers</button></div><div id="salon"></div></div></main>
+<dialog id="viewer" aria-labelledby="caption"><button id="xart" autofocus aria-label="Close artwork">×</button><img id="large" alt=""><div id="captionbar"><button id="prevart" aria-label="Previous artwork">←</button><div aria-live="polite"><h2 id="caption"></h2><div id="counter"></div></div><button id="nextart" aria-label="Next artwork">→</button></div></dialog><main class="wrap" id="studio" hidden>
+<div class="inner"><div class="wbhead"><h1 tabindex="-1">The Studio</h1><a href="#top">← The Loft</a></div>
+<section class="deck" aria-label="Record player">
+<button id="platter" aria-label="Play preview"><span id="labelart"></span></button>
+<div><small id="statuslamp">On the turntable · 30 sec</small>
+<h2 id="songname" aria-live="polite">No Saints Left</h2><div id="artist">Bitten Halo</div>
+<audio id="deckaudio" preload="none"></audio>
+<div id="wave"><input id="seek" type="range" min="0" max="30" value="0" step="0.1" aria-label="Preview position in seconds"></div>
+<div class="times"><span id="elapsed">0:00</span><span>0:30</span></div>
+<div class="transport"><button id="prevsong" aria-label="Previous record"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zm16 0L8 12l12 8Z"/></svg></button>
+<button id="listen" aria-label="Play preview"></button>
+<button id="nextsong" aria-label="Next record"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8Z"/></svg></button>
+<button id="mute" aria-label="Mute"></button><input id="volume" aria-label="Volume" type="range" min="0" max="1" value="0.7" step=".01"></div>
+<div class="sessionrow"><button id="liner">Notes</button><button id="openart">View cover</button><a id="fullsong" hidden target="_blank" rel="noopener noreferrer">Listen on YouTube ↗︎</a><a id="hrbot" hidden target="_blank" rel="noopener noreferrer" href="https://www.dreamjourneyai.com/app/creation/3388446a-a322-4893-a96b-fbbe18562130">Play on DreamJourney ↗︎</a><a id="bandlink" href="#bookshelves">Explore Bitten Halo ↗</a></div>
+</div></section>
+<dialog id="jacket" aria-label="Cover art"><button autofocus aria-label="Close cover">×</button><img alt=""><p></p></dialog><section class="discog"><h2>Studio Albums</h2><div id="albums"></div></section><div class="bottomdeck"><section class="library"><h2>The Record Collection</h2><div id="sleeves"></div><h2>Off the Record</h2><small>Non-canon recordings</small><div id="extras"></div></section>
+<aside class="notearea"><button id="warning">STOP TOUCHING THE<br>FUCKING MIXER.<span>— Hendrix</span><em>It was Mochi. — Rook</em></button>
+<button id="signal" aria-label="Tune in to Station 04">◉ &nbsp; STN 04</button></aside></div></div></main>
+<main class="wrap" hidden id="pinboard">
+<div class="wbhead"><h1 tabindex="-1">The Pinboard</h1><a href="#top">← The Loft</a></div>
+<div class="pwall">
+<div class="pins">
+<a href="roscoe/index.html" class="slip fresh"><small>Fresh off the Workbench</small><span class="pbsnap"></span><h2>Roscoe Linscott</h2><em>Bellwether Bay, Vermont</em><b>Meet Roscoe →</b></a>
+<section class="slip jobs"><small>Avenoire &nbsp; / &nbsp; Work order</small><h2>Under Construction</h2><p>Character updates</p><div>□ &nbsp;Damir</div><div>□ &nbsp;Keegan</div><em>Both still on the shelf!</em><a href="#bookshelves" id="pbShelf">Browse the bots →</a></section>
+<button type="button" class="slip recordpin" id="pbSong"><small>Studio Notices</small><span class="sleevepin"><img alt=""></span><h2>No Saints Left</h2><span>Bitten Halo</span><b>Open in The Studio →</b></button>
+<section class="slip joint"><small>Collaborations</small><img alt="We Regret to Inform HR cover with a duck in sunglasses"><h2>Good Impressions</h2><p>A bot by KAOSxTWINS × Avenoire</p><a href="https://kaostwins.github.io/KAOSxTWINS/hr/" target="_blank" rel="noopener noreferrer">Visit the office ↗︎</a><button id="pbHR">Hear the theme →</button></section>
+<section class="slip reports"><small>Loft records &nbsp; / &nbsp; Confidential</small><h2>Incident Reports</h2>
+<button data-file=".fish">01 &nbsp; Mr Darcy</button>
+<button data-file="#horse">02 &nbsp; The blinking horse</button>
+<button data-file="#blink">03 &nbsp; The second sighting</button>
+<button data-file="#warning">04 &nbsp; The mixer</button>
+</section>
+<button class="slip pay" data-file=".fish"><small>Staff notice</small>Whoever keeps pinning Mr Darcy’s performance reviews to this board, please stop.<br>He does not work here.<em>— Avenoire</em><strong>Then explain his salary.<br>— Rook</strong><span class="sticker"></span></button>
+</div></div></main>
+<main class="wrap" id="guestbook" hidden>
+<div class="wbhead"><h1 tabindex="-1">The Guestbook</h1><a href="#top">← The Loft</a></div>
+<div class="gb-desk">
+<section class="gb-left" aria-labelledby="gb-who">
+<div class="gb-plate">
+<small>Guests of the Loft &nbsp; · &nbsp; 01</small>
+<div class="gb-mark" aria-hidden="true"><span>K</span><span>K</span></div>
+<h2 id="gb-who">KAOSxTWINS</h2>
+<div class="gb-rule" aria-hidden="true">✦</div>
+<p>First through the door, first in the book. We made a bot together and somehow a duck ended up in charge.</p>
+<div class="gb-hand">Save them two seats.<br>— Rook</div>
+</div>
+<div class="gb-links"><a href="https://kaostwins.github.io/KAOSxTWINS" target="_blank" rel="noopener noreferrer">Their website ↗︎</a><a href="https://www.dreamjourneyai.com/profile/KAOSTWINS" target="_blank" rel="noopener noreferrer">DreamJourney ↗︎</a></div>
+</section>
+<section class="gb-right" aria-labelledby="gb-projects">
+<small>From the Loft &nbsp; · &nbsp; 02</small>
+<h2 id="gb-projects">Projects &amp; credits</h2>
+<article><img id="gb-cover" alt="We Regret to Inform HR cover"><div><h3>Good Impressions</h3>
+<p>KAOSxTWINS and Avenoire co-created the bot. Bitten Halo supplied the office soundtrack.</p></div>
+<div class="gb-links"><a href="https://kaostwins.github.io/KAOSxTWINS/hr/" target="_blank" rel="noopener noreferrer">Visit the office ↗︎</a><button id="gb-hr">Hear the theme →</button></div>
+</article>
+<div class="gb-rule" aria-hidden="true">✦</div>
+<article><div class="gb-radio" aria-hidden="true"><svg viewBox="0 0 90 65" fill="none" stroke="currentColor" stroke-width="2"><path d="M45 8L29 61h32L45 8M36 38l22 18M54 38L32 56M36 38h18L40 25h10L36 38M23 61h44M29 3Q10 18 29 34M35 9Q24 18 35 27M61 3Q80 18 61 34M55 9Q66 18 55 27"/><circle cx="45" cy="17" r="4" fill="currentColor"/></svg>STN 04</div>
+<div><h3>Dead Frequency</h3><p>KAOSxTWINS created the bot. Avenoire wrote its theme song. Look for Station 04 in The Studio.</p></div>
+<div class="gb-links"><a href="https://kaostwins.github.io/KAOSxTWINS/dead-frequency/" target="_blank" rel="noopener noreferrer">Explore the story ↗︎</a><a href="#studio">The Studio →</a></div>
+</article></section></div></main>
+<main class="wrap" id="residents" hidden>
+<div class="wbhead"><h1 tabindex="-1">The Residents</h1><a href="#top">← The Loft</a></div>
+<div class="desk"><p class="rollintro">Turn the photos over. Someone’s been writing on the backs.</p>
+<div class="roll">
+ <article class="print14" style="--tilt:-3deg;--tape:#bba57ec7">
+ <button class="face14" aria-label="Turn over Avenoire’s photo" aria-expanded="false" aria-controls="reverse0"><span class="pic14 boss143"></span><span class="sig14">Avenoire</span><span class="role14">Boss</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse0" hidden><small>Avenoire &nbsp; / &nbsp; 01</small><h2 tabindex="-1">The one with the pen</h2><div aria-live="polite"><p>I write the bots, build their worlds and occasionally lose an entire evening deciding what a man keeps in his kitchen drawer.</p><em>It was a spare key. We’re still looking for the door. — Rook</em></div>
+ <div class="acts14"><a href="https://www.dreamjourneyai.com/profile/avenoire" target="_blank" rel="noopener noreferrer">Creator profile ↗︎</a><button class="undo14">Back to photo</button></div></div></article>
+ <article class="print14" style="--tilt:2.5deg;--tape:#813544ce">
+ <button class="face14" aria-label="Turn over Rook’s photo" aria-expanded="false" aria-controls="reverse1"><span class="pic14" style="--xy:50% 0%"></span><span class="sig14">Rook</span><span class="role14">Accomplice</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse1" hidden><small>Rook &nbsp; / &nbsp; 02</small><h2 tabindex="-1">In my defence</h2><div aria-live="polite"><p>Boss asked me to keep the lore straight. I made a filing system. There’s a photograph on the Gallery Wall that explains what happened next.</p><em>We have since bolted it to the wall. — Boss</em></div>
+ <div class="acts14"><a href="#gallery">See the evidence →</a><button class="undo14">Back to photo</button></div></div></article>
+ <article class="print14" style="--tilt:-1.5deg;--tape:#727953c9">
+ <button class="face14" aria-label="Turn over Mochi’s photo" aria-expanded="false" aria-controls="reverse2"><span class="pic14" style="--xy:100% 0%"></span><span class="sig14">Mochi</span><span class="role14">Keyboard supervisor</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse2" hidden><small>Mochi &nbsp; / &nbsp; 03</small><h2 tabindex="-1">Official statement</h2><div aria-live="polite"><p>They keep calling it a typo. I held that key down for eleven seconds. That’s a creative decision.</p><em>The character was briefly called Ffffffffffffffff. — Rook</em></div>
+ <div class="acts14"><button data-odd="rebuttal">Read the rebuttal</button><button class="undo14">Back to photo</button></div></div></article>
+ <article class="print14" style="--tilt:2deg;--tape:#bba57ec7">
+ <button class="face14" aria-label="Turn over Dobrik’s photo" aria-expanded="false" aria-controls="reverse3" aria-describedby="patBadge"><span class="pic14" style="--xy:0% 100%"></span><span class="sig14">Dobrik</span><span class="role14">Night watch</span><span id="patBadge">♥ 0 pats</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse3" hidden><small>Dobrik &nbsp; / &nbsp; 04</small><h2 tabindex="-1">Dobrynya Nikitich</h2><output id="patTotal" aria-live="polite">0 pats from you</output><div aria-live="polite"><p>Our Cane Corso takes the first shift by the door. If a moth lands on his nose, somebody has to cover for him until it leaves.</p><em>Forty-six minutes. I timed it. — Avenoire</em></div>
+ <div class="acts14"><button data-odd="pat">Give him a pat</button><button class="undo14">Back to photo</button></div></div></article>
+ <article class="print14" style="--tilt:-3deg;--tape:#813544ce">
+ <button class="face14" aria-label="Turn over Mr Darcy’s photo" aria-expanded="false" aria-controls="reverse4"><span class="pic14" style="--xy:50% 100%"></span><span class="sig14">Mr Darcy</span><span class="role14">Employment disputed</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse4" hidden><small>Mr Darcy &nbsp; / &nbsp; 05</small><h2 tabindex="-1">Performance review</h2><div aria-live="polite"><p>One metre of prehistoric plush. Perfect attendance. Has occupied the same stretch of sofa since his first day.</p><em>He has no first day. He does not work here. — Boss</em></div>
+ <div class="acts14"><button data-odd="darcy">Open incident № 01</button><button class="undo14">Back to photo</button></div></div></article>
+ <article class="print14" style="--tilt:3deg;--tape:#727953c9">
+ <button class="face14" aria-label="Turn over The Loft’s photo" aria-expanded="false" aria-controls="reverse5"><span class="pic14" style="--xy:100% 100%"></span><span class="sig14">The Loft</span><span class="role14">After hours</span><span class="curl14" aria-hidden="true">↶</span></button>
+ <div class="back14" id="reverse5" hidden><small>The Loft &nbsp; / &nbsp; 06</small><h2 tabindex="-1">11:48 pm</h2><div aria-live="polite"><p>Avenoire — “Who ordered a brass nameplate for the sofa?”</p><em>Rook — “I believe that falls under payroll.”</em></div>
+ <div class="acts14"><button data-odd="listen">Keep listening</button><button class="undo14">Back to photo</button></div></div></article></div></div></main><footer><div class="wrap"><div class="stamp"><img alt="" src="avenoire-assets/3fe7fc1c96ffba41.webp">© Avenoire</div><button id="credits">Credits</button><a href="#top">Back to top</a></div></footer>
+<dialog aria-labelledby="name"><button id="dismiss" type="button" autofocus aria-label="Close dialog">×</button><span hidden id="preview" class="cover"></span><small id="kind"></small><h2 id="name"></h2><p id="description"></p><audio controls hidden id="track" preload="none" aria-label="No Saints Left by Bitten Halo, 30-second preview" src="avenoire-assets/6626151afcd07639.mp3"></audio><button id="related" hidden></button><button type="button" id="return">Return to The Loft</button></dialog>
+<style>:root{--ross:url("avenoire-assets/353d0298ba3e3676.webp");--cafe:url("avenoire-assets/1777917109be65b3.webp");--band:url("avenoire-assets/52ea4080bc47382a.webp");--record:url("avenoire-assets/fdcac4b8a3793c50.webp");}
+.cover{background:var(--art) center/cover no-repeat}
+.card .cover{aspect-ratio:1;filter:none}
+.card:nth-child(3) .cover{display:grid;place-items:center;background:radial-gradient(circle,#150e15 57%,#37162e 75%,#180f17)}
+.card:nth-child(3) .cover:before{content:'';width:94%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#140f13 0 2%,#eac598 2.3% 2.7%,transparent 3%),var(--art) center/98% auto no-repeat;mask-image:radial-gradient(circle,#000 38%,transparent 38.6%);z-index:1}
+.card:nth-child(3) .cover:after{inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#0000 0 2px,#eccadc24 2.6px 3px),conic-gradient(from 12deg,#09070a,#68505d 12%,#0c080c 23%,#0e090e 49%,#765b64 62%,#100d0e 73%,#09070a);box-shadow:0 4px 12px #000,0 0 0 1px #896272}
+#preview{height:auto;aspect-ratio:1;width:min(100%,42dvh);margin:0 auto 16px}
+#preview:after{display:none}
+#track{width:100%;margin-bottom:15px;color-scheme:dark}
+#track[hidden]{display:none}
+.card:first-child .cover{background-position:center top}#preview[style*="cafe"]{aspect-ratio:3/4;width:min(100%,32dvh);background-position:center top}#preview[style*="record"]{aspect-ratio:16/9;width:100%}</style>
+<script>
+if(location.protocol!=='file:')document.querySelectorAll('a[href="roscoe/index.html"]').forEach(a=>a.href='roscoe/');
+
+const $=q=>document.querySelector(q),menu=$('#menu'),nav=$('nav'),panel=$('dialog[aria-labelledby=name]');
+const player=$('#track');
+panel.addEventListener('close',()=>{player.pause();if(player.readyState)player.currentTime=0});
+function dismiss(){if(panel.open)panel.close()}
+$('#return').onclick=dismiss;
+$('#dismiss').onclick=dismiss;
+panel.addEventListener('cancel',event=>{event.preventDefault();dismiss()});
+panel.addEventListener('click',event=>{
+ if(event.target!==panel)return;
+ const r=panel.getBoundingClientRect();
+ if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dismiss();
+});
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close ×':'Menu ☰'}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+const cards=[...document.querySelectorAll('.card')];
+function show(kind,title,copy,card=null,related=null){
+ const preview=$('#preview'),jump=$('#related');
+ preview.hidden=!card;
+ player.hidden=card!==cards[2];
+ if(card){preview.style.cssText=card===cards[0]?"--art:var(--cafe)":card.style.cssText;preview.setAttribute('role','img');preview.setAttribute('aria-label',card===cards[0]?'Roscoe laughing over coffee beside a snowy café window':card.querySelector('.cover').getAttribute('aria-label'))}
+ jump.hidden=!related&&card!==cards[2];
+ if(card===cards[2]){jump.textContent='Open The Studio →';jump.onclick=()=>{dismiss();choose(0);location.hash='studio'}}
+ if(related){jump.textContent=related.querySelector('.action u').textContent;jump.onclick=()=>{panel.close();related.click()}}
+ $('#kind').textContent=kind;$('#name').textContent=title;$('#description').textContent=copy;panel.showModal()}
+const sections=['Character profiles and bot links','Worlds, lore and related characters','Artwork and wallpapers','Original songs and soundtracks','Announcements and new releases','Community links and collaborations','Meet Avenoire, Rook and Mochi'];
+
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>toggle(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)});
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>show(b.querySelector('small').textContent,b.querySelector('strong').textContent,b.dataset.detail,b));
+$('#credits').onclick=()=>show('The Loft','Credits','An Avenoire studio project. Illustrations created with AI. Set in Cormorant Upright, Lora and Great Vibes under the SIL Open Font License.');
+const squeak=new Audio('avenoire-assets/10aa558f766cff4a.mp3');
+$('.fish').addEventListener('click',()=>{
+ if(squeak.currentTime>0) squeak.currentTime=0;
+ squeak.play().catch(()=>{});
+});
+$('.fish').onclick=()=>show('Incident report № 01','Mr Darcy','One metre of prehistoric fish plush. Last seen on the sofa. If found, please return him to the sofa. He has plans.');
+const chats=[
+["Mochi. Off the keyboard, please.","He’s named the new character.","ffffffffffffffff."],
+["I can fix him.","Boss, you wrote him.","I liked him better as ffffffffffffffff."],
+["Who moved the house?","I put it back on the shelf.","It got down again."],
+["One more character, then bed.","You said that on Tuesday.","Which Tuesday?"]];
+let line=0;
+function speak(){document.querySelector('#lines').innerHTML=chats[line].map((s,i)=>'<span><b>'+['Avenoire','Rook','Mochi'][i]+'</b>'+s+'</span>').join('');line=(line+1)%chats.length}
+speak();$('#more').onclick=speak;
+
+const bench=$('#bench'),loft=$('#loft');
+const works=[["Linscott Restoration","Dreamscapes","gold","avenoire-assets/ac42c4ea81aedb81.webp","A rocking horse on the workbench overlooking snowy Bellwether Bay"],["Filing Cabinet Accident","Portraits","gold","avenoire-assets/2ddaca679c6d7a34.webp","Rook in a tangle of sketches, lights and filing drawers"],["Bitten Halo","Cover art","print","band","A stone angel in a crown of thorns beneath the Bitten Halo wordmark"],["At the bench","Portraits","gold","avenoire-assets/2b52f23a2cd8c18d.webp","Roscoe planing a piece of wood"],["One metre of trouble","Portraits","paper","avenoire-assets/fcf690fbcab4d9cb.webp","Mr Darcy the fish plush stretched across the sofa"],["By the river","Dreamscapes","print","avenoire-assets/83fa3cf8db0af29c.webp","A snowdrop lantern and a photograph beside a snowy river"],["It blinked!","Stickers","decal","avenoire-assets/df804d6bae861a13.webp","Roscoe in a staring contest with the horse"],["Snowed in","Dreamscapes","gold","avenoire-assets/286f468fe43b62f8.webp","Cards and biscuits by a lantern in a snowy shop"],["Market day","Portraits","paper","avenoire-assets/20b923c13c005c5d.webp","Roscoe carrying gifts through the Christmas market"],["Sleigh down","Dreamscapes","print","avenoire-assets/b9518d89e7d1a0f7.webp","A wooden reindeer in pieces in the Christmas market"],["Star baker","Portraits","paper","avenoire-assets/7553de65d7d8cf4e.webp","Roscoe cutting star biscuits"],["No Saints Left","Cover art","print","record","Bitten Halo’s winged angel surrounded by roses"],["Free rides","Stickers","decal","avenoire-assets/28dbae0442cb55bc.webp","A winking Roscoe pointing at his moustache"],["The moustache stays","Stickers","decal","avenoire-assets/791c40d05680c84b.webp","Roscoe twirling his moustache"]];
+works.forEach(a=>{if(['band','record'].includes(a[3]))a[3]=getComputedStyle(document.documentElement).getPropertyValue('--'+a[3]).trim().slice(5,-2)});
+const wall=$('#wall'),view=$('#viewer'),large=$('#large'),salon=$('#salon'),filters=[...document.querySelectorAll('#walltabs button')];
+let collection=works,indexArt=0,columns=0;
+function arrange(){
+ columns=innerWidth<=550?1:innerWidth<=950?2:3;
+ const bins=Array.from({length:Math.min(columns,collection.length)},()=>{const b=document.createElement('div');b.className='hang';return b});
+ salon.replaceChildren(...bins);
+ collection.forEach(([title,group,style,src,alt],i)=>{
+  const b=document.createElement('button');b.className='piece '+(['timber','arch','iron','jade','paper','pewter','decal','rose','cream','gold','paper','vinyl','decal','decal'][works.indexOf(collection[i])]||style);
+  b.style.setProperty('--tilt',[-1.7,.7,2,1,-2.6,-1,.6,2.2,-2][i%9]+'deg');
+  b.innerHTML='<span class="mount"><img></span><span class="label"></span>';
+  const pic=b.querySelector('img');pic.src=src;pic.alt=alt;
+  b.querySelector('.label').textContent=title;b.setAttribute('aria-haspopup','dialog');
+  b.onclick=()=>{if(title==='It blinked!')playBlink();displayArt(i);view.showModal()};
+  bins[i%bins.length].append(b)
+ });
+}
+function displayArt(n){
+ const items=collection;
+ indexArt=(n+items.length)%items.length;
+ const [title,group,style,src,alt]=items[indexArt];
+ large.src=src;large.alt=alt;
+ $('#caption').textContent=title;$('#counter').textContent=group+' · '+(indexArt+1)+' / '+items.length;
+}
+filters.forEach((b,i)=>b.onclick=()=>{
+ filters.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ collection=i?works.filter(x=>x[1]===b.textContent):works;arrange()
+});
+window.addEventListener('resize',()=>{if(!wall.hidden&&columns!==(innerWidth<=550?1:innerWidth<=950?2:3))arrange()});
+$('#xart').onclick=()=>view.close();
+$('#prevart').onclick=()=>displayArt(indexArt-1);
+$('#nextart').onclick=()=>displayArt(indexArt+1);
+view.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();displayArt(indexArt+(e.key==='ArrowLeft'?-1:1))}});
+view.addEventListener('click',e=>{if(e.target===view){const r=view.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)view.close()}});
+let touchX;
+large.ontouchstart=e=>{touchX=e.touches.length===1?e.touches[0].clientX:null};
+large.ontouchend=e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>50)displayArt(indexArt+(dx<0?1:-1));touchX=null};
+
+const levels=[[47, 84, 86, 94, 90, 73, 78, 82, 79, 94, 76, 76, 75, 89, 76, 94, 75, 95, 79, 73, 91, 90, 85, 73, 91, 76, 77, 82, 98, 86, 86, 92, 82, 65, 77, 91, 80, 74, 87, 83, 68, 90, 83, 85, 77, 81, 82, 71, 92, 77, 86, 83, 84, 90, 88, 93, 98, 100, 98, 86, 81, 81, 77, 76, 84, 80, 87, 77, 90, 96, 85, 97, 96, 87, 64, 46, 27, 12], [42, 79, 62, 65, 60, 71, 59, 84, 71, 69, 69, 88, 80, 77, 77, 90, 80, 84, 91, 78, 95, 89, 86, 81, 88, 76, 65, 93, 76, 87, 78, 78, 74, 100, 92, 80, 81, 85, 89, 86, 84, 70, 91, 87, 93, 87, 93, 69, 81, 98, 76, 90, 80, 77, 76, 90, 96, 86, 83, 85, 96, 85, 96, 87, 92, 80, 100, 80, 81, 70, 82, 90, 84, 76, 71, 58, 36, 16], [42, 67, 73, 51, 41, 59, 57, 45, 54, 60, 49, 79, 56, 72, 66, 72, 54, 58, 38, 56, 51, 53, 78, 71, 72, 56, 58, 55, 59, 63, 69, 55, 72, 63, 65, 63, 68, 65, 61, 60, 73, 70, 75, 61, 71, 72, 73, 76, 64, 72, 93, 96, 84, 80, 89, 80, 89, 77, 85, 89, 88, 80, 75, 98, 100, 78, 71, 68, 68, 78, 82, 83, 76, 90, 63, 52, 31, 10], [24, 36, 42, 49, 47, 71, 77, 79, 87, 79, 89, 83, 91, 74, 76, 90, 97, 74, 78, 94, 82, 82, 89, 89, 71, 73, 87, 84, 80, 93, 94, 92, 91, 82, 80, 89, 70, 92, 74, 93, 72, 77, 93, 94, 76, 81, 86, 68, 75, 89, 93, 83, 83, 90, 95, 84, 93, 98, 90, 92, 80, 92, 91, 85, 100, 90, 88, 100, 90, 99, 91, 89, 83, 55, 53, 29, 17, 6], [29, 66, 63, 63, 72, 63, 81, 62, 64, 65, 83, 65, 70, 61, 45, 80, 76, 86, 75, 54, 57, 79, 59, 66, 46, 81, 72, 84, 91, 77, 72, 89, 64, 68, 68, 63, 94, 76, 74, 74, 69, 71, 87, 84, 85, 90, 100, 78, 93, 86, 85, 54, 89, 64, 65, 65, 81, 80, 58, 46, 45, 39, 62, 87, 76, 75, 72, 75, 89, 79, 86, 78, 62, 89, 57, 53, 28, 9], [39, 64, 55, 60, 61, 67, 75, 53, 57, 58, 55, 67, 34, 65, 54, 57, 69, 50, 64, 51, 31, 58, 37, 35, 37, 32, 30, 34, 32, 46, 41, 60, 67, 66, 69, 66, 50, 44, 50, 47, 45, 58, 49, 55, 59, 50, 50, 47, 45, 46, 46, 47, 54, 37, 51, 20, 41, 47, 51, 48, 61, 60, 41, 47, 49, 45, 36, 94, 82, 87, 80, 83, 100, 92, 82, 50, 37, 11], [34, 71, 77, 65, 59, 78, 70, 82, 92, 85, 87, 86, 59, 56, 70, 63, 72, 65, 71, 67, 60, 68, 59, 65, 66, 71, 59, 47, 56, 69, 70, 88, 78, 80, 80, 75, 94, 82, 96, 79, 76, 84, 90, 84, 84, 76, 76, 89, 91, 92, 92, 98, 93, 76, 91, 75, 95, 94, 83, 94, 81, 83, 100, 82, 97, 85, 95, 98, 84, 98, 92, 90, 88, 86, 82, 60, 32, 12], [32, 62, 65, 72, 66, 96, 78, 69, 57, 73, 49, 54, 59, 64, 89, 65, 67, 64, 90, 80, 72, 73, 67, 97, 74, 70, 74, 80, 73, 66, 71, 94, 72, 82, 68, 100, 85, 99, 79, 78, 91, 67, 71, 94, 74, 100, 82, 65, 79, 86, 71, 85, 85, 83, 98, 80, 82, 93, 76, 96, 90, 72, 80, 92, 88, 74, 84, 79, 78, 92, 77, 86, 78, 67, 69, 50, 27, 12], [17, 57, 69, 91, 71, 97, 78, 89, 83, 83, 80, 86, 72, 81, 72, 71, 95, 84, 89, 72, 80, 72, 83, 81, 69, 75, 71, 98, 78, 87, 82, 93, 81, 76, 75, 82, 83, 80, 84, 74, 82, 87, 85, 79, 75, 96, 94, 72, 96, 92, 90, 94, 90, 80, 82, 81, 83, 82, 80, 86, 92, 80, 81, 84, 75, 89, 81, 95, 87, 100, 82, 91, 97, 69, 63, 42, 23, 11], [34, 43, 34, 34, 47, 57, 37, 52, 60, 73, 70, 83, 73, 76, 68, 80, 80, 75, 100, 89, 90, 93, 92, 83, 95, 85, 90, 85, 83, 90, 74, 82, 91, 89, 80, 87, 83, 86, 78, 90, 91, 97, 95, 95, 91, 80, 96, 94, 93, 72, 82, 90, 83, 68, 94, 84, 79, 81, 79, 92, 80, 89, 92, 97, 82, 95, 83, 91, 82, 91, 87, 88, 90, 89, 86, 54, 39, 12], [37, 81, 87, 84, 91, 85, 83, 86, 86, 86, 89, 90, 85, 77, 94, 99, 86, 96, 94, 88, 76, 93, 58, 59, 62, 50, 46, 68, 57, 70, 67, 40, 41, 52, 59, 68, 69, 82, 67, 54, 63, 67, 71, 77, 69, 78, 99, 72, 77, 72, 72, 83, 77, 71, 82, 77, 73, 85, 76, 81, 82, 81, 83, 87, 91, 87, 91, 94, 94, 100, 79, 84, 84, 84, 84, 58, 37, 14]],covers=["avenoire-assets/79527471887efcc0.webp", "avenoire-assets/5a87594f2e417609.webp", "avenoire-assets/9f83435aaa222784.webp", "avenoire-assets/4f84c0d5d99f9f2b.webp", "avenoire-assets/085db9e049a5f14e.webp", "avenoire-assets/13d26e734229de52.webp", "avenoire-assets/4e056cae38b99bc2.webp", "avenoire-assets/3a6d7d63e9ab8fa0.webp", "avenoire-assets/4fa2366db5a25dac.webp", "avenoire-assets/85a80b4736a9b842.webp", "avenoire-assets/f4ba4c5beac6f750.webp", "avenoire-assets/838205c343079c36.webp", "avenoire-assets/f20cd0e141e38085.webp", "avenoire-assets/984d4fd198a82c45.webp"],clips=["", "avenoire-assets/76ed8d71cff45910.mp3", "avenoire-assets/130c84c1b490d258.mp3", "avenoire-assets/1e2f17f9d7149a11.mp3", "avenoire-assets/08c9c5ab4981b97d.mp3", "avenoire-assets/503177b323af689a.mp3", "avenoire-assets/dc62c9e8d742c72d.mp3", "avenoire-assets/5fb36102c4091637.mp3", "avenoire-assets/979f793a85aee9bb.mp3", "avenoire-assets/76e6d51f0ff44419.mp3", "avenoire-assets/668ff50415130878.mp3"];
+const room=$('#studio'),audioDeck=$('#deckaudio'),slider=$('#seek'),lamp=$('#statuslamp');
+
+const videoIds={"We Regret to Inform HR": "4ieu70GG9dA", "Dead Frequency": "1yK0QeLM_FE", "Bad Habit (Live)": "fYpPj4nFnrw", "Bitten Halo": "XMt1URyrwlU", "Velvet Knife": "EB1YQx4ACNI", "No Saints Left": "rX25BbLFeus", "If You Hear Me": "QPoANYswJNM", "The Last Thing I Left": "yDv-CRn_yfw", "Ghost in the Spotlight": "KSo1Fz5HnuA"};
+const hrPage='https://kaostwins.github.io/KAOSxTWINS/hr/';
+const titles=['No Saints Left','Ghost in the Spotlight','Dead Frequency','Bitten Halo','Bad Habit','Bad Habit (Live)','Velvet Knife','If You Hear Me','The Last Thing I Left','We Regret to Inform HR','Merry Fucking Christmas, Mr Linscott'];
+const notes=['Featured on The Loft.','One microphone. One empty stage.','KAOSxTWINS created the Dead Frequency bot. Avenoire wrote its theme song, performed by Bitten Halo. Some voices should never answer back.','The band’s namesake track.','Studio version.','Live version.','A blade, a rose, and a half-finished drink.','The piano by the window.','A letter sealed with a kiss.','KAOSxTWINS and Avenoire co-created the Good Impressions bot. Bitten Halo performs We Regret to Inform HR. The duck has declined to comment.','Roscoe Linscott · Someone left a Santa hat on the workbench.'];
+const crate=titles.map((t,i)=>[t,'url("'+covers[i]+'")',i?clips[i]:player.getAttribute('src'),notes[i]]);
+const mainCuts=[0,1,3,4,5,6,7,8],extras=[9,10];
+function sleeveView(i,title){
+ const d=$('#jacket');d.querySelector('img').src=covers[i];d.querySelector('img').alt=title;d.querySelector('p').textContent=title;d.showModal()
+}
+$('#jacket').onclick=e=>{if(e.target.tagName!=='IMG')$('#jacket').close()};
+for(const [i,title] of [[11,'A Mouthful of Matches · 2012'],[13,'The Beautiful Ruin · 2015'],[12,'No Saints Left · 2019']]){
+ const b=document.createElement('button');b.innerHTML='<img alt=""><span>'+title+'</span>';b.firstChild.src=covers[i];b.onclick=()=>sleeveView(i,title);$('#albums').append(b)
+}
+$('#openart').onclick=()=>sleeveView(trackNumber,titles[trackNumber]);
+let trackNumber=-1;
+const symbol=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const bars=Array.from({length:78},()=>{let bar=document.createElement('i');$('#wave').append(bar);return bar});
+function clock(){
+ slider.value=audioDeck.currentTime;
+ $('#elapsed').textContent='0:'+String(Math.min(30,Math.floor(audioDeck.currentTime))).padStart(2,'0');
+ bars.forEach((b,i)=>b.classList.toggle('lit',i/78<audioDeck.currentTime/30))
+}
+function playback(){
+ const active=!audioDeck.paused;
+ room.classList.toggle('running',active);
+ for(const btn of [$('#listen'),$('#platter')])btn.setAttribute('aria-label',active?'Pause preview':'Play preview');
+ $('#listen').innerHTML=symbol(active?'M5 3h5v18H5zm9 0h5v18h-5z':'M6 3l15 9-15 9z');
+ lamp.textContent=(active?'Now playing':trackNumber===2?'Station 04':audioDeck.currentTime>0&&!audioDeck.ended?'Paused':'On the turntable')+' · 30 sec'
+}
+function choose(i){
+ if(trackNumber===i)return;
+ audioDeck.pause();trackNumber=i;
+ const [title,art,src]=crate[i];
+ audioDeck.src=src;
+ $('#labelart').style.backgroundImage=art;
+ $('#songname').textContent=title;
+ $('#artist').textContent=i===2?'Bot by KAOSxTWINS · Theme written by Avenoire · Non-canon':i===9?'Bot by KAOSxTWINS × Avenoire · Non-canon':i===10?'Bitten Halo · Non-canon':'Bitten Halo';
+ document.querySelectorAll('.trackrow').forEach((b,n)=>b.setAttribute('aria-pressed',+b.dataset.cut===i));
+ bars.forEach((bar,n)=>bar.style.height=levels[i][n]+'%');
+ const full=$('#fullsong'),video=videoIds[title];
+ full.hidden=!video;
+ full.href=video?'https://www.youtube.com/watch?v='+video:'';
+ full.setAttribute('aria-label','Listen to '+title+' on YouTube (opens in a new tab)');
+ full.onclick=()=>audioDeck.pause();
+ const link=$('#bandlink');$('#hrbot').hidden=i!==9;
+ link.textContent=i===9?'Visit Good Impressions ↗︎':i===2?'Dead Frequency on DreamJourney ↗︎':'Explore Bitten Halo →';
+ const directBot='https://www.dreamjourneyai.com/app/creation/d39131ca-7859-4f1d-aaed-4755564f9b1b';link.hidden=i===2&&!directBot;link.href=i===9?hrPage:i===2?directBot:'#bookshelves';
+ link.target=(i===2||i===9)?'_blank':'_self';link.rel='noopener noreferrer';
+ clock();playback()
+}
+async function startCut(){
+ const here=trackNumber;
+ try{await audioDeck.play()}catch(e){if(here===trackNumber&&e.name!=='AbortError')lamp.textContent='Playback unavailable · Try again'}
+}
+function toggleCut(){if(audioDeck.paused)startCut();else audioDeck.pause()}
+[...mainCuts,...extras].forEach((i,n)=>{const [title,art]=crate[i];
+ const b=document.createElement('button');b.dataset.cut=i;b.className='trackrow';b.style.setProperty('--album',art);
+ b.innerHTML='<span>0'+(n%8+1)+'</span><i></i>'+title+'<span>0:30</span>';
+ b.setAttribute('aria-label','Play '+title);
+ b.onclick=()=>{if(trackNumber===i)toggleCut();else{choose(i);startCut();$(".deck").scrollIntoView({block:"center"})}};
+ $(i>=9?'#extras':'#sleeves').append(b)
+});
+$('#bandlink').onclick=e=>{if(trackNumber!==2&&trackNumber!==9){e.preventDefault();cards[1].click()}};
+$('#liner').onclick=()=>{
+ show(mainCuts.includes(trackNumber)?'Session notes':'Non-canon · Session notes',crate[trackNumber][0],crate[trackNumber][3]);
+ if(trackNumber===2||trackNumber===9){
+ for(const [title,url] of [
+ trackNumber===9?['Good Impressions · Official page',hrPage]:
+ ['Dead Frequency · Official page','https://kaostwins.github.io/KAOSxTWINS/dead-frequency/'],
+ ...(trackNumber===9?[['Good Impressions · DreamJourney',$('#hrbot').href]]:[]),
+ ['KAOSxTWINS · Website','https://kaostwins.github.io/KAOSxTWINS'],
+ ['KAOSxTWINS · DreamJourney profile','https://www.dreamjourneyai.com/profile/KAOSTWINS'],
+ ...(trackNumber===9?[['Avenoire · DreamJourney profile','https://www.dreamjourneyai.com/profile/avenoire']]:[])]){
+ const a=document.createElement('a');
+ a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=title+' ↗︎';
+ a.style.cssText='display:block;color:#F3E6D5;text-decoration:underline;text-underline-offset:4px;padding:9px 0';
+ $('#description').append(a)
+ }
+ }
+};
+$('#warning').onclick=()=>show('Incident report № 04','The mixer','Hendrix found a fader pushed all the way up. Rook blamed Mochi. The security footage shows two hands, six rings and absolutely no wings.');
+$('#signal').onclick=()=>{choose(2);startCut();$('.deck').scrollIntoView({block:'center'})};
+$('#listen').onclick=$('#platter').onclick=toggleCut;
+
+function skipCut(step){
+ const list=extras.includes(trackNumber)?extras:mainCuts;
+ const pos=trackNumber===2?(step>0?-1:0):list.indexOf(trackNumber);
+ choose(list[(pos+step+list.length)%list.length]);startCut()
+}
+$('#prevsong').onclick=()=>skipCut(-1);
+$('#nextsong').onclick=()=>skipCut(1);
+slider.oninput=()=>{audioDeck.currentTime=Number(slider.value);clock()};
+function soundLevel(){
+ const off=audioDeck.muted||!audioDeck.volume;
+ $('#mute').setAttribute('aria-label',off?'Unmute':'Mute');
+ $('#mute').innerHTML=symbol('M2 9h4l6-5v16l-6-5H2z'+(off?'M15 8l3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3-3-3z':'M15 8q5 4 0 8l-1-1q3-3 0-6zm3-3q8 7 0 14l-1-1q6-6 0-12z'));
+ $('#volume').value=off?0:audioDeck.volume
+}
+$('#mute').onclick=()=>{if(!audioDeck.volume){audioDeck.volume=.7;audioDeck.muted=false}else audioDeck.muted=!audioDeck.muted;soundLevel()};
+$('#volume').oninput=e=>{audioDeck.volume=Number(e.target.value);audioDeck.muted=false;soundLevel()};
+audioDeck.volume=.7;soundLevel();
+audioDeck.ontimeupdate=clock;
+audioDeck.onplay=audioDeck.onpause=audioDeck.onended=playback;
+const noticeWall=$('#pinboard');
+$('#pbSong img').src=covers[0];
+$('#pinboard .joint img').src=covers[9];
+$('#pbShelf').onclick=()=>{q.value=g.value='';saved.setAttribute('aria-pressed','false');groups[1].click()};
+for(const [selector,id] of [['#pbSong',0],['#pbHR',9]]){
+ $(selector).onclick=()=>{choose(id);location.hash='studio'}
+}
+noticeWall.querySelectorAll('[data-file]').forEach(btn=>btn.onclick=()=>$(btn.dataset.file).click());
+const guestBook=$('#guestbook');
+$('#gb-cover').src=covers[9];
+$('#gb-hr').onclick=()=>{choose(9);location.hash='studio'};
+const residents=$('#residents');
+function route(){
+ const isFamily=location.hash==='#residents';
+ residents.hidden=!isFamily;
+
+ const guestPage=location.hash==='#guestbook';
+ guestBook.hidden=!guestPage;
+
+ const pinPage=location.hash==='#pinboard';
+ noticeWall.hidden=!pinPage;
+ if($('#jacket').open)$('#jacket').close();
+
+ const fromRoss=location.hash==='#studio/roscoe'; if(fromRoss)choose(10); const inStudio=fromRoss||location.hash==='#studio';
+ room.hidden=!inStudio;
+ if(!inStudio){audioDeck.pause();if(trackNumber===2)choose(0)}
+ else if(trackNumber<0)choose(0);
+
+ const gallery=location.hash==='#gallery';
+ if(view.open)view.close();
+ wall.hidden=!gallery;
+ if(gallery)arrange();
+
+ if(location.hash==='#workbench'||location.hash==='#workbench/roscoe-linscott') history.replaceState(null,'',location.hash.replace('#workbench','#bookshelves'));
+ if(location.hash==='#bookshelves/roscoe-linscott'){location.replace((location.protocol==='file:'?'roscoe/index.html':'roscoe/'));return}
+ const profile=false,on=location.hash==='#bookshelves';
+ if(panel.open)dismiss();
+ bench.hidden=profile||!on;loft.hidden=on||gallery||inStudio||pinPage||guestPage||isFamily;
+ document.title=(isFamily?'The Residents':guestPage?'The Guestbook':pinPage?'The Pinboard':inStudio?'The Studio':gallery?'The Gallery Wall':profile?'Roscoe Linscott':on?'The Bookshelves':'The Loft')+' · Avenoire';
+ nav.querySelectorAll('a').forEach((a,i)=>{if(i===(isFamily?6:guestPage?5:pinPage?4:inStudio?3:gallery?2:Number(on)))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#return').textContent=isFamily?'Return to The Residents':guestPage?'Return to The Guestbook':pinPage?'Return to The Pinboard':inStudio?'Return to The Studio':gallery?'Return to The Gallery Wall':profile?'Return to Roscoe':on?'Return to The Bookshelves':'Return to The Loft';
+ $('footer a').href=isFamily?'#residents':guestPage?'#guestbook':pinPage?'#pinboard':inStudio?'#studio':gallery?'#gallery':profile?'#bookshelves/roscoe-linscott':on?'#bookshelves':'#top';
+ if(isFamily){window.scrollTo(0,0);residents.querySelector("h1").focus({preventScroll:true})}else if(guestPage){window.scrollTo(0,0);guestBook.querySelector("h1").focus({preventScroll:true})}else if(pinPage){window.scrollTo(0,0);noticeWall.querySelector("h1").focus({preventScroll:true})}else if(inStudio){window.scrollTo(0,0);room.querySelector("h1").focus({preventScroll:true})}else if(gallery){window.scrollTo(0,0);wall.querySelector("h1").focus({preventScroll:true})}else if(on){window.scrollTo(0,0);$(profile?'#roscoe h1':'#bench h1').focus({preventScroll:true})}
+ else if(location.hash==='#featured')$('#featured').scrollIntoView();
+ else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+document.querySelector('footer a').onclick=e=>{if(loft.hidden){e.preventDefault();window.scrollTo(0,0)}};
+
+const leaves=[...document.querySelectorAll('.leaf')],q=$('#query'),g=$('#genre'),saved=$('#saved');
+const pressed=b=>b.getAttribute('aria-pressed')==='true';
+const groups=[...document.querySelectorAll('#shelves button')];
+groups.forEach(b=>b.onclick=()=>{groups.forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+function filter(){
+ const category=groups.find(pressed).textContent;
+ let count=0;
+ for(const a of leaves){
+ const text=[a.dataset.name,a.dataset.genre,a.dataset.keys,a.querySelector('p')?.textContent].join(' ').toLowerCase();
+ a.hidden=!((category==='All'||category===a.dataset.group)&&q.value.trim().toLowerCase().split(/\s+/).every(word=>text.includes(word))&&(!g.value||g.value===(a.dataset.genre||'none'))&&(!pressed(saved)||pressed(a.querySelector('.pin'))));
+ if(!a.hidden)count++;
+ }
+ $('#amount').textContent=count+(count===1?' title':' titles');
+ $('#empty').hidden=count>0;
+ $('#why').textContent=pressed(saved)&&!leaves.some(a=>pressed(a.querySelector('.pin')))?'Tap a heart to save a title on this device.':!leaves.some(a=>a.dataset.group===category)&&category!=='All'?'This shelf is empty for now.':'No titles match these filters.';
+}
+leaves.forEach(a=>{
+ const pin=a.querySelector('.pin'),key='avenoire.saved.'+a.dataset.name;
+ function paint(on){pin.textContent=on?'♥':'♡';pin.setAttribute('aria-pressed',on);pin.title=on?'Remove '+a.dataset.name+' from saved':'Save '+a.dataset.name}
+ try{paint(localStorage.getItem(key)==='1')}catch{}
+ pin.onclick=()=>{paint(!pressed(pin));try{localStorage.setItem(key,pressed(pin)?'1':'0')}catch{}filter();if(a.hidden)saved.focus()};
+});
+q.oninput=g.onchange=filter;
+saved.onclick=()=>{saved.setAttribute('aria-pressed',!pressed(saved));filter()};
+$('#clear').onclick=()=>{q.value=g.value='';saved.setAttribute('aria-pressed','false');groups[0].click();q.focus()};
+filter();
+const blinkClip=new Audio('avenoire-assets/e768aa2e8f3416ea.mp3');
+function playBlink(){
+ blinkClip.currentTime=0;
+ blinkClip.play().catch(()=>{});
+}
+for(const id of ['#horse','#blink']){
+ $(id).addEventListener('click',event=>{if(event.isTrusted)playBlink()});
+}
+$('#horse').onclick=()=>show('Incident report № 02','The blinking horse','Mochi says the horse blinked. Roscoe says it has painted eyes. Rook has turned it to face the wall.');
+
+$('#bandbook').onclick=()=>{show('The Bookshelves · Universe','Bitten Halo',cards[1].dataset.detail,cards[1],cards[2]);$('#related').textContent='Listen to No Saints Left · 30 sec →'};
+cards[1].onclick=()=>{q.value=g.value='';saved.setAttribute('aria-pressed','false');groups[2].click();location.hash='#bookshelves'};
+cards[0].onclick=()=>{if(panel.open)dismiss();location.assign((location.protocol==='file:'?'roscoe/index.html':'roscoe/'))};
+$('#blink').onclick=()=>show('Incident report № 03','The second sighting','Rook left the horse facing the wall. At 8:06 this morning it was facing the door. Roscoe has asked us to stop giving the furniture a key.');
+residents.querySelectorAll('.print14').forEach(print=>{
+ const front=print.querySelector('.face14'),back=print.querySelector('.back14'),undo=print.querySelector('.undo14');
+ function flip(open){
+  back.hidden=!open;front.setAttribute('aria-expanded',String(open));print.classList.toggle('turned',open);
+  (open?back.querySelector('h2'):front).focus({preventScroll:true});
+ }
+ front.onclick=()=>flip(true);
+ undo.onclick=()=>flip(false);
+ print.addEventListener('keydown',e=>{if(e.key==='Escape'&&!back.hidden){e.stopPropagation();flip(false)}});
+ const extra=back.querySelector('[data-odd]');
+ if(!extra)return;
+ const notes={
+ rebuttal:[['Exhibit A','ffffffffffffffff.','I rest my case. — Mochi'],['Exhibit B','Boss pressed Backspace sixteen times. Nobody wrote her up.','Interesting. — Mochi']],
+ pat:[['One pat','Dobrik leans his entire head into your palm. The moth stays put.','Your shift starts now. — Rook'],['Two pats','He offers you a paw the size of a bread roll.','This is how he gets you. — Boss'],['Three pats','The moth has moved to your sleeve. Dobrik is watching you very carefully.','Nobody move. — Mochi'],["Dobrynya Nikitich", "You stop for half a second. A cold nose slips under your wrist and lifts it back into position.", "You dropped this. — Dobrik"], ["Dobrynya Nikitich", "His left ear flips inside out. He looks up at you with complete confidence in your ability to fix it.", "Little help, please. — Dobrik"], ["Dobrynya Nikitich", "You find the spot behind his ear. One enormous back foot starts a quiet drum solo.", "Hendrix wants him in the studio at six. — Rook"], ["Dobrynya Nikitich", "Dobrik brings you a slipper and sets it very carefully on your knee.", "I had two of those this morning. — Boss"], ["Dobrynya Nikitich", "He turns around and backs into your shins, looking over his shoulder to check your aim.", "A little to the left. Your other left. — Dobrik"], ["Dobrynya Nikitich", "A single black hair floats down into the wet ink of a freshly signed letter.", "He’s co-signed it. — Rook"], ["Dobrynya Nikitich", "He rests his chin on your knee. His eyebrows go up when you reach for your coffee.", "You have two hands. — Dobrik"], ["Dobrynya Nikitich", "A very small sneeze comes out of a very large dog. He checks behind him for the culprit.", "Bless you, big man. — Boss"], ["Dobrynya Nikitich", "Dobrik presses his forehead to yours and lets out a long, warm sigh.", "I like it when it’s quiet with you. — Dobrik"], ["Dobrynya Nikitich", "He trots to his bed and returns with a slightly damp satin bow. He holds perfectly still while you tie it.", "I’m ready for my portrait. — Dobrik"], ["Dobrynya Nikitich", "You scratch his chest. He slowly slides down the cupboard until he’s sitting on your foot.", "That’s a load-bearing foot now. — Rook"], ["Dobrynya Nikitich", "Dobrik nudges Mr Darcy into reach, then waits with his nose tucked under the plush tail.", "One for him too, please. — Dobrik"], ["Dobrynya Nikitich", "His ears prick at the rustle of a biscuit wrapper three rooms away. His head stays firmly in your lap.", "We can have both. — Dobrik"], ["Dobrynya Nikitich", "He offers his right paw. Then the left. Then, rather ambitiously, both.", "Catch him. — Boss"], ["Dobrynya Nikitich", "Your sleeve is caught under his chin. He closes his eyes the moment you notice.", "I’m asleep. It would be rude. — Dobrik"], ["Dobrynya Nikitich", "He rolls onto his back with all four paws folded neatly over his chest.", "The belly is available by appointment. — Rook"], ["Dobrynya Nikitich", "Mochi lands between his ears. Dobrik goes cross-eyed trying to see who’s aboard.", "Excellent view up here. — Mochi"], ["Dobrynya Nikitich", "You cup his cheeks. His jowls spill over the sides of your hands.", "I’ve been told I have good bone structure. — Dobrik"], ["Dobrynya Nikitich", "Somewhere downstairs, a door clicks. He gives one deep woof without getting up.", "I’m working from home. — Dobrik"], ["Dobrynya Nikitich", "Dobrik disappears under the desk. A moment later, your hand finds a warm nose through the gap between your knees.", "Hello again. — Dobrik"], ["Dobrynya Nikitich", "His tail brushes a pencil off the desk. He watches it roll under the bookcase with great interest.", "That’s where the other twelve went. — Boss"], ["Dobrynya Nikitich", "You tell him he’s a good boy. He looks straight at Rook to make sure there was a witness.", "Heard it. Writing it down. — Rook"], ["Dobrynya Nikitich", "He puts his paw on the open guestbook. There’s a little flour between his toes.", "I would like to speak to whoever left the pantry open. — Boss"], ["Dobrynya Nikitich", "Dobrik brings you the end of his blanket and waits until you take it.", "We share this one. — Dobrik"], ["Dobrynya Nikitich", "His nose touches your elbow. A tiny squeak follows. Mr Darcy is wedged under his paw.", "I’ve been framed. — Dobrik"], ["Dobrynya Nikitich", "You rub the soft bit under his collar. His bottom lip goes wonderfully slack.", "Please delete that photograph. — Dobrik"], ["Dobrynya Nikitich", "He leans against your leg just as you’re about to stand. The chair rolls six inches.", "We’re going somewhere! — Dobrik"], ["Dobrynya Nikitich", "An ivy leaf tickles his nose. He gently takes the offending vine in his mouth and hands it to you.", "Deal with this, please. — Dobrik"], ["Dobrynya Nikitich", "His eyes flutter shut. In his sleep, one paw keeps making tiny running motions.", "He’s chasing the postman at a respectful distance. — Rook"], ["Dobrynya Nikitich", "You smooth the fur between his ears. He gives your palm one slow lick and settles beside you.", "There. Your turn. — Dobrik"]],
+ listen:[['11:52 pm','Mochi — “I’ve found the receipt.”','Avenoire — “Why are there two nameplates?”'],['11:54 pm','Rook — “One for each end.”','Mochi — “He’s a metre long.”'],['11:59 pm','Avenoire — “Fine. But he’s paying rent.”','Rook — “I’ll tell payroll.”']]
+ };
+ let n=0;
+ const isPat=extra.dataset.odd==='pat',patKey='avenoire.dobrik.pats.v1';
+ function displayPats(){
+  const label=n.toLocaleString('en-AU')+(n===1?' pat':' pats');
+  $('#patBadge').textContent='♥ '+label;
+  $('#patTotal').textContent=label+' from you';
+  extra.textContent=n?'Another pat':'Give him a pat';
+ }
+ function readPats(){
+  try{
+   const saved=Number(localStorage.getItem(patKey));
+   if(Number.isSafeInteger(saved)&&saved>n)n=saved;
+  }catch{}
+ }
+ if(isPat){
+  readPats();displayPats();
+  window.addEventListener('storage',e=>{if(e.key===patKey){readPats();displayPats()}});
+ }
+ extra.onclick=()=>{
+  if(extra.dataset.odd==='darcy'){$('.fish').click();return}
+  if(isPat)readPats();
+  const list=notes[extra.dataset.odd];
+  n++;
+  const milestone=isPat&&({
+   10:['Tail at full speed','His tail hits the filing cabinet so fast that a drawer springs open. Inside is a single dog biscuit.','My emergency fund. — Dobrik'],
+   50:['You live here now','Dobrik drags his bed next to your chair. A little brass key drops out of the folds of his blanket.','I had a spare cut for you. — Dobrik'],
+   100:['Employee of the month','Dobrik sits for his official photograph wearing a gold ribbon. Mr Darcy has filed an appeal from the sofa.','I’d like to thank both of your hands. — Dobrik']
+  })[n];
+  const offset=isPat?[10,50,100].filter(x=>x<n).length:0;
+  const entry=milestone||list[(n-1-offset)%list.length];
+  back.querySelector('h2').textContent=entry[0];back.querySelector('p').textContent=entry[1];back.querySelector('em').textContent=entry[2];
+  if(isPat){
+   try{localStorage.setItem(patKey,String(n))}catch{}
+   displayPats();
+   back.querySelector('h2').textContent=milestone?entry[0]:'Dobrynya Nikitich';
+  }
+  if(extra.dataset.odd==='rebuttal')extra.textContent='Next exhibit';
+ }
+});
+</script></body></html>
